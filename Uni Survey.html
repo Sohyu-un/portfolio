@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="artipio-new.js"></script>
+  <script src="uni-survey-results.js" defer></script>
   <link rel="stylesheet" href="newstyle.css" />
   <link rel="stylesheet" href="case-study.css" />
   <link rel="stylesheet" href="uni-survey.css" />
@@ -402,56 +403,48 @@
 
       <hr class="project-divider container" />
 
-      <section class="project-section project-container container">
+      <section class="cs-section cs-redesign uni-results-redesign container" aria-labelledby="uni-results-title">
+        <header class="cs-redesign-header cs-scroll-reveal">
+          <p class="label accent">03 / RESULTS REDESIGN</p>
+          <h2 id="uni-results-title">Bringing Survey Progress and Results Together</h2>
+          <p>Previously separate tracking and results pages were combined into one dashboard with flexible data views.</p>
+        </header>
 
-        <div class="project-section__content">
-          <h2 class="type-project-title cs-scroll-reveal"><img class="ico-body" src="./img/icon/edge.svg" alt="" />Result Page
-          </h2>
-
-
-
-          <div class="detail-content">
-            <!-- intro -->
-            <div class="detail-block cs-scroll-reveal">
-              <h3 class="type-body-bold text-primary">
-                Problem </h3>
-
-              <p class="type-body text-secondary">
-                The previous system separated the tracking and results pages, forcing users to navigate back and forth
-                to see the entire survey status. Furthermore, data was listed without clear visual cues, making it
-                difficult to extract statistical insights quickly.
-              </p>
-
-            </div>
-
-            <!-- Revised UX -->
-            <div class="media-detail__content">
-
-              <div class="detail-block cs-scroll-reveal">
-                <h4 class="type-body-bold text-primary">
-                  Revised UX
-                </h4>
-                <img src="./img/uni_board.png" alt="ARTiPIO project cover image" />
+        <figure class="cs-redesign-preview uni-results-preview cs-scroll-reveal">
+          <img src="assets/uni-survey/results-redesign.png" width="3030" height="2160"
+            alt="UNI SURVEY Results dashboard showing progress navigation, the status summary, question list, and results cards." />
+          <div class="uni-results-demo">
+            <div class="uni-results-controls" aria-hidden="true">
+              <div class="uni-results-tabs">
+                <span data-control="pie">
+                  <img src="assets/uni-survey/results-pie-idle.svg" alt="" />
+                  <img src="assets/uni-survey/results-pie-active.svg" alt="" />Pie
+                </span>
+                <span data-control="bar">
+                  <img src="assets/uni-survey/results-bar-idle.svg" alt="" />
+                  <img src="assets/uni-survey/results-bar-active.svg" alt="" />Bar
+                </span>
               </div>
-            </div>
-
-
-            <div class="media-detail__description">
-              <div class="detail-block cs-scroll-reveal">
-                <h4 class="type-body-bold text-primary">
-                  Unified Dashboard </h4>
-                <p class="type-body text-secondary">
-                  I unified active tracking and final results into a single dashboard, allowing users to oversee the
-                  survey lifecycle in one place. By introducing colorful charts with quick-toggle metrics
-                  (Percentages, Headcounts), users can instantly customize data views with absolute clarity.
-                </p>
+              <div class="uni-results-sort">
+                <span data-control="option"><img src="assets/uni-survey/results-sort.svg" alt="" />Sort by Option</span>
+                <span data-control="value">Sort by %</span>
               </div>
+              <div class="uni-results-units">
+                <span data-control="percent">%</span>
+                <span data-control="count">N</span>
+              </div>
+              <i class="uni-results-pointer"></i>
             </div>
-
-
+            <svg class="uni-results-chart" viewBox="0 0 470 158" role="img">
+              <g data-chart="pie"></g>
+              <g data-chart="bar"></g>
+            </svg>
           </div>
-        </div>
+        </figure>
       </section>
+
+      <hr class="project-divider container" />
+
       <!-- ratio -->
       <section class="project-section project-container container">
 
@@ -477,11 +470,18 @@
 
             <!-- IA structure -->
             <div class="media-detail__content">
-              <video id="portfolioVideo" class="media-detail__visual cs-scroll-reveal" autoplay loop muted playsinline
-                style="display: block; width: 100%; height: auto;">
-                <source src="./img/uni_proto.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-              </video>
+              <figure class="uni-prototype-laptop media-detail__visual cs-scroll-reveal"
+                aria-label="Laptop showing the animated UNI SURVEY prototype">
+                <div class="uni-prototype-laptop-frame">
+                  <img src="assets/uni-survey/laptop_mockup.png" width="1500" height="874" alt="" />
+                  <div class="uni-prototype-laptop-screen">
+                    <video id="portfolioVideo" autoplay loop muted playsinline aria-label="UNI SURVEY prototype walkthrough">
+                      <source src="./img/uni_proto.mp4" type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
+                </div>
+              </figure>
               <div class="detail-content">
 
                 <!-- 프로토타입 설명 텍스트 -->

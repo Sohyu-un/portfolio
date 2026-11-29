@@ -542,3 +542,148 @@
     width: 13.2cqi;
   }
 }
+
+/* The Q1 controls and plot sit on the original Results dashboard image. */
+.uni-survey .uni-results-redesign .cs-redesign-preview {
+  container-type: inline-size;
+  width: min(100%, 961px);
+  margin: 0 auto;
+  aspect-ratio: auto;
+  border: 5px solid var(--text-primary);
+  border-radius: var(--space-3);
+}
+.uni-survey .uni-results-redesign .cs-redesign-preview > img {
+  position: static;
+  height: auto;
+}
+.uni-survey .uni-results-demo {
+  --results-blue: #078ad6;
+  --results-card: #fff;
+  display: none;
+  font-family: Arial, sans-serif;
+  line-height: 1;
+}
+.uni-survey .uni-results-demo[data-step] { display: block; }
+.uni-survey .uni-results-controls,
+.uni-survey .uni-results-chart {
+  position: absolute;
+  left: 40.1667%;
+  background: var(--results-card);
+}
+.uni-survey .uni-results-controls {
+  top: 18.25%;
+  width: 45.95%;
+  height: 4.4%;
+  display: flex;
+  align-items: center;
+  color: #777;
+  font-size: 1cqw;
+}
+.uni-survey .uni-results-controls > div {
+  display: flex;
+  align-items: center;
+  gap: 0.55cqw;
+}
+.uni-survey .uni-results-controls span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3cqw;
+  white-space: nowrap;
+}
+.uni-survey .uni-results-controls img {
+  position: static;
+  width: 1.35cqw;
+  height: 1.35cqw;
+}
+.uni-survey .uni-results-controls .uni-results-tabs { gap: 1.55cqw; font-size: 0.83cqw; }
+.uni-survey .uni-results-tabs img:nth-child(2),
+.uni-survey .uni-results-tabs .is-selected img:first-child { display: none; }
+.uni-survey .uni-results-tabs .is-selected img:nth-child(2) { display: block; }
+.uni-survey .uni-results-sort,
+.uni-survey .uni-results-units {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.uni-survey .uni-results-sort { left: 48.6%; }
+.uni-survey .uni-results-units { right: 0; }
+.uni-survey .uni-results-sort span,
+.uni-survey .uni-results-units span {
+  padding: 0.33cqw 0.45cqw;
+  border: max(0.35px, 0.07cqw) solid #dfdfdf;
+  border-radius: 0.25cqw;
+}
+.uni-survey .uni-results-sort img { width: 1.1cqw; height: 1.1cqw; }
+.uni-survey .uni-results-controls .is-selected {
+  color: var(--results-blue);
+  border-color: var(--results-blue);
+}
+.uni-survey .uni-results-units .is-selected {
+  color: white;
+  background: var(--results-blue);
+}
+.uni-survey .uni-results-chart {
+  top: 25.15%;
+  width: 39.17%;
+  height: auto;
+  overflow: hidden;
+  font-size: 9px;
+}
+.uni-survey .uni-results-chart text { fill: #626262; }
+.uni-survey .uni-results-chart [data-chart] { visibility: hidden; }
+.uni-survey .uni-results-demo[data-step="0"] [data-chart="pie"],
+.uni-survey .uni-results-demo:not([data-step="0"]) [data-chart="bar"] { visibility: visible; }
+.uni-survey .uni-results-pointer { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .uni-survey .uni-results-pointer {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    width: max(14px, 2.5cqw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--results-blue) 38%, transparent);
+    pointer-events: none;
+    transform: translate(-50%, -72%);
+    transition: left 520ms ease-in-out, top 520ms ease-in-out;
+  }
+  .uni-survey .uni-results-chart [data-bar] { transition: transform 450ms ease-out; }
+  .uni-survey .uni-results-chart [data-bar] rect {
+    transform-box: fill-box;
+    transform-origin: left center;
+    transition: transform 450ms ease-out;
+  }
+  .uni-survey .uni-results-demo[data-step="0"] [data-bar] rect { transform: scaleX(0); }
+  .uni-survey .uni-results-controls span {
+    transition: color 200ms ease-out, border-color 200ms ease-out, background-color 200ms ease-out;
+  }
+}
+
+.uni-survey .uni-prototype-laptop {
+  position: relative;
+  aspect-ratio: 2374 / 1444;
+  margin: 0;
+  overflow: hidden;
+}
+.uni-survey .uni-prototype-laptop-frame {
+  position: absolute;
+  inset: 50% 0 auto;
+  transform: translateY(-50%);
+}
+.uni-survey .uni-prototype-laptop-frame img { width: 100%; }
+.uni-survey .uni-prototype-laptop-screen {
+  position: absolute;
+  /* Display opening in the 1500 × 874 PNG, with one pixel of coverage at the edges. */
+  inset: calc(21 / 874 * 100%) calc(175 / 1500 * 100%) calc(102 / 874 * 100%) calc(174 / 1500 * 100%);
+  border-radius: 1.4% 1.4% 1.15% 1.15% / 2.15% 2.15% 1.75% 1.75%;
+  overflow: hidden;
+  background: var(--background-default);
+}
+.uni-survey .uni-prototype-laptop-screen video {
+  display: block;
+  /* Scale the recorded display uniformly and align the matching camera notch. */
+  width: calc(2374 / 1856 * 100%);
+  height: auto;
+  max-width: none;
+  transform: translate(calc(-261 / 2374 * 100%), calc(-39 / 1444 * 100%));
+}
