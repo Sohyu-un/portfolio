@@ -24,22 +24,27 @@
           targets.set(element, delay + index * stagger);
         });
       };
-      register('.cs-hero-copy, .cs-section-header, .cs-deposit-header, .cs-redesign-header, .cs-consent-header');
-      register('.cs-overview-intro, .cs-deposit-preview, .cs-redesign-preview, .cs-consent-existing, .cs-consent-animation', 100);
+      register('.cs-hero-copy.cs-scroll-reveal, .cs-section-header, .cs-deposit-header, .cs-redesign-header, .cs-consent-header, .uni-review-header');
+      register('.cs-overview-intro, .cs-deposit-preview, .cs-redesign-preview, .cs-consent-existing, .cs-consent-animation, .uni-overview .cs-metadata, .uni-prototype-grid', 100);
       register('.cs-milestone', 100, 100);
       register('.cs-voc-intro');
-      register('.cs-voc-process-card', 100, 100);
+      register('.cs-voc-process > .cs-voc-process-card', 100, 100);
       register('.cs-voc-chart', 100);
       register('.cs-voc-issue-group', 250, 100);
-      register('.cs-voc-card', 300, 100);
+      register('.cs-voc-card, .uni-findings-grid > .cs-voc-process-card', 300, 100);
       register('.cs-voc-insight');
       register('.cs-deposit-problem', 200, 100);
+      register('.uni-sampling-transition');
       register('.cs-deposit-quote', 200, 100);
-      register('.cs-redesign-card', 200, 100);
+      register('.cs-redesign-card:not(.uni-sampling-redesign .cs-redesign-card)', 200, 100);
+      register('.uni-sampling-redesign .cs-redesign-card', 200, 100);
       register('.cs-consent-problem-list > article', 200, 100);
       register('.cs-consent-quote', 200, 100);
       register('.cs-consent-solutions > article', 200, 100);
       register('.cs-edge-header, .cs-edge-values, .cs-edge-layout');
+      register('.uni-research-header.cs-scroll-reveal, .uni-survey .type-project-title.cs-scroll-reveal');
+      register('.uni-research-panel.cs-scroll-reveal', 100, 100);
+      register('.uni-survey .detail-block.cs-scroll-reveal, .uni-survey .media-detail__visual.cs-scroll-reveal, .uni-survey .media-detail__content.cs-scroll-reveal', 100);
 
       // Keep the exact strings from the document as the authoritative final values.
       const metrics = new Map([...main.querySelectorAll(
@@ -75,14 +80,19 @@
         if (counters.size && !counterFrame) counterFrame = requestAnimationFrame(tickCounters);
       };
       const drawChart = target => {
-        if (!target.matches('.cs-voc-chart')) return;
-        const sweep = target.querySelector('.cs-voc-chart-sweep');
-        if (!sweep || !sweep.animate) return;
-        // A single clockwise mask draws the unchanged 40/7/49 segments in order.
-        const animation = sweep.animate([
-          { strokeDasharray: '0 96' },
-          { strokeDasharray: '96 0' }
-        ], { duration: 1000, delay: 100, easing: 'ease-out', fill: 'backwards' });
+        const sweep = target.matches('.cs-voc-chart') && target.querySelector('.cs-voc-chart-sweep');
+        const curve = target.matches('.uni-research-panel') && target.querySelector('.uni-journey-curve');
+        const graphic = sweep || curve;
+        if (!graphic?.animate) return;
+        const keyframes = sweep
+          ? [{ strokeDasharray: '0 96' }, { strokeDasharray: '96 0' }]
+          : [{ clipPath: 'inset(-4px 100% -4px -4px)' }, { clipPath: 'inset(-4px)' }];
+        const animation = graphic.animate(keyframes, {
+          duration: 1000,
+          delay: sweep ? 100 : targets.get(target),
+          easing: 'ease-out',
+          fill: 'backwards'
+        });
         chartAnimations.add(animation);
         animation.onfinish = () => {
           animation.cancel();

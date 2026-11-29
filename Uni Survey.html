@@ -1,5 +1,3 @@
----
----
 <!doctype html>
 <html lang="en">
 
@@ -12,9 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="newstyle.css?v={{ site.github.build_revision }}" />
-  <link rel="stylesheet" href="case-study.css?v={{ site.github.build_revision }}" />
-  <link rel="stylesheet" href="uni-survey.css?v={{ site.github.build_revision }}" />
+  <script src="artipio-new.js"></script>
+  <link rel="stylesheet" href="newstyle.css" />
+  <link rel="stylesheet" href="case-study.css" />
+  <link rel="stylesheet" href="uni-survey.css" />
 </head>
 
 <body class="case-study uni-survey" id="top">
@@ -30,169 +29,164 @@
   <main id="main" class="cs-main">
     <article class="project-detail">
       <!-- Project Hero -->
-      <div class="cs-hero-placeholder">
-        <img src="./img/uni_head.gif" width="3840" height="1040" alt="Uni Survey project cover image" />
-      </div>
+      <section class="cs-hero" aria-labelledby="uni-hero-title">
+        <div class="cs-hero-placeholder">
+          <img src="./img/uni_head.gif" width="3840" height="1040" alt="Uni Survey project cover image" />
+        </div>
+        <div class="cs-hero-copy container">
+          <p class="cs-eyebrow label accent">CASE STUDY / UNI SURVEY</p>
+          <h1 class="cs-title" id="uni-hero-title">Simplifying survey creation<br />and data analysis</h1>
+        </div>
+      </section>
 
-      <!-- Project Introduction -->
-      <section class="project-introduction project-container container">
-        <div class="project-introduction__main">
-          <div class="project-logo-placeholder" role="img" aria-label="ARTiPIO logo placeholder">
-            <img class="" src="./img/uni_logo.svg" alt="ARTiPIO logo" />
-          </div>
+      <section class="cs-section cs-summary uni-overview container" aria-labelledby="uni-summary-title">
+        <header class="cs-section-header cs-scroll-reveal">
+          <h2 class="cs-section-title" id="uni-summary-title">
+            <img src="assets/uni-survey/summary.svg" width="34" height="34" alt="" />Summary
+          </h2>
+          <p class="label secondary">PROJECT OVERVIEW</p>
+        </header>
 
-          <div class="project-introduction__copy">
-            <h1 class="type-project-title">UNI SURVEY</h1>
-            <p class="type-body text-secondary">
-              UNI SURVEY is a one-stop web service built to optimize survey design and response collection effectively.
-              Driven by the core values of intuition, intimacy, and scalability, it lowers user entry barriers with
-              smart template layouts. The platform transforms collected responses into structured data, enabling users
-              to derive critical insights quickly and effortlessly.
-            </p>
+        <div class="cs-overview">
+          <div class="cs-overview-intro cs-scroll-reveal">
+            <img src="img/uni_logo.svg" width="135" height="135" alt="UNI SURVEY" />
+            <div class="cs-overview-copy">
+              <h3>From survey creation to data analysis.</h3>
+              <p class="secondary">I collaborated with a product manager and engineers to redesign a survey platform,
+                translating pre-launch usability findings into clearer workflows and interaction patterns.</p>
+            </div>
           </div>
         </div>
 
-        <!-- Project Metadata -->
-        <dl class="project-meta cs-metadata">
-          <div class="project-meta__item">
-            <dt class="type-body-bold text-primary">Duration</dt>
-
-            <dd class="type-description text-secondary">2022 6 - 2022 8</dd>
+        <dl class="cs-metadata cs-scroll-reveal">
+          <div>
+            <dt>Duration</dt>
+            <dd>2022.06 – 2022.08</dd>
           </div>
-
-          <div class="project-meta__item">
-            <dt class="type-body-bold text-primary">Position</dt>
-
-            <dd class="type-description text-secondary">
-              Product Designer (Freelance) </dd>
+          <div>
+            <dt>Position</dt>
+            <dd>Product Designer<br /> (Freelance)</dd>
           </div>
-
-          <div class="project-meta__item">
-            <dt class="type-body-bold text-primary">Tool</dt>
-
-            <dd class="type-description text-secondary">
-              Figma, Illustrator
-            </dd>
+          <div>
+            <dt>Tool</dt>
+            <dd>Figma, Illustrator</dd>
           </div>
-
-          <div class="project-meta__item">
-            <dt class="type-body-bold text-primary">Structure</dt>
-
-            <dd class="type-description text-secondary">Web </dd>
+          <div>
+            <dt>Structure</dt>
+            <dd>Web design</dd>
           </div>
-
-          <div class="project-meta__item">
-            <dt class="type-body-bold text-primary">Category</dt>
-
-            <dd class="type-description text-secondary">Survey Platform</dd>
+          <div>
+            <dt>Category</dt>
+            <dd>Survey Platform</dd>
           </div>
         </dl>
       </section>
 
-      <hr class="project-divider project-container container" />
+      <hr class="project-divider container" />
 
-      <!-- Summary -->
-      <section class="project-section project-container container">
+      <section class="cs-section cs-voc uni-prelaunch container" aria-labelledby="uni-prelaunch-title">
+        <header class="cs-voc-intro cs-scroll-reveal">
+          <p class="label accent">01 / PRE-LAUNCH RESEARCH</p>
+          <h2 id="uni-prelaunch-title">Understanding the Existing Experience</h2>
+        </header>
 
-        <div class="project-section__content">
-          <h2 class="type-project-title text-high-emphasis">
-            <img class="ico-body" src="./img/icon/summary.svg" alt="" />Summary
-          </h2>
-
-          <p class="type-body-headline text-secondary">
-            Worked closely with PM and engineers through weekly UX sessions to shape user-centered interaction patterns
-            for the platform. Focused on transforming complex survey-building workflows into clear, high-fidelity
-            designs guided directly by usability testing insights.
-          </p>
+        <div class="cs-voc-process">
+          <article class="cs-voc-process-card cs-scroll-reveal">
+            <p class="label secondary">01 / EVALUATION</p>
+            <img src="assets/uni-survey/existing-prototype.svg" width="32" height="32" alt="" />
+            <div class="cs-voc-card-copy">
+              <h3>Existing Prototype</h3>
+              <p class="secondary">Reviewed the Bootstrap-based UI.</p>
+            </div>
+          </article>
+          <img class="cs-voc-process-arrow" src="assets/uni-survey/arrow.svg" width="24" height="24" alt="" />
+          <article class="cs-voc-process-card cs-scroll-reveal">
+            <p class="label secondary">02 / FEEDBACK</p>
+            <img src="assets/uni-survey/design-interviews.svg" width="32" height="32" alt="" />
+            <div class="cs-voc-card-copy">
+              <h3>Design Interviews</h3>
+              <p class="secondary">Gathered interview feedback and reviewed usability findings.</p>
+            </div>
+          </article>
+          <img class="cs-voc-process-arrow" src="assets/uni-survey/arrow.svg" width="24" height="24" alt="" />
+          <article class="cs-voc-process-card cs-voc-process-analysis cs-scroll-reveal">
+            <p class="label accent">03 / ANALYSIS</p>
+            <img src="assets/uni-survey/design-priorities.svg" width="32" height="32" alt="" />
+            <div class="cs-voc-card-copy">
+              <h3>Design Priorities</h3>
+              <p class="secondary">Identified key workflow and interaction improvements.</p>
+            </div>
+          </article>
         </div>
       </section>
 
-      <!-- Analysis -->
-      <section class="project-section project-container container">
+      <hr class="project-divider container" />
 
-        <div class="project-section__content">
-          <h2 class="type-project-title text-high-emphasis">
-            <img class="ico-body" src="./img/icon/voc.svg" alt="" />Interview
-          </h2>
+      <section class="cs-section cs-voc uni-review container" aria-labelledby="uni-review-title">
+        <header class="uni-review-header cs-scroll-reveal">
+          <p class="label accent">EXISTING PRODUCT / UI REVIEW</p>
+          <h2 class="cs-section-title" id="uni-review-title">What the Interviews Revealed</h2>
+          <p class="secondary">The Bootstrap-based prototype helped reveal where survey workflows needed clearer
+            structure and guidance.</p>
+        </header>
 
-          <div class="content-stack">
-            <div class="body-copy">
-              <p class="type-body text-secondary">
-                Conducted pre-launch design interviews using the available Bootstrap UI, then utilized the feedback to
-                design and improve the UX beyond template limitations.
-              </p>
-
+        <div class="uni-review-layout">
+          <section class="uni-review-group" aria-labelledby="uni-prototype-title">
+            <h3 class="type-body secondary" id="uni-prototype-title">ORIGINAL PROTOTYPE</h3>
+            <div class="uni-prototype-grid cs-scroll-reveal">
+              <img src="assets/uni-survey/prototype-top-left.png" width="1922" height="968"
+                alt="Original prototype, top-left screen" />
+              <img src="assets/uni-survey/prototype-top-right.png" width="1922" height="967"
+                alt="Original prototype, top-right screen" />
+              <img src="assets/uni-survey/prototype-bottom-left.png" width="1922" height="965"
+                alt="Original prototype, bottom-left screen" />
+              <img src="assets/uni-survey/prototype-bottom-right.png" width="1922" height="967"
+                alt="Original prototype, bottom-right screen" />
             </div>
+          </section>
 
-            <!-- Inquiry Overview -->
-            <section class="content-block">
-
-              <div class="detail-block">
-                <h3 class="type-body-bold text-primary">
-                  Previous UX
-                </h3>
-                <img src="./img/uni_previous.png" alt="ARTiPIO project cover image" />
-
-
-                <div class="data-card-grid">
-                  <article class="data-card">
-                    <h4 class="type-body-bold text-primary">
-                      How would you rate the level of professionalism?
-                    </h4>
-                    <p class="type-body-small text-secondary">
-                      Medium <br>
-                      It shows that effort was made, and it looks more professional than Naver or Google Forms. However,
-                      it feels cluttered and lacks accessibility.
-
-                    </p>
-                  </article>
-
-                  <article class="data-card">
-                    <h4 class="type-body-bold text-primary">
-                      What are your first impressions? </h4>
-                    <p class="type-body-small text-secondary">
-                      It looks clean, but visually cluttered information, unclear home categories, uniform colors, and a
-                      lack of headings make it confusing to navigate.
-                    </p>
-                  </article>
-
-                  <article class="data-card">
-                    <h4 class="type-body-bold text-primary">
-                      How would you rate the design quality? </h4>
-                    <p class="type-body-small text-secondary">
-                      C+
-                      As the color consistency fails to reflect visual hierarchy according to importance, and it is
-                      unclear why the header and buttons share the same color.
-                    </p>
-                  </article>
-
-                  <article class="data-card">
-                    <h4 class="type-body-bold text-primary">
-                      What were your thoughts on the color palette?</h4>
-                    <p class="type-body-small text-secondary">
-                      The purple feels too strong for a business brand where blue might be more appropriate, creating a
-                      disconnect between the logo and the overall design. </p>
-                  </article>
+          <section class="uni-review-group" aria-labelledby="uni-findings-title">
+            <h3 class="type-body secondary" id="uni-findings-title">KEY INTERVIEW FINDINGS</h3>
+            <div class="uni-findings-grid">
+              <article class="cs-voc-process-card cs-scroll-reveal">
+                <img src="assets/uni-survey/information-overload.svg" width="32" height="32" alt="" />
+                <div class="cs-voc-card-copy">
+                  <h4 class="type-body-headline">Information Overload</h4>
+                  <p class="secondary">Dense content made the interface difficult to scan.</p>
                 </div>
+                <p class="type-body-small">“It feels cluttered.”</p>
+              </article>
+              <article class="cs-voc-process-card cs-scroll-reveal">
+                <img src="assets/uni-survey/unclear-navigation.svg" width="32" height="32" alt="" />
+                <div class="cs-voc-card-copy">
+                  <h4 class="type-body-headline">Unclear Navigation</h4>
+                  <p class="secondary">Unclear categories and headings made navigation confusing.</p>
+                </div>
+                <p class="type-body-small">“Confusing to navigate.”</p>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
 
-              </div>
+      <hr class="project-divider container" />
 
-
-            </section>
+      <section class="project-section project-container container">
+        <div class="project-section__content">
+          <div class="content-stack">
             <section class="uni-research" aria-labelledby="uni-research-title">
-              <header class="uni-research-header">
-                <div class="cs-divider" aria-hidden="true"></div>
+              <header class="uni-research-header cs-scroll-reveal">
                 <div class="uni-research-kicker">
                   <p class="label accent">RESEARCH SYNTHESIS / UNI SURVEY</p>
                   <p class="label secondary">PERSONAS + JOURNEY</p>
                 </div>
-                <h3 id="uni-research-title">Different users. Shared friction.</h3>
+                <h2 class="cs-section-title" id="uni-research-title">Different users. Shared friction.</h2>
                 <p class="type-body secondary">Three user perspectives revealed where the survey journey needed clearer
                   guidance and faster access to results.</p>
               </header>
 
               <div class="uni-research-grid">
-                <section class="uni-research-panel" aria-labelledby="uni-needs-title">
+                <section class="uni-research-panel cs-scroll-reveal" aria-labelledby="uni-needs-title">
                   <header class="uni-research-panel-header">
                     <p class="label accent">01 / USER NEEDS</p>
                     <h4 id="uni-needs-title">Who are we designing for?</h4>
@@ -255,7 +249,7 @@
                   </div>
                 </section>
 
-                <section class="uni-research-panel" aria-labelledby="uni-journey-title">
+                <section class="uni-research-panel cs-scroll-reveal" aria-labelledby="uni-journey-title">
                   <header class="uni-research-panel-header">
                     <p class="label accent">02 / EXPERIENCE JOURNEY</p>
                     <h4 id="uni-journey-title">Where does friction peak?</h4>
@@ -314,167 +308,111 @@
                 </section>
               </div>
 
-              <footer class="uni-research-footer type-body-small secondary">
-                <div class="cs-divider" aria-hidden="true"></div>
-                <p>Research synthesis / Condensed from the original UNI SURVEY personas and journey map</p>
-              </footer>
+
             </section>
           </div>
         </div>
       </section>
 
 
-      <!-- Issue 1 -->
-      <section class="project-section project-container container">
+      <section class="cs-section cs-redesign uni-home-redesign container" aria-labelledby="uni-home-redesign-title">
+        <header class="cs-redesign-header cs-scroll-reveal">
+          <p class="label accent">01 / HOME REDESIGN</p>
+          <h2 id="uni-home-redesign-title">Making Survey Creation Easier to Navigate</h2>
+        </header>
 
-        <div class="project-section__content">
-          <h2 class="type-project-title">
-            <img class="ico-body" src="./img/icon/issue.svg" alt="" />Home
-          </h2>
-
-
-
-          <div class="detail-content">
-            <!-- Problem -->
-            <div class="detail-block">
-              <h4 class="type-body-bold text-primary">
-                Problem
-              </h4>
-
-              <p class="type-body text-secondary">
-                The home screen suffered from a severe lack of visual hierarchy and structural clarity, causing
-                significant cognitive confusion among users regarding the main categories. New users faced a cold start
-                with multiple "empty states" that failed to provide immediate onboarding value. Additionally, critical
-                GUI flaws introduced functional friction: using identical star icons for distinct features created
-                ambiguity, while the repetitive use of primary brand colors led to poor contrast, making it difficult to
-                distinguish key buttons and call-to-actions.
-              </p>
-            </div>
-
-
-
-            <!-- Previous UX -->
-
-            <!-- Revised UX -->
-            <div class="media-detail__content">
-
-              <div class="detail-block">
-                <h4 class="type-body-bold text-primary">
-                  Revised UX
-                </h4>
-                <img src="./img/uni_home.png" alt="ARTiPIO project cover image" />
-              </div>
-            </div>
-            <div class="media-detail">
-
-
-
-
-              <div class="media-detail__description">
-                <div class="detail-block">
-                  <h4 class="type-body-bold text-primary">
-                    Template-Centric Restructuring
-                  </h4>
-                  <p class="type-body text-secondary">
-                    Prioritized ready-to-use templates at the top to eliminate "empty states" for new users,
-                    reorganizing the main layout into three intuitive content pillars based on user intent.
-                  </p>
-                </div>
-              </div>
-              <div class="media-detail__description">
-                <div class="detail-block">
-
-                  <h4 class="type-body-bold text-primary">
-                    Global Sidebar Navigation </h4>
-                  <p class="type-body text-secondary">
-                    Introduced a persistent sidebar menu on the left to display the platform's core architecture at a
-                    glance, drastically improving feature discoverability and accessibility. <br>
-                  </p>
-                  <img src="./img/uni_nav.svg" alt="ARTiPIO project cover image" />
-
-                </div>
-              </div>
-
-            </div>
+        <div class="cs-redesign-layout">
+          <figure class="cs-redesign-preview cs-scroll-reveal">
+            <img src="assets/uni-survey/home-redesign.png" width="3840" height="3010"
+              alt="Redesigned UNI SURVEY Home page with a persistent sidebar, survey templates, My Surveys, and Open Surveys." />
+            <span class="uni-home-redesign-marker label" style="--marker-x: 8%; --marker-y: 37%;" aria-hidden="true">01</span>
+            <span class="uni-home-redesign-marker label" style="--marker-x: 94%; --marker-y: 16%;" aria-hidden="true">02</span>
+            <span class="uni-home-redesign-marker label" style="--marker-x: 94%; --marker-y: 58%;" aria-hidden="true">03</span>
+          </figure>
+          <article class="cs-redesign-card cs-redesign-card-one cs-scroll-reveal">
+            <p class="label accent">DESIGN 01</p>
+            <h3>Adding a Sidebar</h3>
+            <p class="secondary">Made core features accessible through persistent navigation.</p>
+            <span class="cs-redesign-connector" aria-hidden="true"></span>
+          </article>
+          <div class="uni-home-redesign-callouts">
+            <article class="cs-redesign-card cs-redesign-card-two cs-scroll-reveal">
+              <p class="label accent">DESIGN 02</p>
+              <h3>Emphasizing Templates</h3>
+              <p class="secondary">Highlighted ready-to-use templates to help new users get started.</p>
+              <span class="cs-redesign-connector" aria-hidden="true"></span>
+            </article>
+            <article class="cs-redesign-card cs-redesign-card-two cs-scroll-reveal">
+              <p class="label accent">DESIGN 03</p>
+              <h3>Three Main Contents</h3>
+              <p class="secondary">Organized the Home page into Templates, My Surveys, and Open Surveys.</p>
+              <span class="cs-redesign-connector" aria-hidden="true"></span>
+            </article>
           </div>
         </div>
       </section>
 
+      <hr class="project-divider container" />
 
-      <section class="project-section project-container container">
+      <section class="cs-section cs-redesign uni-sampling-redesign container" aria-labelledby="uni-sampling-redesign-title">
+        <header class="cs-redesign-header cs-scroll-reveal">
+          <p class="label accent">02 / SAMPLING REDESIGN</p>
+          <h2 id="uni-sampling-redesign-title">Making Complex Settings Feel Simple</h2>
+        </header>
 
-        <div class="project-section__content">
-          <h2 class="type-project-title"><img class="ico-body" src="./img/icon/issue.svg" alt="" />My Survey</h2>
+        <div class="uni-sampling-problems">
+          <article class="cs-deposit-problem cs-scroll-reveal">
+            <p class="label accent">PROBLEM 01</p>
+            <h3>Fragmented Controls</h3>
+            <p class="secondary">Scattered condition buttons made survey settings difficult to navigate.</p>
+          </article>
+          <article class="cs-deposit-problem cs-scroll-reveal">
+            <p class="label accent">PROBLEM 02</p>
+            <h3>Unclear Progress</h3>
+            <p class="secondary">Users couldn't easily identify their current step in the survey creation process.</p>
+          </article>
+        </div>
 
+        <div class="uni-sampling-transition cs-scroll-reveal">
+          <span class="accent" aria-hidden="true">↓</span>
+          <p class="label">DESIGN IMPROVEMENTS</p>
+        </div>
 
-
-          <div class="detail-content">
-            <!-- Problem -->
-            <div class="detail-block">
-              <h4 class="type-body-bold text-primary">
-                Problem </h4>
-
-              <p class="type-body text-secondary">
-                The sampling setup page featured fragmented and disorganized condition buttons, which severely increased
-                cognitive load and made it difficult for users to locate key options intuitively. Additionally, the
-                entire creation flow lacked a clear visual timeline, preventing users from recognizing their current
-                step within the sequence at a glance. Lastly, the quota and respondent allocation tables were overly
-                rigid and tedious to manage, causing high interaction fatigue during detailed survey configurations.
-              </p>
-            </div>
-            <div class="media-detail__content">
-
-              <div class="detail-block">
-                <h4 class="type-body-bold text-primary">
-                  Revised UX
-                </h4>
-                <img src="./img/uni_mysurvey.png" alt="ARTiPIO project cover image" />
-              </div>
-            </div>
-            <div class="media-detail is-half-split">
-
-              <div class="media-detail__description">
-                <div class="detail-block">
-                  <h4 class="type-body-bold text-primary">
-                    Intuitive Settings & State-Driven UI </h4>
-                  <p class="type-body text-secondary">
-                    Categorized sampling condition buttons by type and applied unique UI styling for each interactive
-                    state—such as Default, Click, and Selected—to guide users effortlessly through the selection process
-                    and minimize visual noise.
-                  </p>
-                </div>
-              </div>
-              <div class="media-detail__description">
-                <div class="detail-block">
-
-                  <h4 class="type-body-bold text-primary">
-                    Clear Process Navigation</h4>
-                  <p class="type-body text-secondary">
-                    Introduced a structured visual sequence (Sample → Creating → Payment → Process → Result) at the top
-                    of the interface, providing absolute clarity on the current status and guiding the user seamlessly
-                    through the next steps. </p>
-
-                </div>
-              </div>
-
-            </div>
-
-          </div>
+        <div class="cs-redesign-layout">
+          <figure class="cs-redesign-preview cs-scroll-reveal">
+            <img src="assets/uni-survey/sampling-redesign.png" width="3030" height="2160"
+              alt="Sampling settings with a creation progress indicator, respondent count, and filtering controls." />
+            <span class="uni-redesign-marker label" style="--marker-x: 24%; --marker-y: 32%;" aria-hidden="true">01</span>
+            <span class="uni-redesign-marker label" style="--marker-x: 79%; --marker-y: max(6%, var(--space-2));" aria-hidden="true">02</span>
+          </figure>
+          <article class="cs-redesign-card cs-redesign-card-one cs-scroll-reveal">
+            <p class="label accent">DESIGN 01</p>
+            <h3>Intuitive Settings</h3>
+            <p class="secondary">Grouped respondent counts, filters, and selection states into clearer controls.</p>
+            <span class="cs-redesign-connector" aria-hidden="true"></span>
+          </article>
+          <article class="cs-redesign-card cs-redesign-card-two cs-scroll-reveal">
+            <p class="label accent">DESIGN 02</p>
+            <h3>Clear Process</h3>
+            <p class="secondary">Made each stage of survey creation visible through a clear progress indicator.</p>
+            <span class="cs-redesign-connector" aria-hidden="true"></span>
+          </article>
         </div>
       </section>
 
-      <!-- edge case -->
+      <hr class="project-divider container" />
+
       <section class="project-section project-container container">
 
         <div class="project-section__content">
-          <h2 class="type-project-title"><img class="ico-body" src="./img/icon/edge.svg" alt="" />Result Page
+          <h2 class="type-project-title cs-scroll-reveal"><img class="ico-body" src="./img/icon/edge.svg" alt="" />Result Page
           </h2>
 
 
 
           <div class="detail-content">
             <!-- intro -->
-            <div class="detail-block">
+            <div class="detail-block cs-scroll-reveal">
               <h3 class="type-body-bold text-primary">
                 Problem </h3>
 
@@ -489,7 +427,7 @@
             <!-- Revised UX -->
             <div class="media-detail__content">
 
-              <div class="detail-block">
+              <div class="detail-block cs-scroll-reveal">
                 <h4 class="type-body-bold text-primary">
                   Revised UX
                 </h4>
@@ -499,7 +437,7 @@
 
 
             <div class="media-detail__description">
-              <div class="detail-block">
+              <div class="detail-block cs-scroll-reveal">
                 <h4 class="type-body-bold text-primary">
                   Unified Dashboard </h4>
                 <p class="type-body text-secondary">
@@ -518,7 +456,7 @@
       <section class="project-section project-container container">
 
         <div class="project-section__content">
-          <h2 class="type-project-title"><img class="ico-body" src="./img/icon/ia.svg" alt="" />Prototype
+          <h2 class="type-project-title cs-scroll-reveal"><img class="ico-body" src="./img/icon/ia.svg" alt="" />Prototype
           </h2>
 
           <h3 class="type-body-bold text-primary">
@@ -526,7 +464,7 @@
 
           <div class="detail-content">
             <!-- Problem -->
-            <div class="detail-block">
+            <div class="detail-block cs-scroll-reveal">
 
 
               <p class="type-body text-secondary">
@@ -539,7 +477,7 @@
 
             <!-- IA structure -->
             <div class="media-detail__content">
-              <video id="portfolioVideo" class="media-detail__visual" autoplay loop muted playsinline
+              <video id="portfolioVideo" class="media-detail__visual cs-scroll-reveal" autoplay loop muted playsinline
                 style="display: block; width: 100%; height: auto;">
                 <source src="./img/uni_proto.mp4" type="video/mp4">
                 Your browser does not support the video tag.
@@ -547,7 +485,7 @@
               <div class="detail-content">
 
                 <!-- 프로토타입 설명 텍스트 -->
-                <div class="detail-block">
+                <div class="detail-block cs-scroll-reveal">
                   <p class="type-body text-secondary">
                     This prototype demonstrates the seamless user flow from the main dashboard straight to the survey
                     results page. By optimizing the navigation path, it eliminates unnecessary steps and allows users to
@@ -556,7 +494,7 @@
                 </div>
 
                 <!-- 💡 비디오 태그가 성공했던 구조(media-detail__content)를 그대로 빌려와 iframe을 감쌉니다 -->
-                <div class="media-detail__content" style="margin-top: 30px;">
+                <div class="media-detail__content cs-scroll-reveal" style="margin-top: 30px;">
                   <iframe src="./prototyping/index.html" width="100%" height="600"
                     style="display: block; width: 100%; border: 1px solid #ddd; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);"
                     title="Prototyping Demo">
