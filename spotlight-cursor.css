@@ -1,0 +1,36 @@
+.spotlight-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  visibility: hidden;
+  transition: width .28s cubic-bezier(.2, .8, .2, 1), height .28s cubic-bezier(.2, .8, .2, 1);
+}
+
+.spotlight-cursor.is-expanded {
+  width: 56px;
+  height: 56px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.spotlight-cursor-active,
+  html.spotlight-cursor-active * {
+    cursor: none !important;
+  }
+
+  .spotlight-cursor-active .spotlight-cursor {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-cursor {
+    transition: none;
+  }
+}

@@ -89,6 +89,7 @@ a:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
+.homepage a:hover { text-decoration: none; }
 img {
   display: block;
   max-width: 100%;
@@ -167,8 +168,39 @@ img {
   gap: var(--space-8);
   padding-block: var(--space-11) var(--space-12);
 }
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  align-items: center;
+}
+.hero.home-hero { padding-top: var(--space-4); }
+.home-hero-content {
+  display: grid;
+  gap: var(--space-8);
+  container-type: inline-size;
+}
+.home-hero h1 {
+  min-width: 0;
+  font-size: var(--home-hero-title-size, min(var(--display-hero-font-size), 3.6vw));
+  font-size: var(--home-hero-title-size, min(var(--display-hero-font-size), 10cqi));
+  white-space: nowrap;
+}
+.home-hero-visual {
+  position: relative;
+  height: max(22rem, 42vw);
+  max-height: 400px;
+}
+.home-hero-network {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: calc(100% + var(--space-8));
+  height: clamp(22rem, 42vw, 31.25rem);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
 .introduction,
-.work-directory,
 .project-index,
 .footer-bottom {
   display: flex;
@@ -187,8 +219,7 @@ h1 {
   letter-spacing: var(--display-hero-letter-spacing);
 }
 .work-directory {
-  border-top: 1px solid var(--border-default);
-  padding-top: var(--space-5);
+  padding-bottom: var(--space-8);
 }
 .projects {
   display: flex;
@@ -441,6 +472,19 @@ h2 {
     padding-block: var(--space-8) var(--space-10);
     gap: var(--space-7);
   }
+  .home-hero { grid-template-columns: minmax(0, 1fr); }
+  .hero.home-hero { padding-top: var(--space-3); }
+  .home-hero-content { gap: var(--space-7); }
+  .work-directory { padding-bottom: var(--space-7); }
+  .home-hero h1 {
+    font-size: var(--display-hero-font-size);
+    white-space: normal;
+  }
+  .home-hero-visual { height: max(17.75rem, 65vw); }
+  .home-hero-network {
+    width: calc(100% + var(--space-3));
+    height: clamp(17.75rem, 65vw, 26rem);
+  }
   .introduction {
     align-items: flex-start;
     flex-direction: column;
@@ -504,13 +548,6 @@ h2 {
   }
   .hero {
     padding-top: var(--space-6);
-  }
-  .work-directory {
-    align-items: flex-start;
-    gap: var(--space-3);
-  }
-  .work-directory a {
-    text-align: right;
   }
   .project-index {
     gap: var(--space-3);

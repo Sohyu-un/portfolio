@@ -11,9 +11,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="newstyle.css" />
+  <script src="home-hero.js" defer></script>
+  <link rel="stylesheet" href="spotlight-cursor.css" />
+  <script src="spotlight-cursor.js" defer></script>
 </head>
 
-<body id="top">
+<body class="homepage" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header container">
     <a class="brand" href="index.html" aria-label="Selena — homepage">Selena</a>
@@ -24,19 +27,23 @@
     </nav>
   </header>
   <main id="main" class="container">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="introduction">
-        <p class="greeting">Hi, I’m Selena Kim.</p>
-        <p class="label secondary">PRODUCT DESIGN / PORTFOLIO</p>
+    <section class="hero home-hero" aria-labelledby="hero-title">
+      <div class="home-hero-content">
+        <div class="introduction">
+          <p class="greeting">Hi, I’m Selena Kim.</p>
+        </div>
+        <h1 id="hero-title" data-spotlight-hover>I find the<br class="desktop-break" /> <span class="accent">structure</span> behind<br
+            class="desktop-break" /> complex problems.</h1>
       </div>
-      <h1 id="hero-title">I find the <span class="accent">structure</span><br class="desktop-break" /> behind complex problems.</h1>
-      <div class="work-directory label">
-        <p>SELECTED WORK / 01—04</p>
-        <a class="accent" href="#work">EXPLORE BELOW <span aria-hidden="true">↓</span></a>
+      <div class="home-hero-visual" aria-hidden="true">
+        <canvas class="home-hero-network"></canvas>
       </div>
     </section>
+    <div class="work-directory label">
+      <p>SELECTED WORK / 01—04</p>
+    </div>
     <section id="work" class="projects" aria-label="Selected projects">
-      <article class="project project-featured" aria-labelledby="artipio-title"
+      <article class="project project-featured" aria-labelledby="artipio-title" data-spotlight-hover
         onclick="if (!event.target.closest('a') && !window.getSelection().toString()) location.href = 'artipio_new.html';">
         <a class="project-artwork artipio-artwork" href="artipio_new.html" aria-label="Explore ARTiPIO">
           <img class="project-media__image" src="./img/artipio_thumb.png" data-static="./img/artipio_thumb.png"
@@ -67,8 +74,8 @@
             <div class="project-index label"><span class="accent">/02</span><span class="secondary">SURVEY WEB
                 PLATFORM</span></div>
             <h2 id="uni-title"><a class="project-title-link" href="Uni%20Survey.html">Uni Survey</a></h2>
-            <p class="project-description">UNI SURVEY is a one-stop web platform designed to streamline the entire
-              survey process.</p>
+            <p class="project-description"><a href="Uni%20Survey.html" draggable="false">UNI SURVEY is a one-stop web
+                platform designed to streamline the entire survey process.</a></p>
             <a class="project-action" href="Uni%20Survey.html"><span>Explore project</span><span class="action-arrow"
                 aria-hidden="true">↗&#xFE0E;</span><span class="sr-only">: Uni Survey</span></a>
           </div>
@@ -82,7 +89,10 @@
           <div class="project-copy">
             <div class="project-index label"><span class="accent">/03</span><span class="secondary">GEORGIA TECH · ACADEMIC TEAM PROJECT</span></div>
             <h2 id="trellis-title"><a class="project-title-link" href="https://sohyu-un.github.io/Trellis/" target="_blank" rel="noopener noreferrer">Trellis — AI prototyping</a></h2>
-            <p class="project-description">A two-week academic team project where we designed a mentor-matching service for parents returning to work and brought it to life through AI-assisted prototyping.</p>
+            <p class="project-description"><a href="https://sohyu-un.github.io/Trellis/" target="_blank"
+                rel="noopener noreferrer" draggable="false">A two-week academic team project where we designed a
+                mentor-matching service for parents returning to work and brought it to life through AI-assisted
+                prototyping.</a></p>
             <a class="project-action" href="https://sohyu-un.github.io/Trellis/" target="_blank" rel="noopener noreferrer"><span>Explore project</span><span class="action-arrow"
                 aria-hidden="true">↗&#xFE0E;</span><span class="sr-only">: Trellis</span></a>
           </div>
@@ -99,8 +109,8 @@
             <div class="project-index label"><span class="accent">/04</span><span class="secondary">SHORT-FORM VIDEO
                 APP</span></div>
             <h2 id="baund-title"><a class="project-title-link" href="baund.html">Baund</a></h2>
-            <p class="project-description">Bound is a mobile app for emerging creators to share their short-form videos
-              and discover trending content.</p>
+            <p class="project-description"><a href="baund.html" draggable="false">Bound is a mobile app for emerging
+                creators to share their short-form videos and discover trending content.</a></p>
             <a class="project-action" href="baund.html"><span>Explore project</span><span class="action-arrow"
                 aria-hidden="true">↗&#xFE0E;</span><span class="sr-only">: Baund</span></a>
           </div>

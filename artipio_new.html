@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="newstyle.css" />
   <link rel="stylesheet" href="case-study.css" />
   <script src="artipio-development.js" defer></script>
+  <link rel="stylesheet" href="spotlight-cursor.css" />
+  <script src="spotlight-cursor.js" defer></script>
 </head>
 
 <body class="case-study" id="top">
@@ -366,7 +368,7 @@
           <div class="cs-consent-comparison-labels label" aria-hidden="true">
             <span class="secondary">Before</span><span class="cs-consent-accent">After</span>
           </div>
-          <div class="cs-consent-comparison-stage">
+          <div class="cs-consent-comparison-stage" data-native-cursor>
             <div class="cs-consent-comparison-screens">
               <img src="img/artipio-event.gif" width="698" height="1404" draggable="false"
                 alt="Redesigned event page with an option to update marketing consent before participating." />
@@ -615,7 +617,7 @@
         <h2 id="cs-purchase-gallery-title">More of the Experience</h2>
         <p class="secondary">Explore selected interface screens from the product.</p>
       </header>
-      <div class="cs-purchase-gallery-stage" role="group" tabindex="0" aria-label="Purchase experience screens"
+      <div class="cs-purchase-gallery-stage" role="group" tabindex="0" data-native-cursor aria-label="Purchase experience screens"
         aria-keyshortcuts="ArrowLeft ArrowRight">
         <img class="cs-purchase-gallery-screen" src="assets/artipio/views/출금%20계좌%20등록.png"
           width="563" height="1218" alt="Withdrawal Account screen" data-title="Withdrawal Account" loading="lazy"
