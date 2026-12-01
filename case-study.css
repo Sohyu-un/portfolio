@@ -155,9 +155,13 @@
 }
 .case-study .cs-voc-intro .label,
 .case-study .cs-voc-process-card .label { font-weight: 700; }
-.case-study .cs-voc-process { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); gap: var(--space-1); align-items: center; }
+.case-study .cs-voc-process { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); gap: var(--space-1); }
+.case-study .cs-voc-process-arrow { align-self: center; }
 .case-study .cs-voc-process-card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); border-radius: var(--space-5); background: var(--background-surface); min-width: 0; }
-.case-study .cs-voc-process-analysis { border: 2px solid var(--text-accent); background: var(--background-default); }
+.case-study .cs-voc-process-analysis {
+  box-shadow: inset 0 0 0 2px var(--text-accent);
+  background: var(--background-default);
+}
 .case-study .cs-voc-card-copy { display: grid; gap: var(--space-1); }
 .case-study .cs-voc-process-card > img,
 .case-study .cs-voc-card > img { flex-shrink: 0; }
