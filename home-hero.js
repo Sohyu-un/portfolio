@@ -150,7 +150,7 @@
       }
     }
 
-    const limit = size * .166;
+    const limit = size * .135;
     for (let index = 0; index < points.length; index++) {
       for (let other = index + 1; other < points.length; other++) {
         const first = points[index];
