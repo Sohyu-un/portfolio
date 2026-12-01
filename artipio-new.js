@@ -25,7 +25,7 @@
         });
       };
       register('.cs-hero-copy.cs-scroll-reveal, .cs-section-header, .cs-deposit-header, .cs-redesign-header, .cs-consent-header, .uni-review-header');
-      register('.cs-overview-intro, .cs-deposit-preview, .cs-redesign-preview, .cs-consent-existing, .cs-consent-animation, .uni-overview .cs-metadata, .uni-prototype-grid', 100);
+      register('.cs-overview-intro, .cs-deposit-preview, .cs-redesign-preview, .cs-consent-comparison, .uni-overview .cs-metadata, .uni-prototype-grid', 100);
       register('.cs-milestone', 100, 100);
       register('.cs-voc-intro');
       register('.cs-voc-process > .cs-voc-process-card', 100, 100);
@@ -38,7 +38,7 @@
       register('.cs-deposit-quote', 200, 100);
       register('.cs-redesign-card:not(.uni-sampling-redesign .cs-redesign-card)', 200, 100);
       register('.uni-sampling-redesign .cs-redesign-card', 200, 100);
-      register('.cs-consent-problem-list > article', 200, 100);
+      register('.cs-consent-problem-layout > article', 200, 100);
       register('.cs-consent-quote', 200, 100);
       register('.cs-consent-solutions > article', 200, 100);
       register('.cs-edge-header, .cs-edge-values, .cs-edge-layout');
@@ -346,4 +346,174 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeJourney, { once: true });
   else initializeJourney();
+})();
+
+(() => {
+  const initializeConsentComparison = () => {
+    const comparison = document.querySelector('.cs-consent-comparison');
+    if (!comparison) return;
+    const stage = comparison.querySelector('.cs-consent-comparison-stage');
+    const handle = comparison.querySelector('.cs-consent-comparison-handle');
+    let position = Number(handle.getAttribute('aria-valuenow'));
+    let activePointer = null;
+    let grabOffset = 0;
+
+    const setPosition = value => {
+      position = Math.max(0, Math.min(100, value));
+      const before = Math.round(position);
+      comparison.style.setProperty('--consent-before', `${position}%`);
+      handle.setAttribute('aria-valuenow', before);
+      handle.setAttribute('aria-valuetext', `${before}% Before, ${100 - before}% After`);
+    };
+
+    handle.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || activePointer !== null) return;
+      const bounds = stage.getBoundingClientRect();
+      activePointer = event.pointerId;
+      grabOffset = event.clientX - (bounds.left + bounds.width * position / 100);
+      handle.focus({ preventScroll: true });
+      handle.setPointerCapture(activePointer);
+    });
+
+    handle.addEventListener('pointermove', event => {
+      if (event.pointerId !== activePointer) return;
+      const bounds = stage.getBoundingClientRect();
+      if (bounds.width) setPosition((event.clientX - bounds.left - grabOffset) / bounds.width * 100);
+    });
+
+    handle.addEventListener('lostpointercapture', event => {
+      if (event.pointerId === activePointer) activePointer = null;
+    });
+
+    handle.addEventListener('keydown', event => {
+      let next;
+      switch (event.key) {
+        case 'ArrowLeft':
+        case 'ArrowDown':
+          next = position - 5;
+          break;
+        case 'ArrowRight':
+        case 'ArrowUp':
+          next = position + 5;
+          break;
+        case 'Home':
+          next = 0;
+          break;
+        case 'End':
+          next = 100;
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+      setPosition(next);
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeConsentComparison, { once: true });
+  } else {
+    initializeConsentComparison();
+  }
+})();
+
+(() => {
+  const initializePurchaseGallery = () => {
+    const gallery = document.querySelector('.cs-purchase-gallery');
+    if (!gallery) return;
+
+    const stage = gallery.querySelector('.cs-purchase-gallery-stage');
+    const screens = Array.from(stage.querySelectorAll('.cs-purchase-gallery-screen'));
+    const cursor = stage.querySelector('.cs-purchase-gallery-cursor');
+    const title = gallery.querySelector('.cs-purchase-gallery-active');
+    const mobile = window.matchMedia('(max-width: 700px)');
+    let position = screens.findIndex(screen => screen.getAttribute('aria-current') === 'true');
+    let cursorDirection = 1;
+    let touchStart = null;
+
+    const updateCursorAvailability = () => {
+      cursor.classList.toggle('is-disabled', !screens[position + cursorDirection]);
+    };
+
+    const render = (animate = false) => {
+      const spacing = Math.min(mobile.matches ? 175 : 236, stage.clientWidth * .28);
+      stage.classList.toggle('is-animating', animate);
+
+      screens.forEach((screen, index) => {
+        const offset = index - position;
+        const distance = Math.abs(offset);
+        const scale = 1 - Math.min(distance, 3) * .145;
+        const opacity = distance > 3.35 ? 0 : Math.max(.5, 1 - distance * .30);
+        const brightness = distance < 1 ? 1 : Math.max(.35, .55 - (distance - 1) * .20);
+        screen.style.transform = `translate(-50%, -50%) translateX(${offset * spacing}px) scale(${scale})`;
+        screen.style.opacity = opacity;
+        screen.style.filter = `brightness(${brightness})`;
+        screen.style.zIndex = 20 - distance * 3;
+        screen.setAttribute('aria-current', index === position ? 'true' : 'false');
+      });
+      const activeTitle = screens[position].dataset.title;
+      if (title.textContent !== activeTitle) title.textContent = activeTitle;
+      updateCursorAvailability();
+    };
+
+    const move = direction => {
+      const next = position + direction;
+      if (!screens[next]) return;
+      position = next;
+      render(true);
+    };
+
+    const directionAt = (clientX, bounds) => clientX < bounds.left + bounds.width / 2 ? -1 : 1;
+    const updateCursor = event => {
+      if (event.pointerType === 'touch') return;
+      const bounds = stage.getBoundingClientRect();
+      cursorDirection = directionAt(event.clientX, bounds);
+      cursor.style.left = `${event.clientX - bounds.left}px`;
+      cursor.style.top = `${event.clientY - bounds.top}px`;
+      cursor.classList.toggle('is-left', cursorDirection < 0);
+      updateCursorAvailability();
+      cursor.classList.add('is-visible');
+      stage.classList.add('is-pointer-visible');
+    };
+
+    stage.addEventListener('pointerenter', updateCursor);
+    stage.addEventListener('pointermove', updateCursor);
+    stage.addEventListener('pointerleave', () => {
+      cursor.classList.remove('is-visible');
+      stage.classList.remove('is-pointer-visible');
+    });
+    stage.addEventListener('click', event => {
+      if (!event.detail) return;
+      move(directionAt(event.clientX, stage.getBoundingClientRect()));
+    });
+    stage.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+    stage.addEventListener('touchstart', event => {
+      touchStart = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    stage.addEventListener('touchcancel', () => { touchStart = null; });
+    stage.addEventListener('touchend', event => {
+      if (!touchStart) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - touchStart.clientX;
+      const dy = end.clientY - touchStart.clientY;
+      touchStart = null;
+      if (Math.abs(dx) <= 35 || Math.abs(dx) <= Math.abs(dy)) return;
+      event.preventDefault();
+      move(dx > 0 ? -1 : 1);
+    }, { passive: false });
+    window.addEventListener('resize', () => render());
+
+    render();
+    stage.classList.add('is-ready');
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializePurchaseGallery, { once: true });
+  } else {
+    initializePurchaseGallery();
+  }
 })();

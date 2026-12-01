@@ -209,16 +209,24 @@
   gap: var(--space-1);
 }
 
-.ds-token-scales,
+.ds-token-chart,
 .ds-type-specimens {
   width: 94%;
   max-width: 82rem;
 }
 
-.ds-token-scales {
-  display: grid;
-  gap: var(--space-11);
+.ds-token-chart {
+  overflow: clip;
   margin-bottom: var(--cs-content-gap);
+}
+
+.ds-token-scales {
+  min-width: 66rem;
+  transform: scale(var(--ds-chart-scale, 1));
+  transform-origin: top left;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-11);
   padding-top: var(--space-8);
 }
 
@@ -346,26 +354,9 @@
 }
 
 @media (max-width: 1100px) {
-  .ds-token-scales,
+  .ds-token-chart,
   .ds-type-specimens {
     width: 100%;
-  }
-
-  .ds-token-scale {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    row-gap: var(--space-8);
-  }
-
-  .ds-token:nth-child(6n + 1) .ds-token-swatch {
-    border-radius: 6px 0 0 6px;
-  }
-
-  .ds-token:nth-child(6n) .ds-token-swatch {
-    border-radius: 0 6px 6px 0;
-  }
-
-  .ds-token-primary {
-    bottom: calc(100% + 4px);
   }
 }
 
@@ -373,19 +364,5 @@
   .ds-type-specimens {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: repeat(10, minmax(4.5rem, auto));
-  }
-}
-
-@media (max-width: 480px) {
-  .ds-token-scale {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .ds-token:nth-child(3n + 1) .ds-token-swatch {
-    border-radius: 6px 0 0 6px;
-  }
-
-  .ds-token:nth-child(3n) .ds-token-swatch {
-    border-radius: 0 6px 6px 0;
   }
 }

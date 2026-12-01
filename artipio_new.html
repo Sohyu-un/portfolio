@@ -314,67 +314,75 @@
         <h2 id="cs-consent-title">Users struggled to find and update event consent.</h2>
       </div>
       <div class="cs-consent-problem-layout">
-        <figure class="cs-consent-existing cs-scroll-reveal">
-          <img src="img/artipio_prev_event consent.png" width="840" height="1788"
-            alt="Existing event page with consent checkboxes at the bottom of the long page." />
+        <article class="cs-consent-card cs-scroll-reveal">
+          <p class="label secondary">01 / LOW VISIBILITY</p>
+          <div class="cs-consent-problem-detail">
+            <div class="cs-consent-icon"><img src="img/artipio-new/consent-visibility-off.svg" width="145"
+                height="145" alt="" /></div>
+            <div class="cs-consent-problem-copy">
+              <h3 class="cs-deposit-numbered-title"><span>Hidden
+                  Consent Options</span></h3>
+              <p class="secondary">Users struggled to locate consent checkboxes at the bottom of long event pages.
+              </p>
+            </div>
+          </div>
+        </article>
+        <figure class="cs-consent-quote cs-scroll-reveal">
+          <div>
+            <p class="label cs-consent-accent">USER QUOTE</p>
+            <blockquote>“I accidentally <span class="cs-consent-accent">missed selecting</span> the optional
+              agreements during sign-up. What should I do? I want to apply for the event.”</blockquote>
+          </div>
+          <figcaption class="secondary">Missed optional consent</figcaption>
         </figure>
-        <div class="cs-consent-problems">
-          <div class="cs-consent-problem-list">
-            <article class="cs-consent-card cs-scroll-reveal">
-              <p class="label secondary">01 / LOW VISIBILITY</p>
-              <div class="cs-consent-problem-detail">
-                <div class="cs-consent-icon"><img src="img/artipio-new/consent-visibility-off.svg" width="145"
-                    height="145" alt="" /></div>
-                <div class="cs-consent-problem-copy">
-                  <h3 class="cs-deposit-numbered-title"><span class="cs-deposit-problem-number">1</span><span>Hidden
-                      Consent Options</span></h3>
-                  <p class="secondary">Users struggled to locate consent checkboxes at the bottom of long event pages.
-                  </p>
-                </div>
-              </div>
-            </article>
-            <article class="cs-consent-card cs-scroll-reveal">
-              <p class="label secondary">02 / DIFFICULT TO UPDATE</p>
-              <div class="cs-consent-problem-detail">
-                <div class="cs-consent-icon"><img src="img/artipio-new/consent-update-disabled.svg" width="145"
-                    height="145" alt="" /></div>
-                <div class="cs-consent-problem-copy">
-                  <h3>Limited Return Path</h3>
-                  <p class="secondary">Users who skipped optional consent struggled to update their choices later.</p>
-                </div>
-              </div>
-            </article>
+        <article class="cs-consent-card cs-scroll-reveal">
+          <p class="label secondary">02 / DIFFICULT TO UPDATE</p>
+          <div class="cs-consent-problem-detail">
+            <div class="cs-consent-icon"><img src="img/artipio-new/consent-update-disabled.svg" width="145"
+                height="145" alt="" /></div>
+            <div class="cs-consent-problem-copy">
+              <h3>Limited Return Path</h3>
+              <p class="secondary">Users who skipped optional consent struggled to update their choices later.</p>
+            </div>
           </div>
-          <div class="cs-consent-card-pair">
-            <figure class="cs-consent-quote cs-scroll-reveal">
-              <div>
-                <p class="label cs-consent-accent">USER QUOTE</p>
-                <blockquote>“I accidentally <span class="cs-consent-accent">missed selecting</span> the optional
-                  agreements during sign-up. What should I do? I want to apply for the event.”</blockquote>
-              </div>
-              <figcaption class="secondary">Missed optional consent</figcaption>
-            </figure>
-            <figure class="cs-consent-quote cs-scroll-reveal">
-              <div>
-                <p class="label cs-consent-accent">USER QUOTE</p>
-                <blockquote>“I did not agree to the optional terms when signing up, but now <span
-                    class="cs-consent-accent">I want to change it</span> to agree. However, I don't know where to do
-                  it.”</blockquote>
-              </div>
-              <figcaption class="secondary">Difficulty updating consent</figcaption>
-            </figure>
+        </article>
+        <figure class="cs-consent-quote cs-scroll-reveal">
+          <div>
+            <p class="label cs-consent-accent">USER QUOTE</p>
+            <blockquote>“I did not agree to the optional terms when signing up, but now <span
+                class="cs-consent-accent">I want to change it</span> to agree. However, I don't know where to do
+              it.”</blockquote>
           </div>
-        </div>
+          <figcaption class="secondary">Difficulty updating consent</figcaption>
+        </figure>
       </div>
       <div class="cs-consent-header cs-scroll-reveal">
-        <p class="label cs-consent-accent">02 / CONSENT REDESIGN</p>
-        <h2 id="cs-consent-redesign-title">Making Consent Easier to Update</h2>
+        <p class="label cs-consent-accent">02 / THE REDESIGN</p>
+        <h2 id="cs-consent-redesign-title">Making Consent Easier to Find and Update</h2>
+        <p id="cs-consent-compare-help" class="secondary">Drag to compare the original and redesigned experience.</p>
       </div>
       <div class="cs-consent-redesign-layout" role="group" aria-labelledby="cs-consent-redesign-title">
-        <figure class="cs-consent-animation cs-scroll-reveal">
-          <img src="img/artipio-event.gif" width="698" height="1404"
-            alt="Animated event redesign showing accessible marketing consent updates on the promotion page." />
-        </figure>
+        <div class="cs-consent-comparison cs-scroll-reveal">
+          <div class="cs-consent-comparison-labels label" aria-hidden="true">
+            <span class="secondary">Before</span><span class="cs-consent-accent">After</span>
+          </div>
+          <div class="cs-consent-comparison-stage">
+            <div class="cs-consent-comparison-screens">
+              <img src="img/artipio-event.gif" width="698" height="1404" draggable="false"
+                alt="Redesigned event page with an option to update marketing consent before participating." />
+              <img class="cs-consent-comparison-before" src="img/artipio-new/consent-before.png" width="698"
+                height="1404" draggable="false"
+                alt="Original event page with consent controls below the event details." />
+            </div>
+            <div class="cs-consent-comparison-divider" aria-hidden="true"></div>
+            <div class="cs-consent-comparison-handle" role="slider" tabindex="0" aria-label="Event consent comparison"
+              aria-describedby="cs-consent-compare-help" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"
+              aria-valuetext="20% Before, 80% After">
+              <span aria-hidden="true"></span>
+              <span aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
         <div class="cs-consent-solutions">
           <article class="cs-consent-card cs-scroll-reveal">
             <p class="label secondary">01 / LOW VISIBILITY</p>
@@ -601,6 +609,34 @@
         </article>
       </div>
     </section>
+    <section class="cs-section cs-purchase-gallery container" aria-labelledby="cs-purchase-gallery-title">
+      <header class="cs-architecture-header">
+        <p class="label accent">ARTiPIO / UI EXPLORATION</p>
+        <h2 id="cs-purchase-gallery-title">More of the Experience</h2>
+        <p class="secondary">Explore selected interface screens from the product.</p>
+      </header>
+      <div class="cs-purchase-gallery-stage" role="group" tabindex="0" aria-label="Purchase experience screens"
+        aria-keyshortcuts="ArrowLeft ArrowRight">
+        <img class="cs-purchase-gallery-screen" src="assets/artipio/views/출금%20계좌%20등록.png"
+          width="563" height="1218" alt="Withdrawal Account screen" data-title="Withdrawal Account" loading="lazy"
+          draggable="false" />
+        <img class="cs-purchase-gallery-screen" src="assets/artipio/views/detail_bank%20modal.png"
+          width="563" height="1218" alt="Offering Gate screen" data-title="Offering Gate" loading="lazy" draggable="false" />
+        <img class="cs-purchase-gallery-screen" src="assets/artipio/views/홈_로그인%20후.png"
+          width="563" height="1218" alt="Home screen" data-title="Home" aria-current="true"
+          loading="lazy" draggable="false" />
+        <img class="cs-purchase-gallery-screen" src="assets/artipio/views/예치금%20계좌%20생성하기_은행리스트.png"
+          width="563" height="1218" alt="Bank Selection screen" data-title="Bank Selection" loading="lazy" draggable="false" />
+        <img class="cs-purchase-gallery-screen" src="assets/artipio/views/적합성%20테스트_선택.png"
+          width="563" height="1218" alt="Suitability Test screen" data-title="Suitability Test" loading="lazy" draggable="false" />
+        <span class="cs-purchase-gallery-cursor" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+        </span>
+      </div>
+      <div class="cs-purchase-gallery-caption">
+        <strong class="cs-purchase-gallery-active" aria-live="polite">Home</strong>
+      </div>
+    </section>
     <section class="cs-section cs-development" aria-labelledby="cs-development-title">
       <div class="cs-divider container" aria-hidden="true"></div>
       <header class="cs-development-header container">
@@ -710,7 +746,8 @@
           <span class="label accent" aria-hidden="true">01</span>
           <div>
             <h3 class="cs-subheading">Simplify how users complete required steps</h3>
-            <p class="secondary">Combining bank account registration and virtual account issuance into one flow let users
+            <p class="secondary">Combining bank account registration and virtual account issuance into one flow let
+              users
               complete both requirements without returning to the purchase page in between.</p>
           </div>
         </li>
@@ -718,14 +755,16 @@
           <span class="label accent" aria-hidden="true">02</span>
           <div>
             <h3 class="cs-subheading">Start with real user friction</h3>
-            <p class="secondary">Observing users at art fairs and analyzing customer inquiries helped turn recurring confusion into actionable design problems.</p>
+            <p class="secondary">Observing users at art fairs and analyzing customer inquiries helped turn recurring
+              confusion into actionable design problems.</p>
           </div>
         </li>
         <li>
           <span class="label accent" aria-hidden="true">03</span>
           <div>
             <h3 class="cs-subheading">Build for consistency from day one</h3>
-            <p class="secondary">Working with three engineers taught me the importance of shared components and design rules in maintaining a consistent product.</p>
+            <p class="secondary">Working with three engineers taught me the importance of shared components and design
+              rules in maintaining a consistent product.</p>
           </div>
         </li>
       </ol>

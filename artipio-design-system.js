@@ -91,3 +91,23 @@
 
   render();
 })();
+
+(() => {
+  const chart = document.querySelector(".ds-token-chart");
+  if (!chart) return;
+
+  const scales = chart.querySelector(".ds-token-scales");
+  const fitChart = () => {
+    const width = chart.getBoundingClientRect().width;
+    if (!width || !scales.offsetWidth) return;
+
+    const scale = Math.min(1, width / scales.offsetWidth);
+    scales.style.setProperty("--ds-chart-scale", scale);
+    chart.style.height = scale < 1 ? `${Math.ceil(scales.offsetHeight * scale)}px` : "";
+  };
+
+  fitChart();
+  const observer = new ResizeObserver(fitChart);
+  observer.observe(chart);
+  observer.observe(scales);
+})();
