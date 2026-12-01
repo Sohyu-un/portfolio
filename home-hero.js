@@ -29,6 +29,11 @@
   const context = canvas?.getContext('2d');
   if (!context) return;
   const visual = canvas.parentElement;
+  const keywords = visual.parentElement.querySelector('.home-hero-keywords');
+  const keywordAnchors = Array.from(keywords?.children ?? [], label => ({
+    label,
+    index: Number(label.dataset.networkNode)
+  }));
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const accentColor = window.getComputedStyle(canvas).getPropertyValue('--text-accent').trim();
@@ -135,6 +140,16 @@
       return { x, y, radius: node.radius, appearance: animate ? 1 - Math.pow(1 - progress, 3) : 1 };
     });
 
+    if (animate && keywords?.classList.contains('is-revealed')) {
+      for (const { label, index } of keywordAnchors) {
+        const node = nodes[index];
+        const point = points[index];
+        const dx = clamp((point.x - (width * .52 + node.x * size)) * .24, -7, 7);
+        const dy = clamp((point.y - (height * .49 + node.y * size)) * .24, -7, 7);
+        label.style.translate = `${dx}px ${dy}px`;
+      }
+    }
+
     const limit = size * .166;
     for (let index = 0; index < points.length; index++) {
       for (let other = index + 1; other < points.length; other++) {
@@ -216,11 +231,71 @@
     cancelAnimationFrame(frame);
     pointer.active = false;
     previousTime = 0;
-    if (reducedMotion.matches) draw(performance.now());
-    else frame = requestAnimationFrame(draw);
+    if (reducedMotion.matches) {
+      keywordAnchors.forEach(({ label }) => label.style.removeProperty('translate'));
+      draw(performance.now());
+    } else {
+      frame = requestAnimationFrame(draw);
+    }
   });
 
   resize();
   new ResizeObserver(resize).observe(canvas);
   if (!reducedMotion.matches) frame = requestAnimationFrame(draw);
+})();
+
+(() => {
+  const trigger = document.querySelector('.home-hero-keyword-trigger');
+  const keywords = document.querySelector('#hero-keywords');
+  if (!trigger || !keywords) return;
+
+  let hovering = false;
+  let focused = false;
+  let tapped = false;
+  let pointerType = '';
+
+  function render() {
+    const expanded = hovering || focused || tapped;
+    trigger.setAttribute('aria-expanded', String(expanded));
+    keywords.classList.toggle('is-revealed', expanded);
+  }
+
+  trigger.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return;
+    hovering = true;
+    render();
+  });
+  trigger.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
+    hovering = false;
+    render();
+  });
+  trigger.addEventListener('focus', () => {
+    focused = trigger.matches(':focus-visible');
+    render();
+  });
+  trigger.addEventListener('blur', () => {
+    focused = false;
+    render();
+  });
+  trigger.addEventListener('pointerdown', event => {
+    pointerType = event.pointerType;
+  });
+  trigger.addEventListener('click', event => {
+    if (event.detail === 0) focused = !focused;
+    else if (pointerType === 'touch' || pointerType === 'pen') tapped = !tapped;
+    render();
+  });
+  trigger.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    hovering = false;
+    focused = false;
+    tapped = false;
+    render();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!tapped || trigger.contains(event.target)) return;
+    tapped = false;
+    render();
+  });
 })();

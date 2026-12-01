@@ -5,8 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Selena Kim’s interaction design portfolio: transforming complex systems into intuitive interaction architectures." />
-  <title>Selena (Sohyun) Kim — Interaction Designer</title>
+    content="Selena Kim’s product design portfolio: finding the structure behind complex problems." />
+  <title>Selena (Sohyun) Kim — Product Designer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -33,11 +33,21 @@
         <div class="introduction">
           <p class="greeting">Hi, I’m Selena Kim.</p>
         </div>
-        <h1 id="hero-title" data-spotlight-hover>I find the<br class="desktop-break" /> <span class="accent">structure</span> behind<br
-            class="desktop-break" /> complex problems.</h1>
+        <h1 id="hero-title" data-spotlight-hover>I find the<br class="desktop-break" /> <button type="button" class="home-hero-keyword-trigger accent"
+            aria-expanded="false" aria-controls="hero-keywords">structure</button> behind<br class="desktop-break" />
+          complex problems.</h1>
       </div>
-      <div class="home-hero-visual" aria-hidden="true">
-        <canvas class="home-hero-network"></canvas>
+      <div class="home-hero-network-area">
+        <div class="home-hero-visual" aria-hidden="true">
+          <canvas class="home-hero-network"></canvas>
+        </div>
+        <ul id="hero-keywords" class="home-hero-keywords" aria-label="UX disciplines">
+          <li data-network-node="12"><span>Information Architecture</span></li>
+          <li data-network-node="51"><span>User Flow</span></li>
+          <li data-network-node="49"><span>Design Systems</span></li>
+          <li data-network-node="13"><span>Interaction Design</span></li>
+          <li data-network-node="52"><span>User Insights</span></li>
+        </ul>
       </div>
     </section>
     <div class="work-directory label">
