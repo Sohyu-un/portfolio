@@ -404,6 +404,63 @@ h1 {
   aspect-ratio: auto;
   object-fit: cover;
 }
+.homepage .webex-artwork {
+  aspect-ratio: 664 / 492;
+  background: linear-gradient(135deg, #252d53 0%, #1a3f56 52%, #175049 100%);
+}
+.homepage .webex-artwork > img {
+  height: 100%;
+}
+[data-coming-soon] .project-copy { cursor: pointer; }
+[data-coming-soon] button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+[data-coming-soon] .project-artwork { width: 100%; }
+[data-coming-soon] button:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 6px;
+}
+.coming-soon-notice {
+  box-sizing: border-box;
+  width: min(25rem, calc(100% - 2 * var(--page-gutter)));
+  padding: var(--space-5);
+  border: 1px solid var(--border-default);
+  border-radius: var(--space-5);
+  background: var(--neutral-900);
+  color: var(--text-primary);
+}
+.coming-soon-notice::backdrop { background: rgb(0 0 0 / .34); }
+.coming-soon-notice h2 {
+  margin-bottom: var(--space-2);
+  font-size: var(--heading-h3-font-size);
+  font-weight: var(--font-weight-medium);
+}
+.coming-soon-notice h2:focus { outline: none; }
+.coming-soon-notice p { font-size: var(--body-small-font-size); }
+@media (prefers-reduced-motion: no-preference) {
+  .coming-soon-notice[open] { animation: coming-soon-dialog-in 200ms ease-out both; }
+  .coming-soon-notice[open]::backdrop { animation: coming-soon-backdrop-in 200ms ease-out both; }
+  .coming-soon-notice[open].is-dismissing { animation: coming-soon-dialog-out 200ms ease-in both; }
+  .coming-soon-notice[open].is-dismissing::backdrop { animation: coming-soon-backdrop-out 200ms ease-in both; }
+}
+@keyframes coming-soon-dialog-in {
+  from { opacity: 0; scale: .98; }
+}
+@keyframes coming-soon-dialog-out {
+  to { opacity: 0; scale: .98; }
+}
+@keyframes coming-soon-backdrop-in {
+  from { opacity: 0; }
+}
+@keyframes coming-soon-backdrop-out {
+  to { opacity: 0; }
+}
 .project-copy {
   display: flex;
   flex-direction: column;

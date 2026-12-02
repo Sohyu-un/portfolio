@@ -20,6 +20,75 @@
   gap: var(--space-5);
   min-width: 0;
 }
+.about-process-intro {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+.about-process-intro .secondary { font-size: var(--body-small-font-size); }
+.about-process-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.about-process-steps li {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--space-3);
+}
+.about-process-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + (var(--space-5) - var(--space-1)) / 2);
+  width: var(--space-1);
+  height: var(--space-1);
+  border-top: 1px solid var(--text-accent);
+  border-right: 1px solid var(--text-accent);
+  transform: translateY(-50%) rotate(45deg);
+}
+.about-process-icons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--space-6);
+  color: var(--text-accent);
+}
+.about-process-icons img { object-fit: contain; }
+.about-process-steps h3 {
+  margin: 0;
+  font-size: var(--body-default-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--heading-line-height);
+}
+.about-process-steps p {
+  color: var(--text-secondary);
+  font-size: var(--body-small-font-size);
+}
+@media (max-width: 540px) {
+  .about-process-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  .about-process-steps li {
+    grid-template-columns: var(--space-11) minmax(0, 1fr);
+    gap: 0 var(--space-3);
+  }
+  .about-process-icons { grid-row: span 2; }
+  .about-process-steps li:not(:last-child)::after {
+    top: calc(100% + (var(--space-4) - var(--space-1)) / 2);
+    left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+}
 .about-toolkit {
   display: flex;
   flex-wrap: wrap;
@@ -43,7 +112,7 @@
   place-items: center;
   width: var(--space-10);
   aspect-ratio: 1;
-  border: 1px solid var(--border-default);
+  background: var(--neutral-900);
   border-radius: var(--space-3);
 }
 .about-tool-icon img {
