@@ -28,7 +28,7 @@
 .about-process-intro .secondary { font-size: var(--body-small-font-size); }
 .about-process-steps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-5);
   margin: 0;
   padding: 0;
@@ -90,39 +90,39 @@
   }
 }
 .about-toolkit {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-5);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 6rem));
+  gap: clamp(.25rem, 1.5vw, var(--space-5));
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .about-toolkit li {
   display: flex;
-  flex: 0 1 6rem;
+  min-width: 0;
   flex-direction: column;
   align-items: center;
   gap: var(--space-1);
   color: var(--text-secondary);
-  font-size: var(--label-small-font-size);
+  font-size: clamp(.5625rem, 2.5vw, var(--label-small-font-size));
   text-align: center;
 }
 .about-tool-icon {
   display: grid;
   place-items: center;
-  width: var(--space-10);
+  width: min(100%, var(--space-10));
   aspect-ratio: 1;
   background: var(--neutral-900);
   border-radius: var(--space-3);
 }
 .about-tool-icon img {
-  width: var(--space-7);
-  height: var(--space-7);
+  width: min(58%, var(--space-7));
+  height: auto;
+  aspect-ratio: 1;
   object-fit: contain;
 }
 .about-tool-icon-codex img {
-  width: var(--space-9);
-  height: var(--space-9);
+  width: min(86%, var(--space-9));
 }
 .about-email {
   align-self: flex-start;

@@ -11,5 +11,5 @@ Apple, Google, Meta, and Tesla marks — Simple Icons.
 https://github.com/simple-icons/simple-icons/tree/develop/icons
 
 Design Toolkit marks
-Figma, Photoshop, Illustrator, and VS Code — https://github.com/devicons/devicon
+Figma, Photoshop, Illustrator, VS Code, and GitHub — https://github.com/devicons/devicon
 Codex app icon — https://github.com/backnotprop/orchestrator/tree/main/assets/providers
