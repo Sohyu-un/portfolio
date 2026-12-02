@@ -187,6 +187,7 @@
 }
 .about-name-parenthetical {
   color: var(--text-secondary);
+  font-size: .8em;
   font-weight: var(--font-weight-medium);
 }
 .about-background-intro {
