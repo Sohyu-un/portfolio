@@ -82,20 +82,32 @@
   grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
   gap: var(--space-11);
   align-items: start;
-  padding-block: var(--space-10) var(--space-12);
+  padding-block: 0 var(--space-12);
 }
 @media (width > 850px) {
   .about-background { row-gap: 0; }
   .about-background-copy {
-    grid-area: 1 / 1;
+    grid-area: 2 / 1;
     align-self: center;
   }
-  .about-background-visual {
-    display: grid;
-    grid-area: 1 / 2 / span 2;
-    grid-template-rows: subgrid;
+  .about-background-visual { display: contents; }
+  .about-background-visual::before { grid-area: 1 / 2; }
+  .about-background-preview {
+    grid-area: 2 / 2;
+    align-self: center;
+    min-width: 0;
   }
-  .about-background-preview { align-self: center; }
+  .about-background-interests {
+    grid-area: 3 / 2;
+    min-width: 0;
+  }
+}
+/* Trim the top of the shared frame while keeping its bottom edge in place. */
+.about-background-visual::before {
+  content: "";
+  display: block;
+  width: 100%;
+  aspect-ratio: 12 / 1;
 }
 .about-background h1 {
   margin-bottom: var(--space-7);
@@ -103,6 +115,10 @@
   font-weight: var(--font-weight-semibold);
   line-height: 1.08;
   letter-spacing: var(--heading-letter-spacing);
+}
+.about-name-parenthetical {
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-medium);
 }
 .about-background-intro {
   color: var(--text-primary);
@@ -184,7 +200,7 @@
   container-type: inline-size;
   overflow: hidden;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
   border-radius: var(--space-8);
   background: var(--neutral-900);
 }
@@ -205,6 +221,8 @@
   transition: opacity 360ms ease-out;
 }
 .about-background-preview [data-photo="designer"] {
+  top: auto;
+  height: calc(100% * 16 / 15);
   object-position: right bottom;
   transform: scale(1.7);
   transform-origin: 42% 77%;
@@ -237,7 +255,7 @@
   .about-background {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
-    padding-block: var(--space-5) var(--space-8);
+    padding-block: 0 var(--space-8);
   }
   .about-background-intro { font-size: 1.5625rem; }
   .about-background-visual { max-width: 32.5rem; }

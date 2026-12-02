@@ -381,6 +381,10 @@ h1 {
 .project-artwork {
   display: block;
 }
+.homepage .project-artwork {
+  border-radius: var(--space-5);
+  overflow: hidden;
+}
 .project-artwork > img {
   width: 100%;
   aspect-ratio: 664 / 492;
