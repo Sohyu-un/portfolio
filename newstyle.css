@@ -205,6 +205,18 @@ img {
   font-size: var(--home-hero-title-size, min(var(--display-hero-font-size), 10cqi));
   white-space: nowrap;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-reveal-ready:not(.hero-reveal-playing) .home-hero h1 {
+    opacity: .55;
+  }
+  .hero-reveal-playing .home-hero h1 {
+    animation: home-hero-fade 720ms 160ms ease-out backwards;
+  }
+}
+@keyframes home-hero-fade {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
 .home-hero-network-area {
   position: relative;
   width: 100%;
@@ -686,5 +698,25 @@ h2 {
 @media (max-width: 800px) {
   .case-study:has(:is(#cs-summary-title, #ds-title)) {
     --page-gutter: clamp(1.25rem, calc(2.5vw + 0.5rem), 1.5rem);
+  }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .homepage .home-scroll-reveal :is(.project-artwork, .project-copy),
+  .homepage .contact-invitation.home-scroll-reveal {
+    transition: opacity 560ms ease-out, translate 560ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .homepage .home-scroll-reveal .project-copy { transition-delay: 85ms; }
+  .homepage .home-scroll-pending :is(.project-artwork, .project-copy),
+  .homepage .contact-invitation.home-scroll-pending {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  .homepage .home-scroll-reveal:focus-within :is(.project-artwork, .project-copy),
+  .homepage .contact-invitation:focus-within {
+    opacity: 1;
+    translate: none;
+    transition: none;
   }
 }

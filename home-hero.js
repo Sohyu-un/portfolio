@@ -36,8 +36,11 @@
   }));
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const accentColor = window.getComputedStyle(canvas).getPropertyValue('--text-accent').trim();
+  const palette = window.getComputedStyle(canvas);
+  const accentColor = palette.getPropertyValue('--text-accent').trim();
+  const whiteColor = palette.getPropertyValue('--text-primary').trim();
   const accentNodes = new Set([14, 15, 43, 47]);
+  const whiteNodes = new Set([4, 12, 23, 31, 38, 52]);
   const nodeCount = 57;
   const pointer = { x: 0, y: 0, active: false };
   const nodes = [];
@@ -187,6 +190,14 @@
         context.globalAlpha = point.appearance;
         context.shadowColor = accentColor;
         context.shadowBlur = 8 * context.getTransform().a;
+        context.fill();
+        context.restore();
+        return;
+      }
+      if (whiteNodes.has(index)) {
+        context.save();
+        context.fillStyle = whiteColor;
+        context.globalAlpha = point.appearance;
         context.fill();
         context.restore();
         return;

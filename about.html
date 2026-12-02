@@ -26,33 +26,137 @@
     </nav>
   </header>
   <main id="main" class="about-main container">
-    <section class="about-intro" aria-labelledby="about-title">
-      <p class="label accent">ABOUT ME</p>
-      <h1 id="about-title">Selena (Sohyun) Kim</h1>
-      <p class="about-role secondary">UI/UX &amp; Product Designer</p>
-    </section>
-    <section class="about-section" aria-labelledby="background-title">
-      <h2 id="background-title">My Background</h2>
-      <div class="about-bio secondary">
-            <p>I am a Product Designer currently pursuing my Master’s in Human-Computer Interaction at Georgia Institute
-                of Technology. I specialize in breaking down complex business logic, user constraints, and strict data
-                infrastructures into seamless, intuitive interaction architectures.</p>
-            <p>My professional experience spans from leading 0-to-1 platform launches at ARTiPIO to conducting robust
-                user research and optimizing digital pipelines. I thrive at the intersection of user needs and technical
-                execution—collaborating closely with engineering teams to map out foundational design tokens, build
-                atomic component libraries, and solve intricate data edge cases.</p>
-
+    <section class="about-background" aria-labelledby="about-title">
+      <div class="about-background-copy">
+        <h1 id="about-title">Selena<br />(Sohyun) Kim</h1>
+        <p class="about-background-intro">
+          I'm a <button type="button" class="about-background-phrase accent" data-interest="designer" aria-controls="background-preview" aria-pressed="true">product designer</button>
+          with 3 years of experience in digital products and fintech.
+          <span class="about-background-phrase-group">I've been <button type="button" class="about-background-phrase accent" data-interest="investing" aria-controls="background-preview" aria-pressed="false">investing in stocks</button></span>
+          for over 6 years. I also enjoy
+          <button type="button" class="about-background-phrase accent" data-interest="gaming" aria-controls="background-preview" aria-pressed="false">gaming</button>,
+          have a <button type="button" class="about-background-phrase accent" data-interest="cat" aria-controls="background-preview" aria-pressed="false">cat</button>,
+          and I'm currently pursuing my MS-HCI at
+          <button type="button" class="about-background-phrase accent" data-interest="gt" aria-controls="background-preview" aria-pressed="false">Georgia Tech</button>.
+        </p>
       </div>
+      <div class="about-background-visual">
+        <div class="about-background-preview" id="background-preview" role="group" aria-label="Interest preview" aria-live="polite">
+          <img class="is-current is-base" data-photo="designer" src="assets/about/designer.jpg" alt="Selena (Sohyun) Kim" />
+          <div data-photo="investing" aria-hidden="true">
+            <div class="motion-art invest-art">
+              <div class="motion-art-heading">
+                <div class="hero-stat">6<b>+</b></div>
+                <div class="stat-caption">years of stock investing</div>
+              </div>
+              <div class="graph-wrap">
+                <svg viewBox="0 0 470 230" role="img" aria-label="Illustrative stock chart with sharp dips and recoveries">
+                  <defs>
+                    <linearGradient id="fade-invest" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0" stop-color="#6385f5" stop-opacity=".3"/>
+                      <stop offset="1" stop-color="#6385f5" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path class="grid-line" d="M15 30H460M15 80H460M15 130H460M15 180H460M15 225H460M75 10V225M170 10V225M265 10V225M360 10V225M455 10V225"/>
+                  <path class="graph-area" fill="url(#fade-invest)" d="M15 197 Q37 185 57 163 T88 138 Q95 133 104 147 L133 190 Q141 202 151 185 L191 99 Q200 81 210 99 L239 148 Q247 162 257 145 L289 82 Q299 65 310 79 L332 107 Q341 119 351 104 L377 61 Q386 46 395 57 L413 81 Q421 91 430 76 L448 42 L448 225 L15 225 Z"/>
+                  <path class="graph-path" pathLength="650" d="M15 197 Q37 185 57 163 T88 138 Q95 133 104 147 L133 190 Q141 202 151 185 L191 99 Q200 81 210 99 L239 148 Q247 162 257 145 L289 82 Q299 65 310 79 L332 107 Q341 119 351 104 L377 61 Q386 46 395 57 L413 81 Q421 91 430 76 L448 42"/>
+                  <circle class="graph-halo" cx="448" cy="42" r="14"/>
+                  <circle class="graph-end" cx="448" cy="42" r="6"/>
+                </svg>
+              </div>
+              <ul class="about-investment-logos" aria-label="Companies I invest in" role="list">
+                <li><img src="assets/about/logos/apple.svg" alt="Apple" width="24" height="24" /></li>
+                <li><img src="assets/about/logos/google.svg" alt="Google" width="24" height="24" /></li>
+                <li><img src="assets/about/logos/meta.svg" alt="Meta" width="24" height="24" /></li>
+                <li><img src="assets/about/logos/tesla.svg" alt="Tesla" width="24" height="24" /></li>
+              </ul>
+            </div>
+          </div>
+          <div data-photo="gaming" aria-hidden="true">
+            <div class="motion-art game-art">
+            <div class="motion-art-heading">
+                <div class="hero-stat">10<b>+</b></div>
+                <div class="stat-caption">years of gaming</div>
+              </div>
+            <svg class="controller" viewBox="0 0 430 310" aria-hidden="true"><defs><linearGradient id="ctrl-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35425a"/><stop offset="1" stop-color="#1c2332"/></linearGradient></defs>
+            <ellipse class="control-ring" cx="215" cy="154" rx="190" ry="105"/>
+            <path fill="url(#ctrl-fill)" class="control-outline" d="M103 98 C132 79 164 81 215 84 C267 81 301 80 328 100 C348 113 369 167 382 207 C394 249 378 268 349 258 L292 218 C269 201 255 203 215 203 C174 203 162 201 139 218 L82 258 C53 268 36 249 49 207 C63 164 83 112 103 98 Z"/>
+            <path class="ctrl-inner" d="M155 101H274C293 102 306 114 306 132C306 149 290 161 275 161H155C139 161 125 149 125 132C125 114 138 102 155 101Z"/>
+            <path class="control-line" d="M107 146v44M85 168h44"/><circle class="ctrl-inner" cx="163" cy="183" r="22"/><circle class="ctrl-inner" cx="252" cy="183" r="22"/>
+            <circle class="control-button" cx="321" cy="142" r="7"/><circle class="control-button" cx="346" cy="163" r="7"/><circle class="control-button" cx="297" cy="165" r="7"/><circle class="control-button" cx="323" cy="187" r="7"/>
+            <path class="control-line" d="M202 129h26"/><path fill="none" stroke="#7f92bb" stroke-width="2" d="M90 229l23-16M340 213l20 16"/></svg>
+            </div>
+          </div>
+          <figure class="about-visual-photo" data-photo="cat" aria-hidden="true">
+            <img src="assets/about/cat.jpg" alt="Selena's blue-eyed cat" />
+            <figcaption>Danbi</figcaption>
+          </figure>
+          <div data-photo="gt" aria-hidden="true">
+            <div class="motion-art school-art">
+            <div class="stars"></div>
+            <div class="motion-art-heading">
+                <div class="school-stat">Georgia <em>Tech.</em></div>
+              </div>
+            <svg class="tech-tower" viewBox="0 0 400 430" aria-hidden="true"><defs><linearGradient id="tower-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#425c77"/><stop offset="1" stop-color="#283b50"/></linearGradient></defs>
+            <path class="tower-stroke" fill="url(#tower-fill)" d="M123 132H277V420H123Z"/><path class="tower-stroke" d="M146 55h108l22 34v42H124V89Z"/><path class="tower-stroke" d="M171 16h58v39h-58Z"/><path class="tower-stroke" d="M158 11h84v9h-84Z"/><path class="tower-stroke" d="M112 130h176v16H112Z"/>
+            <path class="tower-arch" d="M184 55V18M216 55V18M145 90V130M172 90V130M200 90V130M228 90V130M255 90V130"/>
+            <path class="tower-window" d="M144 176h26v34h-26zM187 176h26v34h-26zM230 176h26v34h-26zM144 234h26v34h-26zM187 234h26v34h-26zM230 234h26v34h-26zM144 292h26v34h-26zM187 292h26v34h-26zM230 292h26v34h-26zM144 350h26v34h-26zM230 350h26v34h-26z"/>
+            <path class="tower-arch" d="M178 420v-51a22 22 0 0 1 44 0v51"/><path class="tower-highlight" d="M123 419V132H124V89L146 55h25V16h-13v-5h84v5h-13v39h25l22 34v43h1v287"/>
+            <path class="tower-arch" d="M42 421H358"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="about-background-interests" role="group" aria-label="Interests">
+          <button type="button" data-interest="designer" aria-controls="background-preview" aria-pressed="true">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c2 0 2.5-1.5 1.4-2.8s-.2-2.8 1.6-2.8h2a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="11" cy="6.8" r=".8"/><circle cx="16" cy="8" r=".8"/></svg>
+            Designer
+          </button>
+          <button type="button" data-interest="investing" aria-controls="background-preview" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M4 13l5-5 4 3 7-7m-5 0h5v5"/>
+              <path d="M5 20v-3m5 3v-5m5 5v-6m5 6v-8"/>
+            </svg>
+            Investing
+          </button>
+          <button type="button" data-interest="gaming" aria-controls="background-preview" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 7h12c2 0 3 2 3.5 5.5l.5 4.5c0 2-2 3-3.5 1.5L16 16H8l-2.5 2.5C4 20 2 19 2 17l.5-4.5C3 9 4 7 6 7Z M6 12h5m-2.5-2.5v5m7-2.5h.1m3 2h.1"/></svg>
+            Gaming
+          </button>
+          <button type="button" data-interest="cat" aria-controls="background-preview" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11 3 3l7 5h4l7-5-1 8c3 6-1 10-8 10S1 17 4 11Z M8 13h.1m8 0h.1m-6 4 2 1 2-1"/></svg>
+            Cat
+          </button>
+          <button type="button" data-interest="gt" aria-controls="background-preview" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/></svg>
+            GT
+          </button>
+        </div>
+      </div>
+      <script src="about-background.js" defer></script>
     </section>
     <section class="about-section" aria-labelledby="expertise-title">
       <h2 id="expertise-title">Design Toolkit</h2>
-      <ul class="about-tags" aria-label="Design skills">
-        <li>Figma &amp; FigJam</li>
-        <li>Design Systems (Atomic)</li>
-        <li>Interaction Design</li>
-        <li>Information Architecture</li>
-        <li>User Flows &amp; Prototyping</li>
-        <li>Usability Testing</li>
+      <ul class="about-toolkit" aria-label="Design and development tools" role="list">
+        <li>
+          <span class="about-tool-icon"><img src="assets/about/toolkit/figma.svg" alt="" width="32" height="32" /></span>
+          <span>Figma</span>
+        </li>
+        <li>
+          <span class="about-tool-icon"><img src="assets/about/toolkit/photoshop.svg" alt="" width="32" height="32" /></span>
+          <span>Photoshop</span>
+        </li>
+        <li>
+          <span class="about-tool-icon"><img src="assets/about/toolkit/illustrator.svg" alt="" width="32" height="32" /></span>
+          <span>Illustrator</span>
+        </li>
+        <li>
+          <span class="about-tool-icon about-tool-icon-codex"><img src="assets/about/toolkit/codex.png" alt="" width="48" height="48" /></span>
+          <span>Codex</span>
+        </li>
+        <li>
+          <span class="about-tool-icon"><img src="assets/about/toolkit/vscode.svg" alt="" width="32" height="32" /></span>
+          <span>VS Code</span>
+        </li>
       </ul>
     </section>
     <section class="about-section about-contact" id="contact" aria-labelledby="contact-title">

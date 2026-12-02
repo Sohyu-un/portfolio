@@ -10,6 +10,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('hero-reveal-ready');
+      document.addEventListener('DOMContentLoaded', () => {
+        document.documentElement.classList.add('hero-reveal-playing');
+      }, { once: true });
+    }
+  </script>
   <link rel="stylesheet" href="newstyle.css" />
   <script src="home-hero.js" defer></script>
   <link rel="stylesheet" href="spotlight-cursor.css" />
@@ -143,6 +151,32 @@
     </footer>
   </main>
   <script>
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if ('IntersectionObserver' in window && !reducedMotion.matches) {
+      const revealOnScroll = new IntersectionObserver((entries, observer) => {
+        entries.forEach(({ intersectionRatio, target }) => {
+          if (intersectionRatio < 0.12) return;
+          const section = target.closest('.home-scroll-reveal');
+          section.classList.remove('home-scroll-pending');
+          observer.unobserve(target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+      const projects = document.querySelectorAll('#work > article');
+      projects.forEach(project => {
+        project.classList.add('home-scroll-reveal', 'home-scroll-pending');
+        revealOnScroll.observe(project.querySelector('.project-artwork'));
+      });
+      const contact = document.querySelector('.contact-invitation');
+      contact.classList.add('home-scroll-reveal', 'home-scroll-pending');
+      revealOnScroll.observe(contact);
+      document.querySelector('#work').addEventListener('focusin', ({ target }) => {
+        const project = target.closest('article');
+        project.classList.remove('home-scroll-pending');
+        revealOnScroll.unobserve(project.querySelector('.project-artwork'));
+      });
+    }
+
     document.querySelectorAll('.project-media__image[data-static][data-gif]').forEach((image) => {
       image.addEventListener('mouseenter', () => {
         image.src = `${image.dataset.gif}?restart=${Date.now()}`;

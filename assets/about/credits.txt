@@ -1,0 +1,15 @@
+designer.jpg — Personal portrait supplied as IMG_4253.heic.
+cat.jpg — Personal cat photo supplied as IMG_3574.HEIC.
+Investing, Gaming, and Georgia Tech illustrations in about.html — From the supplied selena_about_motion_v5 reference.
+
+georgia-tech.jpg — “Tech Tower in Atlanta” by Tyler Lahti, CC BY-SA 2.0.
+Resized for the portfolio and cropped by the photo frame when displayed.
+https://commons.wikimedia.org/wiki/File:Tech_Tower_in_Atlanta.jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+
+Apple, Google, Meta, and Tesla marks — Simple Icons.
+https://github.com/simple-icons/simple-icons/tree/develop/icons
+
+Design Toolkit marks
+Figma, Photoshop, Illustrator, and VS Code — https://github.com/devicons/devicon
+Codex app icon — https://github.com/backnotprop/orchestrator/tree/main/assets/providers
