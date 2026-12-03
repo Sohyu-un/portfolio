@@ -1,0 +1,9 @@
+@media (prefers-reduced-motion: no-preference) {
+  html.heading-fade-initial-anchor {
+    scroll-behavior: auto;
+  }
+
+  .heading-fade-ready :is(h1, h2, [data-heading-fade]):not([data-heading-fade-started]) {
+    opacity: 0;
+  }
+}

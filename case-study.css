@@ -17,7 +17,10 @@
   width: 100%;
   aspect-ratio: var(--cs-hero-aspect-ratio);
 }
-.case-study .cs-hero-placeholder > img { width: 100%; height: 100%; object-fit: cover; }
+.case-study .cs-hero-placeholder > img,
+.case-study .cs-hero-placeholder > noscript > img { width: 100%; height: 100%; object-fit: cover; }
+.case-study .cs-hero-placeholder > noscript { display: block; height: 100%; }
+.case-study .cs-hero-placeholder > img[data-src]:not([src]) { display: none; }
 .case-study .cs-hero-copy {
   display: flex;
   flex-direction: column;
@@ -131,6 +134,61 @@
 .case-study .cs-takeaways > li > div {
   display: grid;
   gap: var(--space-1);
+}
+
+.case-study .cs-next-study {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(var(--space-5), 4vw, var(--space-10));
+  padding-block: clamp(var(--space-5), 3vw, var(--space-8));
+  border-block-start: 1px solid var(--border-default);
+}
+.case-study .cs-next-study:hover {
+  text-decoration: none;
+}
+.case-study .cs-next-study:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 4px;
+}
+.case-study .cs-next-study-copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+.case-study .cs-next-study-copy h2 {
+  font-size: var(--heading-h1-font-size);
+}
+.case-study .cs-next-study-copy > .secondary {
+  max-width: 38ch;
+}
+.case-study .cs-next-study-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  margin-block-start: var(--space-1);
+  color: var(--text-accent);
+  font-size: var(--body-small-font-size);
+  font-weight: var(--font-weight-medium);
+}
+.case-study .cs-next-study-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.case-study .cs-next-study-arrow {
+  line-height: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .case-study .cs-next-study-arrow { transition: transform 180ms ease-out; }
+  .case-study .cs-next-study:is(:hover, :focus-visible) .cs-next-study-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+@media (max-width: 700px) {
+  .case-study .cs-next-study {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* VOC Analysis reuses the case-study grid, type scale, and spacing tokens. */
@@ -434,11 +492,15 @@
 .case-study .cs-redesign-card-two .cs-redesign-connector::after { left: -2.665px; }
 /* Opt in before first paint; absent JS or reduced motion leaves base content visible. */
 @media (prefers-reduced-motion: no-preference) {
-  .cs-reveal-ready .case-study .cs-scroll-reveal:not(.cs-reveal-played) { opacity: 0; transform: translateY(20px); }
-  .case-study .cs-scroll-reveal.cs-reveal-playing { animation: cs-scroll-in 500ms ease-out both; }
+  .cs-reveal-ready .case-study .cs-scroll-reveal:not(h1, h2, [data-heading-fade], .cs-reveal-played, :has(h1, h2, [data-heading-fade])),
+  .cs-reveal-ready .case-study .cs-scroll-reveal:not(.cs-reveal-played):has(h1, h2, [data-heading-fade]) > :not(h1, h2, [data-heading-fade], :has(h1, h2, [data-heading-fade])),
+  .cs-reveal-ready .case-study .cs-scroll-reveal:not(.cs-reveal-played) :has([data-heading-fade]) > :not([data-heading-fade], :has([data-heading-fade]), defs, title, desc) { opacity: 0; translate: 0 20px; }
+  .case-study .cs-scroll-reveal.cs-reveal-playing:not(h1, h2, [data-heading-fade], :has(h1, h2, [data-heading-fade])),
+  .case-study .cs-scroll-reveal.cs-reveal-playing:has(h1, h2, [data-heading-fade]) > :not(h1, h2, [data-heading-fade], :has(h1, h2, [data-heading-fade])),
+  .case-study .cs-scroll-reveal.cs-reveal-playing :has([data-heading-fade]) > :not([data-heading-fade], :has([data-heading-fade]), defs, title, desc) { animation: cs-scroll-in 500ms ease-out both; }
   .case-study .cs-voc-chart.cs-reveal-playing .cs-voc-chart-label { animation: cs-chart-label 500ms 250ms ease-out both; }
 }
-@keyframes cs-scroll-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cs-scroll-in { from { opacity: 0; translate: 0 20px; } to { opacity: 1; translate: 0 0; } }
 @keyframes cs-chart-label { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 1199px) {
   .case-study .cs-redesign-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cs-content-gap); padding: 0; min-height: 0; }

@@ -173,13 +173,27 @@ const revealTargets = document.querySelectorAll(
 );
 
 if (revealTargets.length > 0) {
-  revealTargets.forEach((element) => {
-    element.classList.add("scroll-reveal");
+  function revealItems(element) {
+    if (element.matches("h1, h2")) return [];
+    if (!element.querySelector("h1, h2")) return [element];
+    return Array.from(element.children).flatMap(revealItems);
+  }
 
-    if (element.matches("img, .project-media")) {
-      element.classList.add("scroll-reveal--image");
-    }
+  const itemsByTarget = new Map();
+  revealTargets.forEach((target) => {
+    const items = revealItems(target);
+    if (!items.length) return;
+    itemsByTarget.set(target, items);
+    items.forEach((element) => {
+      element.classList.add("scroll-reveal");
+      if (target.matches("img, .project-media")) {
+        element.classList.add("scroll-reveal--image");
+      }
+    });
   });
+  const showItems = (target) => {
+    itemsByTarget.get(target).forEach(element => element.classList.add("is-visible"));
+  };
 
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(
@@ -187,7 +201,7 @@ if (revealTargets.length > 0) {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
 
-          entry.target.classList.add("is-visible");
+          showItems(entry.target);
           observer.unobserve(entry.target);
         });
       },
@@ -197,9 +211,9 @@ if (revealTargets.length > 0) {
       },
     );
 
-    revealTargets.forEach((element) => revealObserver.observe(element));
+    itemsByTarget.forEach((items, target) => revealObserver.observe(target));
   } else {
-    revealTargets.forEach((element) => element.classList.add("is-visible"));
+    itemsByTarget.forEach((items, target) => showItems(target));
   }
 }
 

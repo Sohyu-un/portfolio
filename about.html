@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="newstyle.css" />
   <link rel="stylesheet" href="case-study.css" />
   <link rel="stylesheet" href="about.css" />
+  <link rel="stylesheet" href="heading-fade.css" />
+  <script src="heading-fade.js"></script>
   <link rel="stylesheet" href="spotlight-cursor.css" />
   <script src="spotlight-cursor.js" defer></script>
   <script src="analytics.js" defer></script>
@@ -30,7 +32,7 @@
     <section class="about-background" aria-labelledby="about-title">
       <div class="about-background-copy">
         <h1 id="about-title">Selena<br /><span class="about-name-parenthetical">(Sohyun)</span> Kim</h1>
-        <p class="about-background-intro">
+        <p data-heading-fade class="about-background-intro">
           I'm a <button type="button" class="about-background-phrase accent" data-interest="designer" aria-controls="background-preview" aria-pressed="true">product designer</button>
           with 3 years of experience in digital products and fintech.
           <span class="about-background-phrase-group">I've been <button type="button" class="about-background-phrase accent" data-interest="investing" aria-controls="background-preview" aria-pressed="false">investing in stocks</button></span>
@@ -47,7 +49,7 @@
           <div data-photo="investing" aria-hidden="true">
             <div class="motion-art invest-art">
               <div class="motion-art-heading">
-                <div class="hero-stat">6<b>+</b></div>
+                <div data-heading-fade class="hero-stat">6<b>+</b></div>
                 <div class="stat-caption">years of stock investing</div>
               </div>
               <div class="graph-wrap">
@@ -76,7 +78,7 @@
           <div data-photo="gaming" aria-hidden="true">
             <div class="motion-art game-art">
             <div class="motion-art-heading">
-                <div class="hero-stat">10<b>+</b></div>
+                <div data-heading-fade class="hero-stat">10<b>+</b></div>
                 <div class="stat-caption">years of gaming</div>
               </div>
             <svg class="controller" viewBox="0 0 430 310" aria-hidden="true"><defs><linearGradient id="ctrl-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35425a"/><stop offset="1" stop-color="#1c2332"/></linearGradient></defs>
@@ -90,13 +92,13 @@
           </div>
           <figure class="about-visual-photo" data-photo="cat" aria-hidden="true">
             <img src="assets/about/cat.jpg" alt="Selena's blue-eyed cat" />
-            <figcaption>Danbi</figcaption>
+            <figcaption data-heading-fade>Danbi</figcaption>
           </figure>
           <div data-photo="gt" aria-hidden="true">
             <div class="motion-art school-art">
             <div class="stars"></div>
             <div class="motion-art-heading">
-                <div class="school-stat">Georgia <em>Tech.</em></div>
+                <div data-heading-fade class="school-stat">Georgia <em>Tech.</em></div>
               </div>
             <svg class="tech-tower" viewBox="0 0 400 430" aria-hidden="true"><defs><linearGradient id="tower-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#425c77"/><stop offset="1" stop-color="#283b50"/></linearGradient></defs>
             <path class="tower-stroke" fill="url(#tower-fill)" d="M123 132H277V420H123Z"/><path class="tower-stroke" d="M146 55h108l22 34v42H124V89Z"/><path class="tower-stroke" d="M171 16h58v39h-58Z"/><path class="tower-stroke" d="M158 11h84v9h-84Z"/><path class="tower-stroke" d="M112 130h176v16H112Z"/>

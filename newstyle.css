@@ -205,18 +205,6 @@ img {
   font-size: var(--home-hero-title-size, min(var(--display-hero-font-size), 10cqi));
   white-space: nowrap;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-reveal-ready:not(.hero-reveal-playing) .home-hero h1 {
-    opacity: .55;
-  }
-  .hero-reveal-playing .home-hero h1 {
-    animation: home-hero-fade 720ms 160ms ease-out backwards;
-  }
-}
-@keyframes home-hero-fade {
-  from { opacity: .55; }
-  to { opacity: 1; }
-}
 .home-hero-network-area {
   position: relative;
   width: 100%;
@@ -764,18 +752,21 @@ h2 {
 
 
 @media (prefers-reduced-motion: no-preference) {
-  .homepage .home-scroll-reveal :is(.project-artwork, .project-copy),
-  .homepage .contact-invitation.home-scroll-reveal {
+  .homepage .home-scroll-reveal :is(.project-artwork, .project-copy > :not(h1, h2)),
+  .homepage .contact-invitation.home-scroll-reveal > .contact-button,
+  .homepage .contact-invitation.home-scroll-reveal .invitation-copy > :not(h1, h2) {
     transition: opacity 560ms ease-out, translate 560ms cubic-bezier(.22, 1, .36, 1);
   }
-  .homepage .home-scroll-reveal .project-copy { transition-delay: 85ms; }
-  .homepage .home-scroll-pending :is(.project-artwork, .project-copy),
-  .homepage .contact-invitation.home-scroll-pending {
+  .homepage .home-scroll-reveal .project-copy > :not(h1, h2) { transition-delay: 85ms; }
+  .homepage .home-scroll-pending :is(.project-artwork, .project-copy > :not(h1, h2)),
+  .homepage .contact-invitation.home-scroll-pending > .contact-button,
+  .homepage .contact-invitation.home-scroll-pending .invitation-copy > :not(h1, h2) {
     opacity: 0;
     translate: 0 24px;
   }
-  .homepage .home-scroll-reveal:focus-within :is(.project-artwork, .project-copy),
-  .homepage .contact-invitation:focus-within {
+  .homepage .home-scroll-reveal:focus-within :is(.project-artwork, .project-copy > :not(h1, h2)),
+  .homepage .contact-invitation:focus-within > .contact-button,
+  .homepage .contact-invitation:focus-within .invitation-copy > :not(h1, h2) {
     opacity: 1;
     translate: none;
     transition: none;

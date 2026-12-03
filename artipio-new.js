@@ -42,7 +42,7 @@
       register('.cs-consent-quote', 200, 100);
       register('.cs-consent-solutions > article', 200, 100);
       register('.cs-edge-header, .cs-edge-values, .cs-edge-layout');
-      register('.uni-research-header.cs-scroll-reveal, .uni-survey .type-project-title.cs-scroll-reveal');
+      register('.uni-research-header.cs-scroll-reveal');
       register('.uni-research-panel.cs-scroll-reveal', 100, 100);
       register('.uni-survey .detail-block.cs-scroll-reveal, .uni-survey .media-detail__visual.cs-scroll-reveal, .uni-survey .media-detail__content.cs-scroll-reveal', 100);
 
@@ -135,8 +135,9 @@
 
       main.addEventListener('animationend', event => {
         if (event.animationName !== 'cs-scroll-in') return;
-        event.target.classList.remove('cs-reveal-playing');
-        event.target.style.removeProperty('animation-delay');
+        const target = event.target.closest('.cs-reveal-playing');
+        target?.classList.remove('cs-reveal-playing');
+        target?.style.removeProperty('animation-delay');
       });
       const configure = () => {
         observer.disconnect();
