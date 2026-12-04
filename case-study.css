@@ -60,7 +60,9 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  font-size: var(--heading-h1-font-size);
+  font-size: var(--heading-section-font-size);
+  font-weight: var(--heading-section-font-weight);
+  line-height: var(--heading-section-line-height);
 }
 .case-study .cs-section-title img { flex: 0 0 auto; }
 .case-study .cs-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cs-content-gap); }
@@ -69,6 +71,12 @@
 /* Keep the existing 135px SVG intact and scale its complete wrapper to Figma's 81px slot. */
 .case-study .cs-project-logo img { max-width: none; transform: scale(0.6); transform-origin: top left; }
 .case-study .cs-overview-copy { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+/* Long-form body paragraphs: looser leading and a readable measure. UI copy keeps --body-line-height. */
+.case-study :is(.cs-overview-copy, .cs-topic-header, .cs-edge-header, .cs-architecture-header, .cs-development-header) > p.secondary,
+.case-study .cs-takeaways p.secondary {
+  line-height: var(--body-long-line-height);
+  max-width: var(--body-long-max-width);
+}
 .case-study .cs-summary-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -157,7 +165,9 @@
   gap: var(--space-3);
 }
 .case-study .cs-next-study-copy h2 {
-  font-size: var(--heading-h1-font-size);
+  font-size: var(--heading-section-font-size);
+  font-weight: var(--heading-section-font-weight);
+  line-height: var(--heading-section-line-height);
 }
 .case-study .cs-next-study-copy > .secondary {
   max-width: 38ch;
@@ -203,7 +213,13 @@
   padding-top: var(--space-8);
 }
 .case-study .cs-voc-intro { display: grid; justify-items: center; gap: var(--space-6); text-align: center; }
-.case-study .cs-voc-intro h2,
+.case-study .cs-voc-intro h2 {
+  margin: 0;
+  font-size: var(--heading-small-font-size);
+  font-weight: var(--heading-small-font-weight);
+  line-height: var(--heading-small-line-height);
+  letter-spacing: var(--heading-h3-letter-spacing);
+}
 .case-study .cs-voc-process-card h3 {
   margin: 0;
   font-size: var(--heading-h3-font-size);
@@ -301,9 +317,9 @@
 .case-study .cs-deposit-header > .label,
 .case-study .cs-deposit-quote:first-child .label { font-weight: 700; }
 .case-study .cs-deposit-header h2 {
-  font-size: var(--heading-h1-font-size);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--heading-line-height);
+  font-size: var(--heading-section-font-size);
+  font-weight: var(--heading-section-font-weight);
+  line-height: var(--heading-section-line-height);
   letter-spacing: var(--heading-letter-spacing);
 }
 .case-study .cs-deposit-content {
@@ -399,9 +415,9 @@
 .case-study .cs-redesign-header { display: flex; flex-direction: column; gap: var(--space-1); }
 .case-study .cs-redesign-header > .label { font-weight: 700; }
 .case-study .cs-redesign-header h2 {
-  font-size: var(--heading-h1-font-size);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--heading-line-height);
+  font-size: var(--heading-section-font-size);
+  font-weight: var(--heading-section-font-weight);
+  line-height: var(--heading-section-line-height);
   letter-spacing: var(--heading-letter-spacing);
 }
 .case-study .cs-redesign-layout {
@@ -511,7 +527,7 @@
 }
 @media (max-width: 767px) {
   .case-study .cs-redesign-layout { grid-template-columns: minmax(0, 1fr); }
-  .case-study .cs-redesign-header h2 { font-size: var(--heading-h2-font-size); }
+  .case-study .cs-redesign-header h2 { font-size: var(--heading-card-font-size); }
   .case-study .cs-redesign-card-two { grid-column: 1; grid-row: 3; }
 }
 
@@ -528,7 +544,7 @@
   .case-study .cs-deposit-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .case-study .cs-deposit-header h2 { font-size: var(--heading-h2-font-size); }
+  .case-study .cs-deposit-header h2 { font-size: var(--heading-card-font-size); }
   .case-study .cs-deposit-quotes { grid-template-columns: minmax(0, 1fr); }
   .case-study .cs-deposit-preview { min-height: 0; }
 }
@@ -571,9 +587,9 @@
 .case-study .cs-consent-header { display: flex; flex-direction: column; gap: var(--space-1); }
 .case-study .cs-consent-header > .label { font-weight: 700; }
 .case-study .cs-consent-header h2 {
-  font-size: var(--heading-h1-font-size);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--heading-line-height);
+  font-size: var(--heading-section-font-size);
+  font-weight: var(--heading-section-font-weight);
+  line-height: var(--heading-section-line-height);
   letter-spacing: var(--heading-letter-spacing);
 }
 .case-study .cs-consent-problem-layout {
@@ -764,7 +780,7 @@
   .case-study .cs-consent-path > li:nth-child(2)::after { animation: none; }
 }
 @media (max-width: 767px) {
-  .case-study .cs-consent-header h2 { font-size: var(--heading-h2-font-size); }
+  .case-study .cs-consent-header h2 { font-size: var(--heading-card-font-size); }
   .case-study .cs-consent-problem-layout,
   .case-study .cs-consent-redesign-layout { grid-template-columns: minmax(0, 1fr); }
   .case-study .cs-consent-comparison { width: min(100%, 340px); justify-self: center; }
@@ -777,7 +793,7 @@
 .case-study .cs-topic-header > .label,
 .case-study .cs-edge-header > .label { font-weight: 700; }
 .case-study .cs-topic-header h2,
-.case-study .cs-edge-header h2 { font-size: var(--heading-h1-font-size); font-weight: var(--font-weight-semibold); line-height: var(--heading-line-height); letter-spacing: var(--heading-letter-spacing); }
+.case-study .cs-edge-header h2 { font-size: var(--heading-section-font-size); font-weight: var(--heading-section-font-weight); line-height: var(--heading-section-line-height); letter-spacing: var(--heading-letter-spacing); }
 .case-study .cs-edge-values { display: grid; gap: var(--space-7); }
 .case-study .cs-edge-values > p { font-size: var(--body-small-font-size); }
 .case-study .cs-edge-value-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cs-content-gap); }
@@ -817,7 +833,7 @@
 }
 @media (max-width: 600px) {
   .case-study .cs-topic-header h2,
-.case-study .cs-edge-header h2 { font-size: var(--heading-h2-font-size); }
+.case-study .cs-edge-header h2 { font-size: var(--heading-card-font-size); }
   .case-study .cs-edge-value-grid { gap: var(--space-2); }
   .case-study .cs-edge-value-grid h3 { font-size: var(--body-default-font-size); line-height: var(--body-line-height); }
   .case-study .cs-edge-value-grid .secondary { font-size: var(--body-small-font-size); }
@@ -862,17 +878,17 @@
 }
 .case-study .cs-challenge-copy { display: grid; justify-items: center; gap: 28px; }
 .case-study .cs-challenge h2 {
-  font-size: var(--heading-h3-font-size);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--heading-h3-line-height);
+  font-size: var(--heading-small-font-size);
+  font-weight: var(--heading-small-font-weight);
+  line-height: var(--heading-small-line-height);
   letter-spacing: var(--heading-h3-letter-spacing);
 }
 .case-study .cs-architecture { gap: var(--cs-content-gap); }
 .case-study .cs-architecture-header { display: grid; gap: var(--space-2); }
 .case-study .cs-architecture-header h2 {
-  font-size: var(--heading-h1-font-size);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--heading-line-height);
+  font-size: var(--heading-section-font-size);
+  font-weight: var(--heading-section-font-weight);
+  line-height: var(--heading-section-line-height);
   letter-spacing: var(--heading-letter-spacing);
 }
 .case-study .cs-architecture-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; align-items: stretch; gap: 16px; }
@@ -962,9 +978,9 @@
 .case-study .cs-development-header { display: grid; gap: var(--space-1); }
 .case-study .cs-development-header > .label { font-weight: 700; }
 .case-study .cs-development-header h2 {
-  font-size: var(--heading-h1-font-size);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--heading-line-height);
+  font-size: var(--heading-section-font-size);
+  font-weight: var(--heading-section-font-weight);
+  line-height: var(--heading-section-line-height);
   letter-spacing: var(--heading-letter-spacing);
 }
 .case-study .cs-development-carousel { min-width: 0; width: 100%; }
@@ -1054,7 +1070,7 @@
 }
 @container (max-width: 36rem) {
   .case-study .cs-development-slide { flex-basis: 100%; }
-  .case-study .cs-development-header h2 { font-size: var(--heading-h2-font-size); }
+  .case-study .cs-development-header h2 { font-size: var(--heading-card-font-size); }
   .case-study .cs-development-controls { gap: var(--space-3); }
 }
 @container (max-width: 24rem) {

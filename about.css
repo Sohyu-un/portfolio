@@ -9,9 +9,9 @@
   padding-block: var(--space-12);
 }
 .about-section h2 {
-  font-size: var(--heading-h3-font-size);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--heading-h3-line-height);
+  font-size: var(--heading-small-font-size);
+  font-weight: var(--heading-small-font-weight);
+  line-height: var(--heading-small-line-height);
   letter-spacing: var(--heading-letter-spacing);
 }
 .about-contact-copy {
@@ -104,8 +104,15 @@
   align-items: center;
   gap: var(--space-1);
   color: var(--text-secondary);
-  font-size: clamp(.5625rem, 2.5vw, var(--label-small-font-size));
+  font-size: clamp(var(--font-size-min), 2.5vw, var(--label-small-font-size));
   text-align: center;
+}
+/* Below 375px six columns can't fit 11px captions ("Photoshop"), so wrap to 3 × 2. */
+@media (max-width: 374px) {
+  .about-toolkit {
+    grid-template-columns: repeat(3, minmax(0, 6rem));
+    row-gap: var(--space-4);
+  }
 }
 .about-tool-icon {
   display: grid;
@@ -375,7 +382,7 @@
 /* Investing — elegant rising graph draws itself across faint grid */
 .about-background-preview .invest-art {
   grid-template-rows: auto minmax(0, 1fr) auto;
-  background: radial-gradient(ellipse at 83% 76%,rgba(99,133,245,.14),transparent 40%),linear-gradient(155deg,#202a2b,#191e22 77%);
+  background: radial-gradient(ellipse at 83% 76%,color-mix(in srgb, var(--text-accent) 14%, transparent),transparent 40%),linear-gradient(155deg,#202a2b,#191e22 77%);
 }
 .about-investment-logos {
   display: grid;
@@ -413,26 +420,26 @@
 }
 .about-background-preview .graph-path {
   fill: none;
-  stroke: #83a0ff;
+  stroke: color-mix(in srgb, var(--text-accent) 80%, white);
   stroke-width: 3.7;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 650;
   stroke-dashoffset: 650;
-  filter: drop-shadow(0 0 5px rgba(99,133,245,.45));
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--text-accent) 45%, transparent));
 }
 .about-background-preview .graph-area {
   opacity: 0;
 }
 .about-background-preview .graph-end {
   opacity: 0;
-  fill: #e9f0ff;
-  stroke: #6385f5;
+  fill: color-mix(in srgb, var(--text-accent) 13%, white);
+  stroke: var(--text-accent);
   stroke-width: 4;
 }
 .about-background-preview .graph-halo {
   opacity: 0;
-  fill: #6385f5;
+  fill: var(--text-accent);
   filter: blur(10px);
 }
 .about-background-preview .is-current .graph-path {
@@ -469,7 +476,7 @@
 }
 /* Gaming — custom motion drawn controller, no stock photography */
 .about-background-preview .game-art {
-  background: radial-gradient(circle at 52% 53%,rgba(99,133,245,.13),transparent 43%),linear-gradient(155deg,#262633,#1b1d28 82%);
+  background: radial-gradient(circle at 52% 53%,color-mix(in srgb, var(--text-accent) 13%, transparent),transparent 43%),linear-gradient(155deg,#262633,#1b1d28 82%);
 }
 .about-background-preview .controller {
   align-self: center;
@@ -496,11 +503,11 @@
   stroke-linecap: round;
 }
 .about-background-preview .control-button {
-  fill: #7591fd;
+  fill: color-mix(in srgb, var(--text-accent) 88%, white);
 }
 .about-background-preview .control-ring {
   fill: none;
-  stroke: #6385f5;
+  stroke: var(--text-accent);
   stroke-width: 1.4;
   opacity: .3;
 }
@@ -523,12 +530,12 @@
 }
 @keyframes about-buttonGlow {
   from {
-    fill: #6888f5;
+    fill: var(--text-accent);
     filter: none;
   }
   to {
-    fill: #d4deff;
-    filter: drop-shadow(0 0 7px rgba(99,133,245,.9));
+    fill: color-mix(in srgb, var(--text-accent) 27%, white);
+    filter: drop-shadow(0 0 7px color-mix(in srgb, var(--text-accent) 90%, transparent));
   }
 }
 @keyframes about-ringGlow {

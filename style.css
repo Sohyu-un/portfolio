@@ -72,6 +72,26 @@ body {
   padding-block: 12px;
 }
 
+.header.is-hidden-on-scroll:not(.is-menu-open):not(:has(:focus-visible)) {
+  transform: translateY(-12px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header {
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 260ms ease-out;
+  }
+
+  .header.is-hidden-on-scroll:not(.is-menu-open):not(:has(:focus-visible)) {
+    transition:
+      transform 240ms ease-in-out,
+      opacity 220ms ease-in;
+  }
+}
+
 .header::before {
   position: absolute;
   top: 0;

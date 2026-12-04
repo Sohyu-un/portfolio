@@ -22,9 +22,9 @@
   margin: 0 0 var(--space-5);
   color: var(--text-primary);
   font-family: var(--font-family);
-  font-size: var(--heading-h1-font-size);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--heading-line-height);
+  font-size: var(--heading-section-font-size);
+  font-weight: var(--heading-section-font-weight);
+  line-height: var(--heading-section-line-height);
   letter-spacing: var(--heading-letter-spacing);
 }
 .uni-survey .type-body-headline {
@@ -85,6 +85,11 @@
 .uni-survey .body-copy { gap: var(--space-5); }
 .uni-survey .detail-content { gap: var(--cs-content-gap); margin-top: var(--space-8); }
 .uni-survey .detail-block { gap: var(--space-2); }
+/* Long-form body paragraphs: looser leading and a readable measure. */
+.uni-survey :is(.uni-research-header, .detail-block) > p.type-body {
+  line-height: var(--body-long-line-height);
+  max-width: var(--body-long-max-width);
+}
 .uni-survey .media-detail__content,
 .uni-survey .media-detail__description { gap: var(--cs-content-gap); }
 .uni-survey .media-detail {
