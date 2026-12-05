@@ -179,8 +179,8 @@
     if (!section) return;
     const LIMIT = 25000;
     const MAX = 40000;
-    const MOVE_MS = 900;
-    const HOLD_MS = 2200;
+    const MOVE_MS = 600;
+    const HOLD_MS = 1700;
     const states = [
       { deposit: 10000, entered: 20000, warning: 0 },
       { deposit: 10000, entered: 32000, warning: 0 },
