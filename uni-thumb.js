@@ -126,10 +126,7 @@
     shot('q1'); await sleep(500);
     await click(...ctl(bPct), bPct);                  // 3. sort by %
     bOpt.classList.remove('ut-on'); bPct.classList.add('ut-on');
-    bars.classList.remove('ut-in');
-    await sleep(BARS_FADE_OUT);
     setOrder(true);
-    bars.classList.add('ut-in');
     await sleep(900);
     shot('chart');
     await sleep(1200);
@@ -138,11 +135,18 @@
   }
 
   let playing = false;
-  async function runOnce() {
+  async function startPlayback() {
     if (playing || reduce) return;
     playing = true; const my = ++token;
     document.dispatchEvent(new CustomEvent('project-thumbnail-play', { detail: root }));
-    try { await play(); } catch (e) { if (e !== 'cancel') console.error(e); }
+    try {
+      while (my === token) {
+        await play();
+        await sleep(1200);
+      }
+    } catch (e) {
+      if (e !== 'cancel') console.error(e);
+    }
     if (my === token) playing = false;
   }
 
@@ -156,14 +160,13 @@
       app.querySelectorAll('.ut-press').forEach(element => element.classList.remove('ut-press'));
       restState(true);
     });
-    let played = false;
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => {
         visible = e.isIntersecting;
         root.classList.toggle('ut-paused', !visible);
-        if (!played && e.intersectionRatio >= .5) { played = true; runOnce(); }
+        if (e.intersectionRatio >= .5) startPlayback();
       }, { threshold: [0, .25, .5] }).observe(root);
     }
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) root.addEventListener('pointerenter', runOnce);
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) root.addEventListener('pointerenter', startPlayback);
   }
 })();

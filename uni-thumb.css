@@ -120,6 +120,7 @@
 .uni-thumb .ut-bars { position: absolute; left: 20px; right: 20px; top: 128px; height: 200px; opacity: 0; transition: opacity .3s; }
 .uni-thumb .ut-bars.ut-in { opacity: 1; }
 .uni-thumb .ut-brow { position: absolute; left: 0; right: 0; height: 36px; display: flex; align-items: center; }
+.uni-thumb .ut-bars.ut-in .ut-brow { transition: transform .75s var(--ut-ease); }
 .uni-thumb .ut-brow .ut-bl { width: 120px; font-size: 12px; color: var(--ut-muted); white-space: nowrap; }
 .uni-thumb .ut-brow .ut-track { position: relative; flex: 1; height: 100%; border-left: 1px solid var(--ut-line); display: flex; align-items: center; }
 .uni-thumb .ut-brow .ut-fill { height: 15px; width: 0; transition: width .9s var(--ut-ease); }
@@ -147,6 +148,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .uni-thumb .ut-camera, .uni-thumb .ut-pie, .uni-thumb .ut-pl, .uni-thumb .ut-legend, .uni-thumb .ut-bars,
-  .uni-thumb .ut-fill, .uni-thumb .ut-bv, .uni-thumb .ut-cursor, .uni-thumb .ut-seg,
+  .uni-thumb .ut-bars.ut-in .ut-brow, .uni-thumb .ut-fill, .uni-thumb .ut-bv, .uni-thumb .ut-cursor, .uni-thumb .ut-seg,
   .uni-thumb .ut-btn { transition: none !important; animation: none !important; }
 }

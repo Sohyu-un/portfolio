@@ -193,7 +193,7 @@
     count(doneShares, 0, 123, 700, v => `${v} Shares`);
     await sleep(1900);
 
-    // 7. Settle on the resting frame (no loop)
+    // 7. Settle on the resting frame
     vDone.classList.remove('at-show');
     vDone.classList.add('at-hidden-up');
     vPay.classList.add('at-hidden-right');
@@ -201,14 +201,20 @@
     finalState(false);
   }
 
-  // Play once. Called when the card first enters view, and again on hover.
   let playing = false;
-  async function runOnce() {
+  async function startPlayback() {
     if (playing) return;
     playing = true;
     const my = ++token;
     document.dispatchEvent(new CustomEvent('project-thumbnail-play', { detail: root }));
-    try { await play(); } catch (e) { if (e !== 'cancel') console.error(e); }
+    try {
+      while (my === token) {
+        await play();
+        await sleep(1200);
+      }
+    } catch (e) {
+      if (e !== 'cancel') console.error(e);
+    }
     if (my === token) playing = false;
   }
 
@@ -223,20 +229,19 @@
     finalState(true);
   });
 
-  // Start on the resting frame; play once when the card is mostly in view.
+  // Start on the resting frame; start playback when the card is mostly in view.
   // Off screen, the timeline and the CSS loops (scanner, caret) pause.
   finalState(true);
-  let played = false;
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       root.classList.toggle('at-paused', !visible);
-      if (!played && e.intersectionRatio >= .5) { played = true; runOnce(); }
+      if (e.intersectionRatio >= .5) startPlayback();
     }, { threshold: [0, .25, .5] }).observe(root);
-  } else { played = true; runOnce(); }
+  }
 
   // Replay on hover (mouse / trackpad only)
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    root.addEventListener('pointerenter', () => runOnce());
+    root.addEventListener('pointerenter', startPlayback);
   }
 })();
