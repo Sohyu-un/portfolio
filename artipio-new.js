@@ -41,7 +41,6 @@
       register('.cs-consent-problem-layout > article', 200, 100);
       register('.cs-consent-quote', 200, 100);
       register('.cs-consent-solutions > article', 200, 100);
-      register('.cs-edge-header, .cs-edge-values, .cs-edge-layout');
       register('.uni-research-header.cs-scroll-reveal');
       register('.uni-research-panel.cs-scroll-reveal', 100, 100);
       register('.uni-survey .detail-block.cs-scroll-reveal, .uni-survey .media-detail__visual.cs-scroll-reveal, .uni-survey .media-detail__content.cs-scroll-reveal', 100);
@@ -172,155 +171,37 @@
   }
 })();
 
-// Edge Case Design: commit warning priority only after a completed move.
-(() => {
-  const initializeEdge = () => {
-    const section = document.querySelector('.cs-edge');
-    if (!section) return;
-    const LIMIT = 25000;
-    const MAX = 40000;
-    const MOVE_MS = 600;
-    const HOLD_MS = 1700;
-    const states = [
-      { deposit: 10000, entered: 20000, warning: 0 },
-      { deposit: 10000, entered: 32000, warning: 0 },
-      { deposit: 35000, entered: 30000, warning: 1 },
-      { deposit: 30000, entered: 35000, warning: 1 }
-    ];
-    const position = value => (value / MAX) * 100;
-    const deposit = section.querySelector('.cs-edge-deposit');
-    const entered = section.querySelector('.cs-edge-entered');
-    const limit = section.querySelector('.cs-edge-limit');
-    const counter = section.querySelector('.cs-edge-counter');
-    const warnings = section.querySelectorAll('.cs-edge-warning');
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let index = 0;
-    let target = 0;
-    let phase = 'hold';
-    let remaining = HOLD_MS;
-    let deadline = 0;
-    let timer = null;
-    let visible = false;
-    const canRun = () => visible && !document.hidden && !motion.matches;
-    const place = state => {
-      deposit.style.left = `${position(state.deposit)}%`;
-      entered.style.left = `${position(state.entered)}%`;
-    };
-    const commit = () => {
-      const state = states[index];
-      counter.textContent = `${String(index + 1).padStart(2, '0')} / 04`;
-      warnings.forEach((card, warning) => {
-        card.classList.toggle('is-active', warning === state.warning);
-        card.setAttribute('aria-current', String(warning === state.warning));
-      });
-      deposit.setAttribute('aria-label', `Deposit: $${state.deposit.toLocaleString('en-US')}`);
-      entered.setAttribute('aria-label', `Entered Amount: $${state.entered.toLocaleString('en-US')}`);
-    };
-    const schedule = () => {
-      if (!canRun() || timer !== null) return;
-      if (phase === 'move') {
-        section.style.setProperty('--cs-edge-move-ms', `${remaining}ms`);
-        place(states[target]);
-      }
-      deadline = performance.now() + remaining;
-      timer = window.setTimeout(() => {
-        timer = null;
-        if (phase === 'hold') {
-          phase = 'move';
-          target = (index + 1) % states.length;
-          remaining = MOVE_MS;
-        } else {
-          index = target;
-          commit();
-          phase = 'hold';
-          remaining = HOLD_MS;
-        }
-        schedule();
-      }, remaining);
-    };
-    const pause = () => {
-      if (timer === null) return;
-      clearTimeout(timer);
-      timer = null;
-      remaining = Math.max(0, deadline - performance.now());
-      if (phase === 'move') {
-        // Freeze rendered positions so neither marker continues while offscreen.
-        const depositLeft = getComputedStyle(deposit).left;
-        const enteredLeft = getComputedStyle(entered).left;
-        section.style.setProperty('--cs-edge-move-ms', '0ms');
-        deposit.style.left = depositLeft;
-        entered.style.left = enteredLeft;
-        void section.offsetWidth;
-      }
-    };
-    const configure = () => {
-      if (!canRun()) pause();
-      if (motion.matches) {
-        index = target = 0;
-        phase = 'hold';
-        remaining = HOLD_MS;
-        section.style.setProperty('--cs-edge-move-ms', '0ms');
-        place(states[0]);
-        commit();
-        void section.offsetWidth;
-      } else {
-        schedule();
-      }
-    };
-    limit.style.left = `${position(LIMIT)}%`;
-    place(states[0]);
-    commit();
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        visible = entries[0].isIntersecting;
-        configure();
-      });
-      observer.observe(section.querySelector('.cs-edge-layout'));
-    }
-    document.addEventListener('visibilitychange', configure);
-    motion.addEventListener('change', configure);
-  };
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeEdge, { once: true });
-  } else {
-    initializeEdge();
-  }
-})();
+// Load the purchase demo when its phone mockup first enters view.
+document.addEventListener('DOMContentLoaded', () => {
+  const iframe = document.querySelector('.cs-purchase-preview > iframe[data-src]');
+  if (!iframe) return;
 
-// Start the purchase recording on page load, even while it is below the fold.
-(() => {
-  const initializePurchase = () => {
-    const video = document.querySelector('.cs-purchase-video');
-    if (!video) return;
-    video.defaultMuted = true;
-    video.muted = true;
-    const play = () => {
-      if (!video.paused) return;
-      video.play().catch(error => {
-        console.warn('Purchase video autoplay failed:', error);
-      });
-    };
-    video.addEventListener('canplay', play);
-    window.addEventListener('pageshow', play);
-    // Safari may suspend autoplay below the fold. Retry when the video becomes
-    // visible without pausing playback or requiring a click/scroll gesture.
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) play();
-      });
-      observer.observe(video);
-    }
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) play();
-    });
-    play();
-  };
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializePurchase, { once: true });
-  } else {
-    initializePurchase();
+  const load = () => { iframe.src = iframe.dataset.src; };
+  if (!('IntersectionObserver' in window)) {
+    load();
+    return;
   }
-})();
+
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < .2) return;
+    observer.disconnect();
+    load();
+  }, { threshold: .2 });
+  observer.observe(iframe);
+}, { once: true });
+
+// Pause the original account journey until the SVG enters the viewport.
+document.addEventListener('DOMContentLoaded', () => {
+  const journey = document.querySelector('.account-journey');
+  if (!journey?.pauseAnimations || !('IntersectionObserver' in window)) return;
+
+  journey.pauseAnimations();
+  journey.setCurrentTime(0);
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) journey.unpauseAnimations();
+    else journey.pauseAnimations();
+  }).observe(journey);
+}, { once: true });
 
 // Swap out SMIL entirely for readers who request reduced motion.
 (() => {

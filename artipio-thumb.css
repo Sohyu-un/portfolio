@@ -101,8 +101,8 @@
 .artipio-thumb .at-sum { position: absolute; left: 24px; right: 24px; top: 506px; }
 .artipio-thumb .at-sum .at-row:first-child .at-k { color: var(--at-text); font-weight: 600; font-size: 16px; }
 .artipio-thumb .at-sum .at-row:first-child .at-v { color: var(--at-blue); font-weight: 600; font-size: 16px; }
-.artipio-thumb .at-divider { position: absolute; left: 24px; right: 24px; top: 620px; height: 1px; background: var(--at-divider); }
-.artipio-thumb .at-terms { position: absolute; left: 25px; right: 24px; top: 641px; }
+.artipio-thumb .at-divider { position: absolute; left: 24px; right: 24px; top: 615px; height: 1px; background: var(--at-divider); }
+.artipio-thumb .at-terms { position: absolute; left: 25px; right: 24px; top: 621px; }
 .artipio-thumb .at-term { display: flex; align-items: center; gap: 11px; height: 40px; font-size: 14px; color: var(--at-text-2); }
 .artipio-thumb .at-term.at-on { color: var(--at-text); }
 .artipio-thumb .at-term .at-chev { width: 14px; height: 14px; color: var(--at-placeholder); }

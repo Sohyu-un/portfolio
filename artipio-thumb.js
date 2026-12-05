@@ -100,6 +100,7 @@
   const qty = $('qty'), qtyVal = $('qtyVal'), total = $('total'), remain = $('remain');
   const t1 = $('t1'), t2 = $('t2'), cta = $('cta'), ctaText = $('ctaText');
   const close = $('close'), doneShares = $('doneShares');
+  const termCenterY = term => term.offsetParent.offsetTop + term.offsetTop + term.offsetHeight / 2;
 
   function reset() {
     vPay.className = 'at-view at-pay at-hidden-right';
@@ -166,9 +167,9 @@
     await sleep(500);
 
     // 4. Agree to terms
-    await tap(35, 661); t1.classList.add('at-on');
+    await tap(35, termCenterY(t1)); t1.classList.add('at-on');
     await sleep(220);
-    await tap(35, 701); t2.classList.add('at-on');
+    await tap(35, termCenterY(t2)); t2.classList.add('at-on');
     await sleep(200);
     ctaText.style.opacity = 0; await sleep(160);
     ctaText.textContent = 'Subscribe'; ctaText.style.opacity = 1;

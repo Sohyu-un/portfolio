@@ -22,6 +22,12 @@
       restore.reverse().forEach(undo => undo());
       active.delete(heading);
     };
+    const watch = () => {
+      active.set(heading, finish);
+      Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+        if (active.has(heading)) finish();
+      });
+    };
     heading.dataset.headingFadeStarted = '';
     if (motion.matches) return;
 
@@ -87,6 +93,18 @@
       }
       collect(heading);
 
+      if (heading.hasAttribute('data-heading-blur')) {
+        pieces.forEach((piece, index) => {
+          // Only animate opacity and blur so words inherit the color of their inline parent.
+          animations.push(piece.animate(
+            [{ opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0)' }],
+            { duration: 680, delay: index * 24, easing: 'ease', fill: 'backwards' }
+          ));
+        });
+        watch();
+        return;
+      }
+
       const lineTolerance = parseFloat(styles.fontSize) / 2;
       const lines = [];
       for (const piece of pieces) {
@@ -124,10 +142,7 @@
           }
         });
       }
-      active.set(heading, finish);
-      Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
-        if (active.has(heading)) finish();
-      });
+      watch();
     } catch {
       finish();
     }

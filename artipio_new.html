@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="artipio-new.js"></script>
+  <script src="edge-warning.js" defer></script>
+  <link rel="icon" href="img/artipio_logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="newstyle.css" />
   <script src="site-header.js" defer></script>
   <link rel="stylesheet" href="case-study.css" />
@@ -34,7 +36,7 @@
   </header>
   <main id="main" class="cs-main">
     <section class="cs-hero" aria-labelledby="cs-title">
-      <div class="cs-hero-placeholder">
+      <div class="cs-hero-placeholder cs-artipio-hero-visual">
         <img class="project-hero__image" data-src="./img/artipio-hero.gif" width="4096" height="972"
           alt="ARTiPIO project cover image" />
         <script>
@@ -53,7 +55,7 @@
       </div>
       <div class="cs-hero-copy container cs-scroll-reveal">
         <p class="cs-eyebrow label label-mixed-case accent">Case Study</p>
-        <h1 class="cs-title" id="cs-title">Making complex investment experiences easier to navigate.</h1>
+        <h1 class="cs-title" id="cs-title" data-heading-blur>Making complex investment experiences easier to navigate.</h1>
       </div>
     </section>
     <section class="cs-section cs-summary container" aria-labelledby="cs-summary-title">
@@ -83,7 +85,7 @@
             <dd data-heading-fade>80% ↓</dd>
           </div>
           <div>
-            <dt>Event sign-ups</dt>
+            <dt>Offline event sign-ups</dt>
             <dd data-heading-fade>500+</dd>
           </div>
         </dl>
@@ -91,7 +93,7 @@
       <dl class="cs-metadata">
         <div>
           <dt>Duration</dt>
-          <dd>2023 12 - 2026 6</dd>
+          <dd>Dec 2023 – Jun 2026</dd>
         </div>
         <div>
           <dt>Position</dt>
@@ -114,7 +116,7 @@
     </section>
     <section class="cs-section cs-voc container" aria-labelledby="cs-voc-title">
       <header class="cs-voc-intro cs-scroll-reveal">
-        <p class="label accent">01 / VOC-DRIVEN IMPROVEMENT</p>
+        <p class="label accent">VOC-DRIVEN IMPROVEMENT</p>
         <h2>What Prevents Users from Investing?</h2>
       </header>
       <div class="cs-voc-process">
@@ -227,14 +229,14 @@
       </div>
       <div class="cs-voc-insight cs-scroll-reveal">
         <h3 class="label accent">KEY INSIGHT</h3>
-        <p>The challenge wasn't just the interface.<br>It was helping users navigate complex financial and
-          participation requirements.</p>
+        <p>Most friction didn't come from the screens themselves.<br>
+          It came from financial rules users couldn't see — bank restrictions, required consent, and purchase limits.</p>
       </div>
     </section>
     <section class="cs-section cs-deposit container" aria-labelledby="cs-deposit-title">
       <div class="cs-deposit-header cs-scroll-reveal">
         <h3 class="accent">Pain Point 1</h3>
-        <h2 id="cs-deposit-title">Users weren’t sure how to fund their accounts. </h2>
+        <h2 id="cs-deposit-title" data-heading-blur>Users weren’t sure how to fund their accounts. </h2>
       </div>
       <div class="cs-deposit-content">
         <figure class="cs-deposit-preview cs-scroll-reveal">
@@ -322,7 +324,7 @@
       <div class="cs-divider" aria-hidden="true"></div>
       <div class="cs-consent-header cs-scroll-reveal">
         <h3 class="cs-consent-accent">Pain Point 2</h3>
-        <h2 id="cs-consent-title">Users struggled to find and update event consent.</h2>
+        <h2 id="cs-consent-title" data-heading-blur>Users struggled to find and update event consent.</h2>
       </div>
       <div class="cs-consent-problem-layout">
         <article class="cs-consent-card cs-scroll-reveal">
@@ -368,7 +370,7 @@
         </figure>
       </div>
       <div class="cs-consent-header cs-scroll-reveal">
-        <p class="label cs-consent-accent">02 / THE REDESIGN</p>
+        <p class="label cs-consent-accent">02 / CONSENT REDESIGN</p>
         <h2 id="cs-consent-redesign-title">Making Consent Easier to Find and Update</h2>
         <p id="cs-consent-compare-help" class="secondary">Drag to compare the original and redesigned experience.</p>
       </div>
@@ -423,206 +425,180 @@
           <p class="secondary">No clear way to update consent</p>
         </li>
         <li>
-          <span class="label accent">03 · NEWLY ADDED</span>
+          <span class="label cs-consent-accent">03 · NEWLY ADDED</span>
           <h3>Re-entry Path</h3>
           <p class="secondary">Update consent &amp; continue</p>
         </li>
       </ol>
     </section>
-    <section class="cs-section cs-edge container" id="cs-edge" aria-labelledby="cs-edge-title">
-      <div class="cs-divider" aria-hidden="true"></div>
-      <header class="cs-edge-header cs-scroll-reveal">
-        <p class="label accent">03 / EDGE CASE DESIGN</p>
-        <h2 id="cs-edge-title">Which warning should users see first?</h2>
-        <p class="secondary">When purchase conditions overlap, I defined which warning to prioritize based on a fixed
-          purchase limit and two changing values.</p>
-      </header>
-      <div class="cs-edge-values cs-scroll-reveal">
-        <p>THREE VALUES · ONE PRIORITY DECISION</p>
-        <div class="cs-edge-value-grid">
-          <div><img src="assets/artipio/edge-limit.svg" width="32" height="32" alt="" />
-            <h3>Purchase Limit</h3>
-            <p class="secondary">Fixed condition</p>
-          </div>
-          <div><img src="assets/artipio/edge-deposit.svg" width="32" height="32" alt="" />
-            <h3>Deposit</h3>
-            <p class="secondary">Changing value</p>
-          </div>
-          <div><img src="assets/artipio/edge-entered.svg" width="32" height="32" alt="" />
-            <h3>Entered Amount</h3>
-            <p class="secondary">Changing value</p>
-          </div>
-        </div>
+    <section aria-labelledby="cs-purchase-pain-title">
+      <div class="cs-section cs-pain-point-intro container">
+        <div class="cs-divider" aria-hidden="true"></div>
+        <header class="cs-deposit-header cs-scroll-reveal">
+          <h3 class="accent">Pain Point 3</h3>
+          <h2 id="cs-purchase-pain-title" data-heading-blur>The path to buying was long and unclear.</h2>
+          <p class="secondary">Account setup took 5 separate steps, and when a purchase was blocked, users couldn't tell why.</p>
+        </header>
       </div>
-      <div class="cs-edge-layout cs-scroll-reveal">
-        <figure class="cs-edge-graph" aria-label="Purchase limit fixed at $25,000 on a $0 to $40,000 scale">
-          <figcaption><span>Warning logic</span><span class="cs-edge-counter secondary">01 / 04</span></figcaption>
-          <div class="cs-edge-scale">
-            <div class="cs-edge-axis" aria-hidden="true"></div>
-            <div class="cs-edge-marker cs-edge-limit" style="left: 62.5%" aria-label="Purchase Limit: $25,000">
-              <span data-heading-fade>Limit</span><i aria-hidden="true"></i>
-              <p class="cs-edge-fixed">$25,000</p>
-            </div>
-            <div class="cs-edge-marker cs-edge-deposit" style="left: 25%" aria-label="Deposit: $10,000">
-              <span data-heading-fade>Deposit</span><i aria-hidden="true"></i>
-            </div>
-            <div class="cs-edge-marker cs-edge-entered" style="left: 50%" aria-label="Entered Amount: $20,000">
-              <span data-heading-fade>Entered</span><i aria-hidden="true"></i>
-            </div>
-          </div>
-        </figure>
-        <div class="cs-edge-warnings">
-          <article class="cs-edge-warning is-active" data-warning="0" aria-current="true">
-            <p class="label secondary">WARNING 01</p>
-            <h3>“Insufficient deposit balance”</h3>
-            <p class="secondary">The available deposit is lower than the purchase limit.</p>
-          </article>
-          <article class="cs-edge-warning" data-warning="1" aria-current="false">
-            <p class="label secondary">WARNING 02</p>
-            <h3>“Exceeds $25,000 purchase limit”</h3>
-            <p class="secondary">The purchase limit is lower than the available deposit.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-    <section class="cs-section cs-purchase container" aria-labelledby="cs-purchase-decision-title">
-      <div class="cs-voc-insight cs-purchase-decision cs-scroll-reveal">
-        <h3 class="label accent" id="cs-purchase-decision-title">DESIGN DECISION</h3>
-        <p>Simplifying the purchase journey meant reducing friction,<br>
-          without losing the clarity users need to make informed decisions.</p>
-      </div>
-      <figure class="cs-purchase-preview" aria-label="ARTiPIO purchase flow">
-        <video class="cs-purchase-video" autoplay muted loop playsinline preload="auto"
-          aria-label="ARTiPIO purchase journey demonstration">
-          <source src="./img/artipio_purchasment.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-      </figure>
-    </section>
-    <section class="cs-section cs-architecture container" aria-labelledby="cs-architecture-title">
-      <div class="cs-divider" aria-hidden="true"></div>
-      <header class="cs-architecture-header">
-        <p class="label accent">04 / INFORMATION ARCHITECTURE</p>
-        <h2 id="cs-architecture-title">Simplifying the Pre-Purchase Journey</h2>
-        <p class="secondary">Combined bank account registration and virtual account issuance into one continuous flow,
-          eliminating unnecessary returns to the purchase page.</p>
-      </header>
-      <section class="cs-section cs-challenge" aria-labelledby="cs-challenge-title">
-        <svg class="account-journey" viewBox="0 0 400 145" xmlns="http://www.w3.org/2000/svg" role="img"
-          aria-label="Identity Verification, Home Address, Bank Account Registration, Virtual Account Issuance, and Investment Suitability Test. The third and fourth stages merge into Account Setup.">
-          <path d="M35 88 H365" fill="none" stroke="#494949" stroke-width="2.5" stroke-linecap="round" />
+      <section class="cs-section cs-architecture container" aria-labelledby="cs-architecture-title">
+        <header class="cs-architecture-header">
+          <p class="label accent">03 / PRE-PURCHASE FLOW</p>
+          <h2 id="cs-architecture-title">From 5 steps to 4</h2>
+          <p class="secondary">Combined bank registration and virtual account issuance into one flow.</p>
+        </header>
+        <div class="cs-section cs-challenge">
+          <svg class="account-journey" viewBox="0 0 400 145" xmlns="http://www.w3.org/2000/svg" role="img"
+            aria-label="Identity Verification, Home Address, Bank Account Registration, Virtual Account Issuance, and Investment Suitability Test. The third and fourth stages merge into Account Setup.">
+            <path d="M35 88 H365" fill="none" stroke="#494949" stroke-width="2.5" stroke-linecap="round" />
 
-          <!-- Three unchanged steps -->
-          <circle cx="35" cy="88" r="5.5" fill="#858B89" />
-          <circle cx="118" cy="88" r="5.5" fill="#858B89" />
-          <circle cx="365" cy="88" r="5.5" fill="#858B89" />
+            <!-- Three unchanged steps -->
+            <circle cx="35" cy="88" r="5.5" fill="#858B89" />
+            <circle cx="118" cy="88" r="5.5" fill="#858B89" />
+            <circle cx="365" cy="88" r="5.5" fill="#858B89" />
 
-          <!-- Third step: moves and becomes blue after merging -->
-          <circle cy="88" r="6" fill="#858B89">
-            <animate attributeName="cx" values="200;200;241;241;241;200" keyTimes="0;0.2;0.45;0.78;0.8;1" dur="6s"
-              repeatCount="indefinite" />
-            <animate attributeName="fill" values="#858B89;#858B89;#858B89;#6385F5;#6385F5;#858B89;#858B89"
-              keyTimes="0;0.2;0.45;0.5;0.78;0.8;1" dur="6s" repeatCount="indefinite" />
-          </circle>
+            <!-- Third step: moves and becomes blue after merging -->
+            <circle cy="88" r="6" fill="#858B89">
+              <animate attributeName="cx" values="200;200;241;241;241;200" keyTimes="0;0.2;0.45;0.78;0.8;1" dur="6s"
+                repeatCount="indefinite" />
+              <animate attributeName="fill" values="#858B89;#858B89;#858B89;#6385F5;#6385F5;#858B89;#858B89"
+                keyTimes="0;0.2;0.45;0.5;0.78;0.8;1" dur="6s" repeatCount="indefinite" />
+            </circle>
 
-          <!-- Fourth step: merges into third -->
-          <circle cy="88" r="6" fill="#858B89">
-            <animate attributeName="cx" values="283;283;241;241;241;283" keyTimes="0;0.2;0.45;0.78;0.8;1" dur="6s"
-              repeatCount="indefinite" />
-            <animate attributeName="opacity" values="1;1;1;0;0;0;1" keyTimes="0;0.2;0.45;0.5;0.78;0.8;1" dur="6s"
-              repeatCount="indefinite" />
-          </circle>
+            <!-- Fourth step: merges into third -->
+            <circle cy="88" r="6" fill="#858B89">
+              <animate attributeName="cx" values="283;283;241;241;241;283" keyTimes="0;0.2;0.45;0.78;0.8;1" dur="6s"
+                repeatCount="indefinite" />
+              <animate attributeName="opacity" values="1;1;1;0;0;0;1" keyTimes="0;0.2;0.45;0.5;0.78;0.8;1" dur="6s"
+                repeatCount="indefinite" />
+            </circle>
 
-          <!-- Stage labels beneath the dots; account labels fade during the merge. -->
-          <g fill="#AEAEAE" font-size="8" font-family="Geist, sans-serif" text-anchor="middle">
-            <text x="35" y="109">
-              <tspan x="35">Identity</tspan>
-              <tspan x="35" dy="11">Verification</tspan>
-            </text>
-            <text x="118" y="109">
-              <tspan x="118">Home</tspan>
-              <tspan x="118" dy="11">Address</tspan>
-            </text>
-            <g>
-              <text x="200" y="109">
-                <tspan x="200">Bank Account</tspan>
-                <tspan x="200" dy="11">Registration</tspan>
+            <!-- Stage labels beneath the dots; account labels fade during the merge. -->
+            <g fill="#AEAEAE" font-size="8" font-family="Geist, sans-serif" text-anchor="middle">
+              <text x="35" y="109">
+                <tspan x="35">Identity</tspan>
+                <tspan x="35" dy="11">Verification</tspan>
               </text>
-              <text x="283" y="109">
-                <tspan x="283">Virtual Account</tspan>
-                <tspan x="283" dy="11">Issuance</tspan>
+              <text x="118" y="109">
+                <tspan x="118">Home</tspan>
+                <tspan x="118" dy="11">Address</tspan>
               </text>
-              <animate attributeName="opacity" values="1;1;0;0;0;1" keyTimes="0;0.2;0.333333;0.78;0.8;1" dur="6s"
+              <g>
+                <text x="200" y="109">
+                  <tspan x="200">Bank Account</tspan>
+                  <tspan x="200" dy="11">Registration</tspan>
+                </text>
+                <text x="283" y="109">
+                  <tspan x="283">Virtual Account</tspan>
+                  <tspan x="283" dy="11">Issuance</tspan>
+                </text>
+                <animate attributeName="opacity" values="1;1;0;0;0;1" keyTimes="0;0.2;0.333333;0.78;0.8;1" dur="6s"
+                  repeatCount="indefinite" />
+              </g>
+              <text x="365" y="109">
+                <tspan x="365">Investment</tspan>
+                <tspan x="365" dy="11">Suitability Test</tspan>
+              </text>
+            </g>
+
+            <!-- Account Setup label -->
+            <g opacity="0">
+              <text x="241" y="44" text-anchor="middle" fill="#F0F1EA" font-size="12" font-weight="500"
+                font-family="Geist, sans-serif">
+                Account Setup
+              </text>
+
+              <path d="M241 54 V74" fill="none" stroke="#6385F5" stroke-width="1.2" stroke-dasharray="2 3" />
+
+              <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.48;0.56;0.75;0.8;1" dur="6s"
                 repeatCount="indefinite" />
             </g>
-            <text x="365" y="109">
-              <tspan x="365">Investment</tspan>
-              <tspan x="365" dy="11">Suitability Test</tspan>
-            </text>
-          </g>
-
-          <!-- Account Setup label -->
-          <g opacity="0">
-            <text x="241" y="44" text-anchor="middle" fill="#F0F1EA" font-size="12" font-weight="500"
-              font-family="Geist, sans-serif">
-              Account Setup
-            </text>
-
-            <path d="M241 54 V74" fill="none" stroke="#6385F5" stroke-width="1.2" stroke-dasharray="2 3" />
-
-            <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.48;0.56;0.75;0.8;1" dur="6s"
-              repeatCount="indefinite" />
-          </g>
-        </svg>
-        <div class="cs-challenge-copy">
-          <h2 id="cs-challenge-title">From 5 steps to 4, without removing essential requirements.</h2>
-          <p class="secondary">Keeping essential financial requirements intact while reducing unnecessary navigation.
-          </p>
+          </svg>
+        </div>
+        <div class="cs-architecture-grid">
+          <article class="cs-architecture-card">
+            <p class="label secondary">STEP 01</p>
+            <div class="cs-architecture-card-body">
+              <img src="assets/artipio/ia-identity.svg" width="60" height="60" alt="" />
+              <div>
+                <h3>Identity Verification</h3>
+              </div>
+            </div>
+          </article>
+          <article class="cs-architecture-card">
+            <p class="label secondary">STEP 02</p>
+            <div class="cs-architecture-card-body">
+              <img src="assets/artipio/ia-home.svg" width="60" height="60" alt="" />
+              <div>
+                <h3>Home Address Entry</h3>
+              </div>
+            </div>
+          </article>
+          <article class="cs-architecture-card cs-architecture-account">
+            <p class="label secondary">STEP 03</p>
+            <div class="cs-architecture-card-body">
+              <img src="assets/artipio/ia-account.svg" width="60" height="60" alt="" />
+              <div>
+                <h3>Account Setup</h3>
+                <p class="secondary">Bank Account Registration + Virtual Account Issuance</p>
+              </div>
+            </div>
+          </article>
+          <article class="cs-architecture-card">
+            <p class="label secondary">STEP 04</p>
+            <div class="cs-architecture-card-body">
+              <img src="assets/artipio/ia-suitability.svg" width="60" height="60" alt="" />
+              <div>
+                <h3>Investment Suitability Test</h3>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
-      <div class="cs-architecture-grid">
-        <article class="cs-architecture-card">
-          <p class="label label-mixed-case secondary">01 / Identity Verification</p>
-          <div class="cs-architecture-card-body">
-            <img src="assets/artipio/ia-identity.svg" width="60" height="60" alt="" />
-            <div>
-              <h3>Identity Verification</h3>
+      <section class="cs-edge" id="cs-edge" aria-labelledby="cs-edge-title">
+        <p class="eyebrow">03 / PURCHASE WARNINGS</p>
+        <h2 id="cs-edge-title" data-heading-fade-started>Which warning should users see first?</h2>
+        <p class="lead">A purchase could be blocked by low deposit or by the purchase limit. I defined which warning to show first.</p>
+
+        <div class="layout" id="layout">
+          <figure class="graph" style="margin:0" aria-label="Warning logic on a $0 to $40,000 scale">
+            <div class="gh"><b>Warning logic</b><span class="sc"><em class="mono" id="count">01 / 04</em></span></div>
+            <div class="scale" id="scale">
+              <div class="axis"></div>
+              <div class="over" id="over"></div>
+              <div class="cap" id="cap"></div>
+              <div class="maxlab mono" id="maxlab">Max you can buy · $10,000</div>
+              <div class="ticks mono"><span>$0</span><span>$10k</span><span>$20k</span><span>$30k</span><span>$40k</span></div>
+              <div class="mk lim" id="mLim"><i class="dot"></i><div class="lab"><b class="wi"><svg class="ic" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.5"/><path d="M3.8 3.8l8.4 8.4" stroke="currentColor" stroke-width="1.5"/></svg>Limit</b><span class="mono">$25,000</span></div></div>
+              <div class="mk dep" id="mDep"><i class="dot"></i><div class="lab"><b>Deposit</b><span class="mono" id="vDep">$10,000</span></div></div>
+              <div class="mk ent" id="mEnt"><i class="dot"></i><div class="lab"><b>Entered</b><span class="mono" id="vEnt">$20,000</span></div></div>
             </div>
+          </figure>
+
+          <div class="warns">
+            <article class="w" data-w="0"><div class="t mono"><span>WARNING 01</span></div><h3>“Insufficient deposit balance”</h3></article>
+            <article class="w" data-w="1"><div class="t mono"><span>WARNING 02</span></div><h3>“Exceeds $25,000 purchase limit”</h3></article>
           </div>
-        </article>
-        <article class="cs-architecture-card">
-          <p class="label label-mixed-case secondary">02 / Home Address Entry</p>
-          <div class="cs-architecture-card-body">
-            <img src="assets/artipio/ia-home.svg" width="60" height="60" alt="" />
-            <div>
-              <h3>Home Address Entry</h3>
-            </div>
-          </div>
-        </article>
-        <article class="cs-architecture-card cs-architecture-account">
-          <p class="label label-mixed-case secondary">03 / Account Setup</p>
-          <div class="cs-architecture-card-body">
-            <img src="assets/artipio/ia-account.svg" width="60" height="60" alt="" />
-            <div>
-              <h3>Account Setup</h3>
-              <p class="secondary">Bank Account Registration + Virtual Account Issuance</p>
-            </div>
-          </div>
-        </article>
-        <article class="cs-architecture-card">
-          <p class="label label-mixed-case secondary">04 / Investment Suitability Test</p>
-          <div class="cs-architecture-card-body">
-            <img src="assets/artipio/ia-suitability.svg" width="60" height="60" alt="" />
-            <div>
-              <h3>Investment Suitability Test</h3>
-            </div>
-          </div>
-        </article>
-      </div>
+        </div>
+        <button class="replay" id="replay" type="button" hidden>Replay</button>
+      </section>
+      <section class="cs-section cs-purchase container" aria-labelledby="cs-purchase-decision-title">
+        <div class="cs-purchase-demo">
+          <p class="label accent">FINAL PURCHASE FLOW</p>
+          <figure class="cs-purchase-preview" aria-label="ARTiPIO purchase flow">
+            <iframe data-src="artipio-purchase.html" title="ARTiPIO purchase journey demonstration"></iframe>
+          </figure>
+        </div>
+        <div class="cs-voc-insight cs-purchase-decision cs-scroll-reveal">
+          <h3 class="label accent" id="cs-purchase-decision-title">DESIGN DECISION</h3>
+          <p>Simplifying the purchase journey meant reducing friction,<br>
+            without losing the clarity users need to make informed decisions.</p>
+        </div>
+        <div class="cs-divider" aria-hidden="true"></div>
+      </section>
     </section>
     <section class="cs-section cs-purchase-gallery container" aria-labelledby="cs-purchase-gallery-title">
       <header class="cs-architecture-header">
-        <p class="label accent">ARTiPIO / UI EXPLORATION</p>
+        <p class="label accent">UI EXPLORATION</p>
         <h2 id="cs-purchase-gallery-title">More of the Experience</h2>
         <p class="secondary">Explore selected interface screens from the product.</p>
       </header>
@@ -719,7 +695,7 @@
           <p class="label secondary">HANDS-ON QA</p>
           <div>
             <p data-heading-fade class="cs-development-qa-value accent">30+</p>
-            <h3>QA testing with engineers</h3>
+            <h3>Issues found and resolved through QA</h3>
           </div>
         </div>
         <div class="cs-development-coverage">
