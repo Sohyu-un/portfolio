@@ -7,8 +7,6 @@
   const $ = name => root.querySelector(`[data-ut="${name}"]`);
   const camera = $('camera'), app = $('app'), cursor = $('cursor');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Desktop (hover-capable): hover only. Touch (no hover): play once when ≥50% in view.
-  const AUTOPLAY_ON_VIEW = matchMedia('(hover: none)').matches;
 
   // Data: Q1, option order 1..5
   const DATA = [
@@ -143,18 +141,27 @@
   async function runOnce() {
     if (playing || reduce) return;
     playing = true; const my = ++token;
+    document.dispatchEvent(new CustomEvent('project-thumbnail-play', { detail: root }));
     try { await play(); } catch (e) { if (e !== 'cancel') console.error(e); }
     if (my === token) playing = false;
   }
 
   restState(true);
   if (!reduce) {
+    document.addEventListener('project-thumbnail-play', ({ detail }) => {
+      if (detail === root || !playing) return;
+      token++;
+      playing = false;
+      app.querySelectorAll('.ut-click').forEach(ripple => ripple.remove());
+      app.querySelectorAll('.ut-press').forEach(element => element.classList.remove('ut-press'));
+      restState(true);
+    });
     let played = false;
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => {
         visible = e.isIntersecting;
         root.classList.toggle('ut-paused', !visible);
-        if (AUTOPLAY_ON_VIEW && !played && e.intersectionRatio >= .5) { played = true; runOnce(); }
+        if (!played && e.intersectionRatio >= .5) { played = true; runOnce(); }
       }, { threshold: [0, .25, .5] }).observe(root);
     }
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) root.addEventListener('pointerenter', runOnce);

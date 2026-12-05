@@ -69,8 +69,10 @@
     requestAnimationFrame(tick);
   });
   function count(el, from, to, ms, f = fmt) {
+    const my = token;
     const t0 = performance.now();
     const step = now => {
+      if (my !== token) return;
       const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3);
       el.textContent = f(Math.round(from + (to - from) * e));
       if (p < 1) requestAnimationFrame(step);
@@ -108,6 +110,7 @@
     total.textContent = '$0'; remain.textContent = fmt(BALANCE);
     t1.classList.remove('at-on'); t2.classList.remove('at-on');
     cta.className = 'at-cta'; ctaText.textContent = 'Enter quantity';
+    ctaText.style.opacity = '';
     close.classList.remove('at-press');
     kp.classList.remove('at-open');
     touch.classList.remove('at-show', 'at-press');
@@ -204,11 +207,21 @@
     if (playing) return;
     playing = true;
     const my = ++token;
+    document.dispatchEvent(new CustomEvent('project-thumbnail-play', { detail: root }));
     try { await play(); } catch (e) { if (e !== 'cancel') console.error(e); }
     if (my === token) playing = false;
   }
 
   if (reduce) { finalState(true); return; }
+
+  document.addEventListener('project-thumbnail-play', ({ detail }) => {
+    if (detail === root || !playing) return;
+    token++;
+    playing = false;
+    screen.querySelectorAll('.at-ripple').forEach(ripple => ripple.remove());
+    kp.querySelectorAll('.at-down').forEach(key => key.classList.remove('at-down'));
+    finalState(true);
+  });
 
   // Start on the resting frame; play once when the card is mostly in view.
   // Off screen, the timeline and the CSS loops (scanner, caret) pause.
