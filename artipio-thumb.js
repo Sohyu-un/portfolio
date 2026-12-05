@@ -36,6 +36,7 @@
     pay:      { x: 199, y: 330, z: 2.1 },
     done:     { x: 199, y: 270, z: 2.1 },
     close:    { x: 199, y: 640, z: 1.8 },
+    rest:     { x: 199, y: 560, z: 2.0 },   // resting frame: "123 Shares" + active button
   };
   let current = 'overview';
   function shot(name, instant) {
@@ -113,18 +114,20 @@
     touch.style.left = '300px'; touch.style.top = '640px';
   }
 
-  function finalState() { // reduced motion: show the filled purchase screen
+  // Resting frame: filled purchase screen with the active button.
+  // Used after one playthrough, and directly for reduced motion.
+  function finalState(instant) {
     reset();
     qtyVal.className = 'at-val'; qtyVal.textContent = '123 Shares';
     total.textContent = fmt(1230); remain.textContent = '$0';
     t1.classList.add('at-on'); t2.classList.add('at-on');
     cta.className = 'at-cta at-on'; ctaText.textContent = 'Subscribe';
-    shot('overview', true);
+    shot('rest', instant);
   }
 
   async function play() {
-    reset(); shot('overview', true);
-    await sleep(900);
+    reset(); shot('overview');
+    await sleep(1100);
 
     // 1. Focus the quantity field
     shot('input');
@@ -185,31 +188,42 @@
     await sleep(120);
     vDone.classList.add('at-show');
     count(doneShares, 0, 123, 700, v => `${v} Shares`);
-    await sleep(1700);
+    await sleep(1900);
 
-    // 7. Close → loop
-    shot('close');
-    await sleep(500);
-    close.classList.add('at-press');
-    await tap(187, 756, 160);
-    close.classList.remove('at-press');
-    await sleep(500);
+    // 7. Settle on the resting frame (no loop)
+    vDone.classList.remove('at-show');
+    vDone.classList.add('at-hidden-up');
+    vPay.classList.add('at-hidden-right');
+    await sleep(250);
+    finalState(false);
   }
 
-  async function loop() {
+  // Play once. Called when the card first enters view, and again on hover.
+  let playing = false;
+  async function runOnce() {
+    if (playing) return;
+    playing = true;
     const my = ++token;
-    while (my === token) {
-      try { await play(); } catch (e) { if (e !== 'cancel') console.error(e); return; }
-    }
+    try { await play(); } catch (e) { if (e !== 'cancel') console.error(e); }
+    if (my === token) playing = false;
   }
 
-  // ---- Visibility: pause the timeline and the CSS loops while off screen ----
+  if (reduce) { finalState(true); return; }
+
+  // Start on the resting frame; play once when the card is mostly in view.
+  // Off screen, the timeline and the CSS loops (scanner, caret) pause.
+  finalState(true);
+  let played = false;
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       root.classList.toggle('at-paused', !visible);
-    }, { threshold: .25 }).observe(root);
-  }
+      if (!played && e.intersectionRatio >= .5) { played = true; runOnce(); }
+    }, { threshold: [0, .25, .5] }).observe(root);
+  } else { played = true; runOnce(); }
 
-  if (reduce) finalState(); else loop();
+  // Replay on hover (mouse / trackpad only)
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    root.addEventListener('pointerenter', () => runOnce());
+  }
 })();

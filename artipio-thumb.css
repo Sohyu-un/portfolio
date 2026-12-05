@@ -37,13 +37,13 @@
   text-align: left;
 }
 
-/* Camera: hidden until the script frames the first shot, so the card never shows an unframed device. */
+/* Camera: hidden until the script frames the first shot (the brand color shows meanwhile), then fades in. */
 .artipio-thumb .at-camera {
   position: absolute; left: 0; top: 0; transform-origin: 0 0; z-index: 1; will-change: transform;
-  transition: transform 1s var(--at-ease-io);
-  visibility: hidden;
+  transition: transform 1s var(--at-ease-io), opacity .3s ease;
+  opacity: 0;
 }
-.artipio-thumb.at-ready .at-camera { visibility: visible; }
+.artipio-thumb.at-ready .at-camera { opacity: 1; }
 
 /* Device */
 .artipio-thumb .at-device {
@@ -78,7 +78,7 @@
 .artipio-thumb .at-details {
   position: absolute; left: 16px; right: 16px; top: 102px; height: 173px; background: #fff; border-radius: 16px; padding: 22px 24px;
 }
-.artipio-thumb .at-details h3 { margin: 0 0 14px; font-size: 16px; font-weight: 600; }
+.artipio-thumb .at-details .at-h3 { margin: 0 0 14px; font-size: 16px; font-weight: 600; }
 .artipio-thumb .at-row { display: flex; justify-content: space-between; align-items: center; font-size: 15px; height: 35px; }
 .artipio-thumb .at-row .at-k { color: var(--at-text-2); }
 .artipio-thumb .at-row .at-v { color: var(--at-text); font-variant-numeric: tabular-nums; }
@@ -104,6 +104,7 @@
 .artipio-thumb .at-divider { position: absolute; left: 24px; right: 24px; top: 620px; height: 1px; background: var(--at-divider); }
 .artipio-thumb .at-terms { position: absolute; left: 25px; right: 24px; top: 641px; }
 .artipio-thumb .at-term { display: flex; align-items: center; gap: 11px; height: 40px; font-size: 14px; color: var(--at-text-2); }
+.artipio-thumb .at-term.at-on { color: var(--at-text); }
 .artipio-thumb .at-term .at-chev { width: 14px; height: 14px; color: var(--at-placeholder); }
 .artipio-thumb .at-box { width: 20px; height: 20px; border-radius: 4px; background: var(--at-border); display: grid; place-items: center; transition: background .25s ease, transform .3s var(--at-ease); }
 .artipio-thumb .at-box svg { width: 14px; height: 14px; }
@@ -146,7 +147,7 @@
 }
 @keyframes at-sweep { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-152px); } }
 @keyframes at-trail { 0%, 49.9% { transform: none; } 50%, 100% { transform: translateY(-38px) scaleY(-1); } }
-.artipio-thumb .at-pay h4 { margin: 38px 0 8px; font-size: 22px; font-weight: 600; color: #444; }
+.artipio-thumb .at-pay .at-h4 { margin: 38px 0 8px; font-size: 22px; font-weight: 600; color: #444; }
 .artipio-thumb .at-pay p { margin: 0; font-size: 15px; color: var(--at-text-2); }
 
 /* Complete view */
@@ -160,7 +161,7 @@
   background: radial-gradient(30% 22% at 55% 42%, rgba(220,80,90,.55), transparent 70%), radial-gradient(40% 25% at 30% 30%, rgba(255,255,255,.7), transparent 70%); }
 .artipio-thumb .at-done .at-name { font-size: 17px; font-weight: 600; }
 .artipio-thumb .at-done .at-sub { font-size: 13px; color: var(--at-text-2); margin-top: 4px; }
-.artipio-thumb .at-done h5 { margin: 18px 0 6px; font-size: 17px; font-weight: 600; }
+.artipio-thumb .at-done .at-h5 { margin: 18px 0 6px; font-size: 17px; font-weight: 600; }
 .artipio-thumb .at-done .at-row .at-v.at-blue { color: var(--at-blue); }
 .artipio-thumb .at-done .at-card { transform: translateY(24px); opacity: 0; transition: transform .7s var(--at-ease) .15s, opacity .5s ease .15s; }
 .artipio-thumb .at-done.at-show .at-card { transform: none; opacity: 1; }
