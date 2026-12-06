@@ -6,7 +6,14 @@
 }
 
 .sk-site-header { background: #191B1A; border-bottom: 1px solid #303230; }
-.sk-site-header .brand { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.head .sk-brand, .sk-site-header .sk-brand {
+  font: 600 17px/1.2 Geist, Inter, system-ui, sans-serif;
+  letter-spacing: -.01em;
+  text-transform: none;
+  color: #F0F1EA;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 .sk-navigation {
   display: flex;
   align-items: center;
@@ -16,7 +23,7 @@
   text-transform: uppercase;
 }
 .sk-navigation a { color: #A9ABA8; text-decoration: none; }
-.sk-navigation a:hover, .sk-navigation a[aria-current="page"] { color: #F0F1EA; }
+.sk-navigation a:hover, .sk-navigation a[aria-current] { color: #F0F1EA; }
 /* Resume: bold, with solid chevrons like the reference labels */
 .sk-navigation .rsm { display: inline-flex; align-items: center; gap: 8px; color: #F0F1EA; font-weight: 700; letter-spacing: .06em; }
 .sk-navigation .rsm i { display: inline-flex; gap: 2px; }
@@ -26,10 +33,50 @@
 .sk-navigation .rsm:hover b:nth-child(2) { animation-delay: .15s; } .sk-navigation .rsm:hover b:nth-child(3) { animation-delay: .3s; }
 @keyframes chev { 0% { opacity: 1; } 33% { opacity: .3; } }
 
+.sk-menu-toggle { display: none; }
+
 @media (max-width: 640px) {
-  .sk-navigation { gap: clamp(8px, 2.5vw, 16px); }
-  .sk-navigation .rsm { gap: 4px; }
-  .sk-navigation .rsm b { width: 4px; height: 8px; }
+  .sk-site-header.is-hidden-on-scroll:not(.is-menu-open):not(:has(:focus-visible)) {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sk-menu-toggle {
+    display: grid;
+    place-items: center;
+    justify-self: end;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: #F0F1EA;
+    cursor: pointer;
+  }
+
+  .sk-menu-toggle span {
+    width: 20px;
+    height: 14px;
+    border-block: 1px solid currentColor;
+    background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  }
+
+  .sk-navigation {
+    display: none;
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 0;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    min-width: 164px;
+    padding: 6px 16px;
+    border: 1px solid #303230;
+    background: #191B1A;
+  }
+
+  .sk-menu-toggle[aria-expanded="true"] + .sk-navigation { display: flex; }
+  .sk-navigation a { padding-block: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

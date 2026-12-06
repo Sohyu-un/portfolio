@@ -128,10 +128,8 @@
     bOpt.classList.remove('ut-on'); bPct.classList.add('ut-on');
     setOrder(true);
     await sleep(900);
-    shot('chart');
-    await sleep(1200);
     cursor.classList.remove('ut-show');
-    shot('q1');
+    await sleep(1200);
   }
 
   let playing = false;
