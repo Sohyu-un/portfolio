@@ -4,10 +4,33 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Selena Kim — SK-01</title>
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    try {
+      const key = 'sk01-loader-seen';
+      if (!localStorage.getItem(key)) {
+        localStorage.setItem(key, '1');
+        document.documentElement.classList.add('boot');
+      }
+    } catch {
+      // Skip the intro when its first-visit state cannot be saved.
+    }
+  }
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vt323@5/400.css" />
+  <!-- Pretendard for the ARTiPIO thumbnail only; loaded without blocking render. -->
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" /></noscript>
+  <link rel="stylesheet" href="artipio-thumb.css" />
+  <script src="artipio-thumb.js" defer></script>
+  <!-- Noto Sans for the Uni Survey thumbnail only; loaded without blocking render. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;display=swap" /></noscript>
+  <link rel="stylesheet" href="uni-thumb.css" />
+  <script src="uni-thumb.js" defer></script>
+<link rel="stylesheet" href="sk-navigation.css" />
 <style>
   @font-face { font-family: "Geist"; src: url("https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-  @font-face { font-family: "Geist Mono"; src: url("https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
   :root { --bg:#191B1A; --panel:#1E201F; --text:#F0F1EA; --sec:#AEAEAE; --mute:#6F716F; --faint:#3A3C3B; --line:#2E302F; --accent:#6385F5;
           --mono: "Geist Mono", "JetBrains Mono", "DejaVu Sans Mono", monospace; --display: Geist, Inter, system-ui, sans-serif; --dtrack: -.055em; --t2: clamp(32px, 3.4vw, 54px); --t3: clamp(20px, 1.7vw, 24px); --t4: clamp(16px, 1.3vw, 18px); --t5: 12px; --ease: cubic-bezier(.22,1,.36,1); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -42,7 +65,6 @@
   .reg::before { left: 5px; top: 0; width: 1px; height: 11px; } .reg::after { top: 5px; left: 0; height: 1px; width: 11px; }
 
   .head { grid-column: 1 / 3; display: grid; grid-template-columns: 1fr auto; column-gap: 32px; align-items: center; padding: 14px 26px; border-bottom: 1px solid var(--line); }
-  .head nav { display: flex; gap: 28px; } .head nav a { color: var(--sec); text-decoration: none; } .head nav a:hover { color: var(--text); }
   .head .r { justify-self: end; }
   .head nav { justify-self: end; }   /* menu takes the right side, where Online used to be */
 
@@ -85,22 +107,26 @@
   @keyframes sweep { from { left: -6px; opacity: 1; } to { left: calc(100% + 4px); opacity: 1; } }
   /* display */
   .screen-wrap { grid-column: 1; grid-row: 3; display: flex; flex-direction: column; gap: 10px; padding-top: 16px; padding-bottom: 16px; }
-  .screen .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(28px) brightness(.42) saturate(1); transform: scale(1.2);
+  .screen .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(28px) brightness(.60) saturate(1); transform: scale(1.2);
                 transition: opacity .35s ease; }
   .screen .bg.out { opacity: 0; }
   .screen { position: relative; flex: 1; min-height: 220px; border-radius: 12px; background: #0E0F0F; overflow: hidden;
             box-shadow: inset 0 0 0 1px #2A2C2B, inset 0 10px 30px rgba(0,0,0,.6); }
-  .screen img.shot { position: absolute; left: 32px; top: 50%; width: calc(54% - 32px); height: auto; max-height: calc(100% - 48px); aspect-ratio: 16 / 10; transform: translateY(-50%); object-fit: cover; border-radius: 8px; z-index: 1;
+  .screen .shot { position: absolute; left: 32px; top: 50%; width: calc(54% - 32px); height: auto; max-height: calc(100% - 48px); aspect-ratio: 16 / 10; transform: translateY(-50%); overflow: hidden; border-radius: 8px; z-index: 1;
                 box-shadow: 0 20px 60px rgba(0,0,0,.5);
                 transition: opacity .35s ease, transform .6s var(--ease), filter .35s ease; }
-  .screen img.shot.out { opacity: 0; transform: translate(-14px, -50%); filter: brightness(2) saturate(0); }
-  .screen img.shot.logo { aspect-ratio: 16 / 10; padding: 4% 8%; background: linear-gradient(135deg, #1D2B4A, #12322F); }
+  .screen .shot.out { opacity: 0; transform: translate(-14px, -50%); filter: brightness(2) saturate(0); }
+  .shot > img, .shot > .artipio-thumb, .shot > .uni-thumb { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .shot > img { display: block; object-fit: cover; }
+  .shot > [hidden] { display: none; }
+  .screen .shot.logo { background: linear-gradient(135deg, #1D2B4A, #12322F); }
+  .screen .shot.logo > img { padding: 4% 8%; }
   .screen::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
     background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
   .screen::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
     background: radial-gradient(120% 90% at 50% 40%, transparent 60%, rgba(0,0,0,.45)); }
-  .screen.off img, .screen.off .term { opacity: 0; }
-  .screen .shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(8,9,9,.35) 0%, rgba(8,9,9,.5) 35%, rgba(8,9,9,.72) 60%, rgba(8,9,9,.82) 100%); }   /* an even falloff, no hard dark half */
+  .screen.off .bg, .screen.off .shot, .screen.off .term { opacity: 0; }
+  .screen .shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(8,9,9,.24) 0%, rgba(8,9,9,.35) 35%, rgba(8,9,9,.58) 60%, rgba(8,9,9,.73) 100%); }   /* an even falloff, no hard dark half */
   .term { position: absolute; z-index: 1; left: calc(54% + 40px); right: 32px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px;
           font-family: var(--mono); color: #DCE4FF; text-shadow: 0 0 6px rgba(140,165,255,.55), 0 0 18px rgba(99,133,245,.25);
           animation: flick 4s steps(1) infinite; transition: opacity .3s ease; }
@@ -112,7 +138,7 @@
   .term .go.shown { visibility: visible; }
   .term .go.soon { opacity: .5; }
   .term .go { color: inherit; text-decoration: none; pointer-events: auto; } .term .go[href]:hover { color: #fff; }
-  .term { pointer-events: none; } .screen img.shot { cursor: pointer; }
+  .term { pointer-events: none; } .screen .shot { cursor: pointer; }
   .term .go { margin-top: 14px; font-size: var(--t5); letter-spacing: .08em; text-transform: uppercase; }
   .term .cur::after { content: "▍"; margin-left: 2px; animation: blink 1s steps(1) infinite; }
   .readout { display: flex; justify-content: space-between; gap: 16px; }
@@ -183,9 +209,9 @@
 
 
   /* ---------- channel change: the outgoing item glitches (each element on its own), then rolls up ---------- */
-  .chan { position: absolute; inset: 0; z-index: 1; transition: transform .38s cubic-bezier(.65,0,.25,1); }
+  .chan { position: absolute; inset: 0; z-index: 4; transition: transform .38s cubic-bezier(.65,0,.25,1); }
   .chan.in { transform: translateY(100%); transition: none; }
-  .chan.old { z-index: 2; }
+  .chan.old { z-index: 5; }
   .chan.old.go { transform: translateY(-100%); }
   /* image: no glitch, it just rolls away */
   .chan.old.leaving .term > span { animation: txtG .16s steps(1) 1 both; }
@@ -214,15 +240,6 @@
   .fly { will-change: transform, opacity; transform-origin: 0 0; }
   .hl { position: relative; display: inline-block; }
   .head .sk { font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--text); text-transform: none; }
-  .head nav { align-items: center; }
-  /* Resume: bold, with solid chevrons like the reference labels */
-  .head nav a.rsm { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 700; letter-spacing: .06em; }
-  .head nav a.rsm i { display: inline-flex; gap: 2px; }
-  .head nav a.rsm b { width: 7px; height: 11px; background: currentColor; clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%); }
-  .head nav a.rsm b:nth-child(2) { opacity: .6; } .head nav a.rsm b:nth-child(3) { opacity: .3; }
-  .head nav a.rsm:hover b { animation: chev .9s steps(1) infinite; }
-  .head nav a.rsm:hover b:nth-child(2) { animation-delay: .15s; } .head nav a.rsm:hover b:nth-child(3) { animation-delay: .3s; }
-  @keyframes chev { 0% { opacity: 1; } 33% { opacity: .3; } }
   .nm-slot { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-family: var(--display); font-size: 19px; font-weight: 500; letter-spacing: var(--dtrack); color: transparent; white-space: nowrap; text-transform: none; pointer-events: none; }
   .top { z-index: 3; }
   .strip { position: absolute; left: 0; right: 0; top: 0; height: 40px; display: flex; align-items: center; gap: 34px; padding: 0 26px; pointer-events: none; }
@@ -242,6 +259,7 @@
   .crt { position: absolute; inset: 0; display: grid; place-items: center; transform-origin: 50% 50%; }
   .crt::before { content: ""; position: absolute; inset: 0; background: #BFEFF0; opacity: 0; pointer-events: none; z-index: 5; }
   /* old CRT switching off: flash, fold into a line, shrink to a dot, pop */
+  html:not(.boot) .loader:not(.done) { display: none; }
   .loader.off .crt { animation: crtOff .7s cubic-bezier(.45,0,.35,1) forwards; }
   .loader.off .crt::before { animation: crtWhite .7s linear forwards; }
   @keyframes crtOff {
@@ -300,7 +318,7 @@
     .head, .screen-wrap { grid-column: 1; }
     .keys { grid-column: 1; grid-row: 4; padding: 0 20px 18px; } .keys .readout { display: none; }
     .sel { flex-direction: row; gap: 8px; overflow-x: auto; } .tag { font-size: 16px; white-space: nowrap; flex: none; } .game { display: none; }
-    .head { grid-template-columns: 1fr auto; } .head .mid { display: none; }
+    .head { column-gap: 10px; padding-inline: 12px; }
     .screen { min-height: 240px; }
     .bl { border-left: 0; border-top: 1px solid var(--line); }
     .rail nav { gap: 14px; }
@@ -316,10 +334,9 @@
     .top .full .specbox { border-left: 0; border-top: 1px solid var(--line); padding-top: 18px; }
     .screen-wrap { grid-column: 1; }
     .screen { min-height: 440px; }
-    .screen img.shot { left: 16px; top: 16px; width: calc(100% - 32px); max-height: 46%; transform: none; }
+    .screen .shot { left: 16px; top: 16px; width: calc(100% - 32px); max-height: 46%; transform: none; }
     .term { left: 18px; right: 18px; top: auto; bottom: 18px; height: auto; justify-content: flex-end; }
-    .screen .shade { background: linear-gradient(180deg, rgba(8,9,9,.2) 0%, rgba(8,9,9,.75) 60%); }
-    .head nav { gap: 16px; } .head nav a:not(.rsm) { display: none; }
+    .screen .shade { background: linear-gradient(180deg, rgba(8,9,9,.15) 0%, rgba(8,9,9,.665) 60%); }
     /* no scroll-driven stage on phones: the page just scrolls, tap a work to switch channel */
     .scroller { height: auto !important; } .page { position: static !important; height: auto !important; }
     .m-contact { display: block !important; }
@@ -330,7 +347,7 @@
   .m-contact a { font-family: var(--mono); font-size: 12px; color: var(--text); text-decoration: none; padding: 12px 16px; border: 1px solid #3A3D3B; border-radius: 6px; }
 </style>
 </head>
-<body class="boot">
+<body>
 <div class="loader" id="loader" aria-hidden="true">
   <div class="crt"><div class="lframe">
     <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i>
@@ -360,7 +377,7 @@
 
     <div class="head mono">
       <span class="hl"><span class="sk" id="skMark">SK—01</span><span class="nm-slot" id="nmSlot">Selena Kim</span></span>
-      <nav class="mid"><a href="#" id="navWork">Work</a><a href="about.html">About</a><a href="#" id="navContact">Contact</a><a class="rsm" href="resume.html"><span>Resume</span><i aria-hidden="true"><b></b><b></b><b></b></i></a></nav>
+      <nav class="sk-navigation" aria-label="Primary navigation"><a href="#work" id="navWork">Work</a><a href="about.html">About</a><a href="#contact" id="navContact">Contact</a><a class="rsm" href="resume.html"><span>Resume</span><i aria-hidden="true"><b></b><b></b><b></b></i></a></nav>
       
     </div>
 
@@ -385,9 +402,170 @@
       </div>
     </div>
 
-    <div class="cell bt screen-wrap">
+    <div class="cell bt screen-wrap" id="work">
       <div class="readout mono"><span>Display · scroll to change channel</span><span id="ch">CH 01 / 05</span></div>
-      <div class="screen off" id="screen"><img class="bg" id="bg" alt=""><div class="shade"></div><div class="chan" id="chan"><img class="shot" id="shot" alt="">
+      <div class="screen off" id="screen"><img class="bg" id="bg" alt=""><div class="shade"></div><div class="chan" id="chan"><div class="shot" id="shot"><img id="shot-image" alt="" hidden>
+          <div class="artipio-thumb" id="artipio-preview" role="img" hidden aria-label="ARTiPIO purchase flow: entering 123 shares, agreeing to terms, and completing the subscription">
+            <div class="at-camera" data-at="camera">
+              <div class="at-device">
+                <div class="at-screen" data-at="screen">
+                  <div class="at-island"></div>
+                  <div class="at-status"><span>9:41</span><span class="at-icons"><span class="at-bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1-1C13.2 2 10.7.9 8 .9S2.8 2 1 3.9l1 1c1.6-1.5 3.7-2.4 6-2.4zm0 3.2c1.4 0 2.7.5 3.7 1.4l1-1C11.4 4.9 9.8 4.2 8 4.2s-3.4.7-4.7 1.9l1 1c1-.9 2.3-1.4 3.7-1.4zM8 9l2-2c-.5-.5-1.2-.8-2-.8s-1.5.3-2 .8l2 2z" fill="#000"/></svg><span class="at-bat"></span></span></div>
+
+                  <!-- View 1: Purchase -->
+                  <section class="at-view" data-at="vBuy">
+                    <div class="at-white-top"></div>
+                    <div class="at-header"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="#2F3842" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Settle Sale Proceeds</span></div>
+                    <div class="at-details">
+                      <div class="at-h3">Details</div>
+                      <div class="at-row"><span class="at-k">David Hockney</span></div>
+                      <div class="at-row"><span class="at-k">Amount</span><span class="at-v">$592,000</span></div>
+                      <div class="at-row"><span class="at-k">Price per Share</span><span class="at-v">$10</span></div>
+                    </div>
+                    <div class="at-sheet"></div>
+                    <div class="at-qty" data-at="qty"><span class="at-val at-ph" data-at="qtyVal">Enter Quantity</span><span class="at-caret"></span><span class="at-line"></span></div>
+                    <div class="at-chips"><span>+10shrs</span><span>+50shrs</span><span>+100shrs</span><span>Max</span></div>
+                    <div class="at-sum">
+                      <div class="at-row"><span class="at-k">Total Amount</span><span class="at-v" data-at="total">$0</span></div>
+                      <div class="at-row"><span class="at-k">Available Balance</span><span class="at-v">$1,230</span></div>
+                      <div class="at-row"><span class="at-k">Remaining Balance</span><span class="at-v" data-at="remain">$1,230</span></div>
+                    </div>
+                    <div class="at-divider"></div>
+                    <div class="at-terms">
+                      <div class="at-term" data-at="t1"><span class="at-box"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7.2l2.6 2.6L11 4.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>(Required) Terms &amp; Sale Consent<svg class="at-chev" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+                      <div class="at-term" data-at="t2"><span class="at-box"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7.2l2.6 2.6L11 4.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>(Required) Investment Agreement<svg class="at-chev" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+                    </div>
+                    <div class="at-cta" data-at="cta"><span class="at-t" data-at="ctaText">Enter quantity</span></div>
+                    <div class="at-keypad" data-at="keypad"></div>
+                  </section>
+
+                  <!-- View 2: Payment in progress -->
+                  <section class="at-view at-pay at-hidden-right" data-at="vPay">
+                    <div class="at-scan">
+                      <div class="at-doc"><i style="left:14px;top:22px;width:36px"></i><i style="left:14px;top:48px;width:50px"></i><i style="left:70px;top:48px;width:16px"></i><i style="left:14px;top:70px;width:32px"></i><i style="left:54px;top:70px;width:34px"></i><i style="left:14px;top:92px;width:52px"></i></div>
+                      <div class="at-scanner"></div>
+                    </div>
+                    <div class="at-h4">Payment in progress...</div>
+                    <p>Please wait.</p>
+                  </section>
+
+                  <!-- View 3: Completed -->
+                  <section class="at-view at-done at-hidden-up" data-at="vDone">
+                    <div class="at-white-top"></div>
+                    <div class="at-title">Subscription Completed</div>
+                    <div class="at-card">
+                      <div class="at-art"><div class="at-img"></div><div><div class="at-name">David Hockney</div><div class="at-sub">Composition 1</div></div></div>
+                      <div class="at-h5">Subscription Details</div>
+                      <div class="at-row"><span class="at-k">Transaction Date</span><span class="at-v">2024.05.28 14:25:52</span></div>
+                      <div class="at-row"><span class="at-k">Price per Share</span><span class="at-v">$10</span></div>
+                      <div class="at-row"><span class="at-k">Subscribed Shares</span><span class="at-v at-blue" data-at="doneShares">123 Shares</span></div>
+                      <div class="at-row"><span class="at-k">Total Amount</span><span class="at-v">$1,230</span></div>
+                    </div>
+                    <div class="at-bottom"></div>
+                    <div class="at-close" data-at="close">Close</div>
+                  </section>
+
+                  <div class="at-home-bar"></div>
+                  <div class="at-touch" data-at="touch"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="uni-thumb" id="uni-preview" role="img" hidden aria-label="Uni Survey results: a pie chart switches to a bar chart and sorts by percentage">
+            <div class="ut-camera" data-ut="camera">
+              <div class="ut-win">
+                <div class="ut-bar-top"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+                  <div class="ut-addr"><svg width="11" height="13" viewBox="0 0 11 13"><rect x="1" y="5.5" width="9" height="7" rx="1.5" fill="#9aa0aa"/><path d="M3 5.5V4a2.5 2.5 0 015 0v1.5" stroke="#9aa0aa" stroke-width="1.4" fill="none"/></svg>Uni Survey — Results</div></div>
+                <div class="ut-app" data-ut="app">
+                  <div class="ut-abs ut-side">
+                    <svg style="top:44px;left:22px" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="#2f3a4a" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span class="ut-logo">U</span>
+                    <svg style="top:122px" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6" stroke="#2f3a4a" stroke-width="2"/><path d="M15 15l5 5" stroke="#2f3a4a" stroke-width="2" stroke-linecap="round"/></svg>
+                    <svg style="top:176px" viewBox="0 0 24 24" fill="none"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" stroke="#2f3a4a" stroke-width="2" stroke-linejoin="round"/></svg>
+                    <span class="ut-avatar"></span>
+                    <svg style="top:922px" viewBox="0 0 24 24" fill="none"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z" stroke="#2f3a4a" stroke-width="2" stroke-linejoin="round"/></svg>
+                    <svg style="top:982px" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.2" stroke="#2f3a4a" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="#2f3a4a" stroke-width="2" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="ut-abs ut-tabsbar">
+                    <span class="ut-tab" style="left:430px">Sample</span><span class="ut-tab" style="left:568px">Build Questions</span>
+                    <span class="ut-tab" style="left:713px">Payment</span><span class="ut-tab" style="left:842px">Status</span><span class="ut-tab ut-on" style="left:972px">Results</span>
+                  </div>
+                  <div class="ut-abs ut-tabline"></div>
+
+                  <div class="ut-abs ut-h" style="left:269px;top:96px">Status</div>
+                  <span class="ut-abs ut-goal">Goal 120 / 100 Completed</span>
+                  <div class="ut-abs ut-card ut-stat"><div><b>Goal</b><span>120</span></div><div><b>Completed</b><span>100</span></div><div><b>In Progress</b><span>20</span></div></div>
+                  <div class="ut-abs ut-card ut-qlist">
+                    <div class="ut-qlist-h">Question List</div>
+                    <div class="ut-qi"><span class="ut-tag">Gender</span>What is your gender?</div>
+                    <div class="ut-qi"><span class="ut-tag">Age</span>What is your age?</div>
+                    <div class="ut-qi"><span class="ut-tag">Region</span>Where do you currently live?</div>
+                    <div class="ut-qi ut-sel"><span class="ut-ic"></span><span class="ut-tag">Q1</span>How familiar are you with Gen MZ culture?</div>
+                    <div class="ut-qi"><span class="ut-tag">Q2</span>How positively or negatively do you view Gen MZ culture?</div>
+                    <div class="ut-qi"><span class="ut-tag">Q3</span>Write one keyword that represents Gen MZ.</div>
+                    <div class="ut-qi"><span class="ut-tag">Q4</span>Rank the media that most influence Gen MZ.</div>
+                    <div class="ut-qi"><span class="ut-tag">Q5</span>Select the brands that best represent Gen MZ.</div>
+                  </div>
+
+                  <div class="ut-abs ut-h" style="left:590px;top:96px">Culture and Gen MZ</div>
+                  <div class="ut-abs ut-save-all">↓ Save All</div>
+
+                  <!-- Q1 (animated) -->
+                  <div class="ut-abs ut-card ut-rc ut-sel ut-q1" style="top:146px;height:344px">
+                    <div class="ut-qh"><span class="ut-tag">Q1</span>How familiar are you with Gen MZ culture?</div>
+                    <div class="ut-ctr">
+                      <span class="ut-seg ut-on" data-ut="segPie" style="left:0"><svg viewBox="0 0 20 20"><path d="M10 2a8 8 0 108 8h-8z" fill="currentColor"/><path d="M11.5 0.5A8.5 8.5 0 0119.5 8.5h-8z" fill="currentColor"/></svg>Pie</span>
+                      <span class="ut-seg" data-ut="segBar" style="left:72px"><svg viewBox="0 0 20 20" fill="none"><path d="M3 17V9h4v8M8 17V3h4v14M13 17v-6h4v6M2 17.5h16" stroke="currentColor" stroke-width="1.5"/></svg>Bar</span>
+                      <span class="ut-btn ut-on" data-ut="bOpt" style="left:316px;width:141px"><svg width="14" height="12" viewBox="0 0 14 12"><path d="M1 1h2M1 6h2M1 11h2M5 1h8M5 6h8M5 11h8" stroke="currentColor" stroke-width="1.5"/></svg>Sort by Option</span>
+                      <span class="ut-btn" data-ut="bPct" style="left:466px;width:86px">Sort by %</span>
+                      <span class="ut-btn ut-solid ut-on" style="left:626px;width:28px">%</span>
+                      <span class="ut-btn" style="left:664px;width:30px;font-weight:600">N</span>
+                    </div>
+                    <div class="ut-rule"></div>
+                    <div class="ut-pieview" data-ut="pieview">
+                      <div class="ut-pie" data-ut="pie"></div>
+                      <div class="ut-legend">
+                        <span><i style="background:var(--ut-c1)"></i>Don't know (1)</span>
+                        <span><i style="background:var(--ut-c2)"></i>Know a little (2)</span>
+                        <span><i style="background:var(--ut-c3)"></i>Not at all (5)</span>
+                        <span><i style="background:var(--ut-c4)"></i>Fairly familiar (4)</span>
+                        <span><i style="background:var(--ut-c5)"></i>Neutral (3)</span>
+                      </div>
+                    </div>
+                    <div class="ut-bars" data-ut="bars"></div>
+                    <div class="ut-savechart">↓ Save Chart</div>
+                  </div>
+
+                  <!-- Q2 (static) -->
+                  <div class="ut-abs ut-card ut-rc" style="top:511px;height:342px">
+                    <div class="ut-qh"><span class="ut-tag">Q2</span>How positively or negatively do you view Gen MZ culture?</div>
+                    <div class="ut-ctr">
+                      <span class="ut-seg" style="left:0"><svg viewBox="0 0 20 20"><path d="M10 2a8 8 0 108 8h-8z" fill="currentColor"/></svg>Pie</span>
+                      <span class="ut-seg ut-on" style="left:72px"><svg viewBox="0 0 20 20" fill="none"><path d="M3 17V9h4v8M8 17V3h4v14M13 17v-6h4v6M2 17.5h16" stroke="currentColor" stroke-width="1.5"/></svg>Bar</span>
+                      <span class="ut-btn ut-on" style="left:316px;width:141px">Sort by Option</span><span class="ut-btn" style="left:466px;width:86px">Sort by %</span>
+                      <span class="ut-btn" style="left:626px;width:28px">%</span><span class="ut-btn ut-solid ut-on" style="left:664px;width:30px;font-weight:600">N</span>
+                    </div>
+                    <div class="ut-rule"></div>
+                    <div class="ut-q2row" style="top:140px"><span style="width:100px">Negative</span><b style="width:66px;background:var(--ut-c3)"></b><span style="margin-left:10px">10</span></div>
+                    <div class="ut-q2row" style="top:177px"><span style="width:100px">Not interested</span><b style="width:201px;background:#ffaa00"></b><span style="margin-left:10px">37</span></div>
+                    <div class="ut-q2row" style="top:214px"><span style="width:100px">Interested</span><b style="width:278px;background:var(--ut-c4)"></b><span style="margin-left:10px">45</span></div>
+                    <div class="ut-q2row" style="top:251px"><span style="width:100px">Positive</span><b style="width:51px;background:var(--ut-c1)"></b><span style="margin-left:10px">8</span></div>
+                    <div class="ut-savechart">↓ Save Chart</div>
+                  </div>
+
+                  <!-- Q3 (static, partly visible) -->
+                  <div class="ut-abs ut-card ut-rc" style="top:875px;height:260px">
+                    <div class="ut-qh"><span class="ut-tag">Q3</span>Write one keyword that represents Gen MZ.</div>
+                    <div class="ut-rule"></div>
+                  </div>
+
+                  <div class="ut-dim"></div>
+                  <svg class="ut-cursor" data-ut="cursor" viewBox="0 0 24 24"><path d="M4 2l15 11.5-6.6 1 3.9 7.2-2.8 1.5-3.9-7.2L4 21z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="term" id="term"><span class="p" id="tp"></span><span class="nm" id="tn"></span><span class="ln" id="t1"></span><a class="go cur" id="tg" href="#">Open case study</a></div></div>
       </div>
       <div class="readout mono" style="display:none"><b id="cap"></b><span id="tag"></span></div>
@@ -397,7 +575,7 @@
   </section>
 </div>
 </div>
-<section class="m-contact" style="display:none">
+<section class="m-contact" id="mobile-contact" style="display:none">
   <h2>Contact me</h2>
   <div class="links"><a href="mailto:skim3818@gatech.edu">skim3818@gatech.edu</a><a href="assets/resume/selena-kim.pdf" target="_blank" rel="noopener">Resume ↗</a></div>
 </section>
@@ -405,10 +583,10 @@
 <script>
 (() => {
   const WORK = [
-    { t: 'ARTiPIO', href: 'artipio_new.html',     s: 'Fintech · 0→1',       img: 'img/artipio_thumb.png', cap: 'Art investment app',            tag: '2023—26', note: 'Deposit inquiries down 80%' },
-    { t: 'Uni Survey', href: 'Uni%20Survey.html',  s: 'Survey platform',      img: 'img/uni_thumb.png',     cap: 'One-stop survey platform',     tag: '2022', note: 'Usability tested with 30+ people' },
+    { t: 'ARTiPIO', href: 'artipio_new.html',     s: 'Fintech · 0→1',       preview: 'artipio-preview', background: 'img/artipio_thumb.png', cap: 'Art investment app',            tag: '2023—26', note: 'Deposit inquiries down 80%' },
+    { t: 'Uni Survey', href: 'Uni%20Survey.html',  s: 'Survey platform',      preview: 'uni-preview', background: 'img/uni_thumb.png',     cap: 'One-stop survey platform',     tag: '2022', note: 'Usability tested with 30+ people' },
     { t: 'Cisco Webex', s: 'AI translation',       img: 'img/webex-logo.png',    cap: 'Speech-to-speech translation',  tag: 'Sponsored · 2026', logo: true, soon: true, note: '83 cross-language moments analyzed' },
-    { t: 'Trellis', href: 'https://sohyu-un.github.io/Trellis/', ext: true,     s: 'AI prototyping',       img: 'img/Trellis_logo.svg', cap: 'Mentor-matching service',       tag: 'School project', note: 'Two-week team project' },
+    { t: 'Trellis', href: 'https://sohyu-un.github.io/Trellis/', ext: true,     s: 'AI prototyping',       img: 'img/Trellis_logo.svg', background: 'img/trellis_thumb.png', cap: 'Mentor-matching service',       tag: 'School project', note: 'Two-week team project' },
     { t: 'Baund',       s: 'Short-form video',     img: 'img/baund_thumb.png',   cap: 'Short-form video app',          tag: '2022—23', note: '30+ campaign assets a month', soon: true },
   ];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -496,9 +674,17 @@
   let cur = -1;
   const chan = document.getElementById('chan');
   const strip_ = el => { el.removeAttribute('id'); el.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); return el; };
+  const shotImage = document.getElementById('shot-image');
+  const previews = shot.querySelectorAll('.artipio-thumb, .uni-thumb');
   function fill(i) {
-    shot.src = WORK[i].img; shot.classList.toggle('logo', !!WORK[i].logo);
-    bg.src = WORK[i].logo ? '' : WORK[i].img;
+    const work = WORK[i];
+    previews.forEach(preview => { preview.hidden = preview.id !== work.preview; });
+    shotImage.hidden = !work.img;
+    if (work.img) shotImage.src = work.img;
+    shot.classList.toggle('logo', !!work.logo);
+    const background = work.background ?? (work.logo ? null : work.img);
+    if (background) bg.src = background;
+    else bg.removeAttribute('src');
     ch.textContent = `CH 0${i+1} / 05`;
     ['tp','tn','t1'].forEach(id => document.getElementById(id).textContent = '');
   }
@@ -512,6 +698,7 @@
     screen.querySelectorAll('.chan.old').forEach(o => o.remove());
     // 1) the current item glitches in place (image and each text line on their own)
     const old = strip_(chan.cloneNode(true)); old.classList.add('old', 'leaving');
+    old.inert = true;
     chan.after(old);
     fill(i);
     chan.classList.add('in'); void chan.offsetWidth;
@@ -584,10 +771,22 @@
     ctext.style.top = (top2 + chh + 18) + "px";
   }
   document.getElementById('cback').addEventListener('click', () => goTo(WORK.length - 1));
+  shot.addEventListener('pointerenter', event => {
+    if (!reduce && event.pointerType === 'mouse' && WORK[cur]?.img === 'img/baund_thumb.png') {
+      shotImage.src = `img/baund_thumb.gif?restart=${Date.now()}`;
+    }
+  });
+  shot.addEventListener('pointerleave', () => {
+    if (WORK[cur]?.img === 'img/baund_thumb.png') shotImage.src = WORK[cur].img;
+  });
   shot.addEventListener('click', () => { const w = WORK[cur]; if (w && w.href) w.ext ? open(w.href, '_blank', 'noopener') : (location.href = w.href); });
-  document.getElementById('navWork').addEventListener('click', e => { e.preventDefault(); goTo(0); });
-  document.getElementById('navContact').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: scroller.offsetTop + scroller.offsetHeight - innerHeight, behavior: reduce ? 'auto' : 'smooth' }); });
-  const toContact = () => scrollTo({ top: scroller.offsetTop + scroller.offsetHeight - innerHeight, behavior: reduce ? 'auto' : 'smooth' });
+  document.getElementById('navWork').addEventListener('click', e => { e.preventDefault(); if (wide()) goTo(0); else document.getElementById('work').scrollIntoView(); });
+  const toContact = () => {
+    const behavior = reduce ? 'auto' : 'smooth';
+    if (wide()) scrollTo({ top: scroller.offsetTop + scroller.offsetHeight - innerHeight, behavior });
+    else document.getElementById('mobile-contact').scrollIntoView({ behavior });
+  };
+  document.getElementById('navContact').addEventListener('click', e => { e.preventDefault(); toContact(); });
   game.addEventListener('click', toContact);
   game.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toContact(); } });
   function progress() { const r = scroller.getBoundingClientRect(), span = scroller.offsetHeight - innerHeight; if (span < 10 || !wide()) return 0; return Math.min(1, Math.max(0, -r.top / span)); }
@@ -700,9 +899,9 @@
   put(1, 1, 'g'); put(1, 0, 'g');   // end guard
 
   // type the spec values one row after another
-  function typeSpecs(done) {
+  function typeSpecs(animate, done) {
     const cells = [...document.querySelectorAll('#specs [data-v]')];
-    if (reduce) { cells.forEach(c => c.textContent = c.dataset.v); return done(); }
+    if (!animate) { cells.forEach(c => c.textContent = c.dataset.v); return done(); }
     let r = 0;
     const next = () => {
       if (r >= cells.length) { if (progress() < .005) { measure(); onScroll(); } return done(); }   // re-measure once the values are in (rows can wrap)
@@ -719,7 +918,6 @@
     N:["10001","11001","10101","10011","10001","10001","10001"],S:["01111","10000","10000","01110","00001","00001","11110"],' ':["000","000","000","000","000","000","000"]};
   function boot(next) {
     const L = document.getElementById('loader'), msg = document.getElementById('lmsg'), cv = document.getElementById('pix'), blocks = document.getElementById('blocks');
-    if (reduce) { L.remove(); return next(); }
     // pixel name
     const text = 'SELENA KIM', cols = [];
     [...text].forEach((c, n) => { const g = G5[c]; for (let x = 0; x < g[0].length; x++) cols.push(g.map(r => +r[x])); if (n < text.length - 1) cols.push([0,0,0,0,0,0,0]); });
@@ -753,13 +951,28 @@
       if (k < 1 && !finished) requestAnimationFrame(tick); else finish(); };
     requestAnimationFrame(tick);
   }
-  boot(() => requestAnimationFrame(() => {
-    const dv = document.querySelector('.device');
-    if (!reduce) { dv.classList.add('crt-on'); dv.addEventListener('animationend', () => dv.classList.remove('crt-on'), { once: true }); }
-    document.body.classList.remove('boot');
-    setTimeout(() => typeSpecs(() => {}), reduce ? 0 : 700);
-    setTimeout(() => { screen.classList.remove('off'); measure(); select(0); onScroll(); }, reduce ? 0 : 1300);
-  }));
+  const showLoader = document.documentElement.classList.contains('boot');
+  function showWork() {
+    screen.classList.remove('off');
+    measure();
+    select(0);
+    onScroll();
+    if (location.hash === '#work' && wide()) goTo(0);
+    if (location.hash === '#contact') toContact();
+  }
+  if (showLoader) {
+    boot(() => requestAnimationFrame(() => {
+      const device = document.querySelector('.device');
+      device.classList.add('crt-on');
+      device.addEventListener('animationend', () => device.classList.remove('crt-on'), { once: true });
+      document.documentElement.classList.remove('boot');
+      setTimeout(() => typeSpecs(true, () => {}), 700);
+      setTimeout(showWork, 1300);
+    }));
+  } else {
+    document.getElementById('loader').remove();
+    typeSpecs(false, showWork);
+  }
 })();
 </script>
 </body>

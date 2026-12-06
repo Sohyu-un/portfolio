@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Selena Kim — Three.js Hero Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="newstyle.css" />
+  <link rel="stylesheet" href="glass-cube.css" />
+  <script src="site-header.js" defer></script>
+  <script src="hero-three.vendor.js"></script>
+</head>
+<body class="homepage" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header container is-over-hero">
+    <a class="brand" href="index.html" aria-label="Selena — homepage">Selena</a>
+    <nav class="navigation" aria-label="Primary navigation">
+      <a class="navigation-active" href="index.html#work" aria-current="location">Work</a>
+      <a href="about.html">About</a>
+      <a href="index.html#contact">Contact <span aria-hidden="true">↗&#xFE0E;</span></a>
+      <a href="resume.html">Resume</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="hero">
+      <div class="stage">
+        <div class="cube-visual" aria-hidden="true">
+          <canvas id="cv"></canvas>
+        </div>
+        <div class="copy container">
+          <p class="hi">Hi, I’m <b>Selena Kim</b>.</p>
+          <div role="heading" aria-level="1">
+            <p class="l l1" id="l1">Inside complex problems</p>
+            <p class="l l2" id="l2">I find the <em>structure.</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="container work-directory">
+      <a href="index.html">Compare with the Canvas 2D hero <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+  <script>
+(() => {
+const hero = document.getElementById('hero');
+const cv = document.getElementById('cv');
+
+function reportRenderer(renderer, reason = '') {
+  hero.dataset.renderer = renderer;
+  const name = renderer === 'three' ? 'WebGL' : 'Canvas fallback';
+  const log = reason ? console.warn : console.info;
+  log(`[Hero preview] ${name}${reason ? ` — ${reason}` : ''}`);
+}
+
+function fallback(reason) {
+  if (hero.dataset.renderer === 'canvas') return;
+  reportRenderer('canvas', reason);
+  cv.replaceWith(cv.cloneNode(false));
+  const script = document.createElement('script');
+  // Load the same source as index.html, with a fresh URL for this fallback.
+  script.src = `glass-cube.js?fallback=${Date.now()}`;
+  script.onerror = () => {
+    console.error('[Hero preview] Could not load glass-cube.js.');
+  };
+  document.head.append(script);
+}
+
+function start() {
+  if (!window.HeroThree) {
+    fallback('The local Three.js bundle could not be loaded.');
+    return;
+  }
+  let contextError = '';
+  cv.addEventListener('webglcontextcreationerror', event => { contextError = event.statusMessage; }, { once: true });
+  const gl = cv.getContext('webgl2', { antialias: true, alpha: false });
+  if (!gl) {
+    fallback(contextError || 'WebGL 2 is unavailable in this browser.');
+    return;
+  }
+
+  const { THREE, LineSegments2, LineSegmentsGeometry, LineMaterial,
+    EffectComposer, RenderPass, EffectPass, BloomEffect, SelectiveBloomEffect, SMAAEffect, SMAAPreset, ShaderPass } = window.HeroThree;
+
+  const l1 = document.getElementById('l1'), l2 = document.getElementById('l2');
+  const stage = cv.closest('.stage');
+  const copy = stage.querySelector('.copy');
+  const header = document.querySelector('.site-header');
+  const mobile = matchMedia('(max-width: 768px)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let W = 0, H = 0, sceneTop = 0;
+
+  // ---------- math ----------
+  const I = () => [[1,0,0],[0,1,0],[0,0,1]];
+  const mul = (A,B) => A.map((r,i) => [0,1,2].map(j => r[0]*B[0][j] + r[1]*B[1][j] + r[2]*B[2][j]));
+  const mv = (A,v) => [0,1,2].map(i => A[i][0]*v[0] + A[i][1]*v[1] + A[i][2]*v[2]);
+  const T = A => [0,1,2].map(i => [A[0][i], A[1][i], A[2][i]]);
+  function axisRot(ax, a) { const c = Math.cos(a), s = Math.sin(a);
+    if (ax === 0) return [[1,0,0],[0,c,-s],[0,s,c]]; if (ax === 1) return [[c,0,s],[0,1,0],[-s,0,c]]; return [[c,-s,0],[s,c,0],[0,0,1]]; }
+  function aa(u, a) { const [x,y,z] = u, c = Math.cos(a), s = Math.sin(a), t = 1 - c;
+    return [[t*x*x+c, t*x*y-s*z, t*x*z+s*y],[t*x*y+s*z, t*y*y+c, t*y*z-s*x],[t*x*z-s*y, t*y*z+s*x, t*z*z+c]]; }
+  function toAA(R) { const tr = R[0][0]+R[1][1]+R[2][2]; const a = Math.acos(Math.max(-1, Math.min(1, (tr-1)/2)));
+    if (a < 1e-5) return [[1,0,0], 0];
+    let u = [R[2][1]-R[1][2], R[0][2]-R[2][0], R[1][0]-R[0][1]]; let n = Math.hypot(...u);
+    if (n < 1e-5) { // ~180°
+      const xx = Math.sqrt(Math.max(0,(R[0][0]+1)/2)), yy = Math.sqrt(Math.max(0,(R[1][1]+1)/2)), zz = Math.sqrt(Math.max(0,(R[2][2]+1)/2));
+      u = [xx, Math.sign(R[0][1]||1)*yy, Math.sign(R[0][2]||1)*zz]; n = Math.hypot(...u); }
+    return [u.map(v => v/n), a]; }
+  const slerpR = (A, B, t) => { const [u, a] = toAA(mul(B, T(A))); return mul(aa(u, a*t), A); };
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+  const clamp = (v,a=0,b=1) => Math.max(a, Math.min(b, v));
+  const random = s => () => (s = (s*16807) % 2147483647) / 2147483647;
+  const rnd = random(42);
+
+  // ---------- camera ----------
+  const eye = [11*2.6, 9*2.6, 8.5*2.6], up = [0,0,1];
+  const cameraDistance = Math.hypot(...eye);
+  const sub = (a,b) => a.map((v,i)=>v-b[i]), dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  const nrm = a => { const n = Math.hypot(...a); return a.map(v=>v/n); };
+  const fwd = nrm(sub([0,0,0], eye)), rgt = nrm(cross(fwd, up)), upv = cross(rgt, fwd);
+  let CX, CY, F;
+  function setView() {
+    CX = W/2;
+    CY = H * .68;
+    F = Math.min(W, H) * 1.7 * 2.6 * (mobile.matches ? 1 : .88);
+    if (!mobile.matches) {
+      // Bound the projected height of any corner, including during the turns.
+      const reach = Math.sqrt(3) * (1 + A/2) + .25;
+      const clearance = CY - copy.offsetTop - copy.offsetHeight - 20;
+      if (clearance > 0) F = Math.min(F, clearance * (cameraDistance - reach) / reach);
+    }
+  }
+  function proj(p) { const d = sub(p, eye); const z = dot(d, fwd); return [CX + dot(d, rgt)*F/z, CY - dot(d, upv)*F/z, z]; }
+
+  // ---------- cube model ----------
+  const A = 0.9;                       // cubie edge (gap between cubies)
+    const cubies = [];
+  for (let x=-1;x<=1;x++) for (let y=-1;y<=1;y++) for (let z=-1;z<=1;z++)
+    cubies.push({ home:[x,y,z], blue: false, top: z === 1, g:[x,y,z], R:I(), dots: null });
+  // constellation dots inside a few cubies
+  cubies.forEach(c => { if (c.blue || rnd() < .22) { c.dots = Array.from({length: 16}, () => [rnd()-.5, rnd()-.5, rnd()-.5].map(v => v*A*.8)); } });
+
+  // solving moves (axis, layer, quarter turns). Scramble = inverse, applied in reverse.
+  const MOVES = [[0, 1, 1], [1, 1, -1]];
+  function applyMove(state, [ax, layer, q], frac = 1) {
+    const Rm = axisRot(ax, q * Math.PI/2 * frac);
+    return state.map(s => s.g[ax] === layer || Math.round(s.g[ax]) === layer ? { g: mv(Rm, s.g), R: mul(Rm, s.R) } : s);
+  }
+  const snap = st => st.map(s => ({ g: s.g.map(Math.round), R: s.R.map(r => r.map(Math.round)) }));
+  let scr = cubies.map(c => ({ g: c.home.slice(), R: I() }));
+  for (let i = MOVES.length-1; i >= 0; i--) { const [a,l,q] = MOVES[i]; scr = snap(applyMove(scr, [a,l,-q])); }
+  // keyframes after each solving move
+  const keys = [scr]; MOVES.forEach(m => keys.push(snap(applyMove(keys[keys.length-1], m))));
+
+  // scattered state: random world positions spread around the screen, random orientation
+  // screen point (+ depth) -> world position
+  function unproj(sx, sy, z) { return [0,1,2].map(i => eye[i] + fwd[i]*z + rgt[i]*(sx-CX)*z/F + upv[i]*(CY-sy)*z/F); }
+  const LAYOUT = [
+    { x: .93,  y: .86, s: .40 },
+    { x: .06,  y: .24, s: .26 },
+    { x: .618, y: .50, s: .14 },
+    { x: .24,  y: .62, s: .13 },
+    { x: .40,  y: .80, s: .11 },
+    { x: .85,  y: .20, s: .08 },
+    { x: .382, y: .50, s: .07 },
+    { x: .74,  y: .66, s: .075 },
+  ];
+
+  // Shuffle a copy so each piece keeps its index in the solving keyframes.
+  const scattered = cubies.slice();
+  const layoutRandom = random(27);
+  for (let i = scattered.length - 1; i > 0; i--) {
+    const j = Math.floor(layoutRandom() * (i + 1));
+    [scattered[i], scattered[j]] = [scattered[j], scattered[i]];
+  }
+
+  const tilt = degrees => (layoutRandom() * 2 - 1) * degrees * Math.PI / 180;
+  cubies.forEach(c => {
+    c.sR = mul(axisRot(2, tilt(40)), mul(axisRot(0, tilt(25)), axisRot(1, tilt(25))));
+    c.delay = rnd();
+    c.ph = rnd() * 6.28;
+  });
+  LAYOUT.forEach(({ s }, i) => {
+    const c = scattered[i];
+    c.layoutSize = s;
+    c.delay *= .25;
+  });
+  const background = [1.3, 1.6, 2, 2.4, 2.9].map((depth, i) => {
+    const c = scattered[LAYOUT.length + i];
+    c.delay = .25 + rnd() * .20;
+    return { c, z: cameraDistance * depth };
+  });
+  const deep = scattered.slice(LAYOUT.length + background.length).map(c => {
+    c.startsHidden = true;
+    c.delay = .45 + rnd() * .40;
+    return { c, x: .3 + rnd() * .4, y: .45 + rnd() * .4, z: cameraDistance * (5 + rnd() * 2) };
+  });
+  const headline = [...stage.querySelectorAll('.hi, .l')];
+
+  function initScatter() {
+    setView();
+    const D = cameraDistance;
+    const base = (A * F / D) * .7 / H;
+    const canvas = cv.getBoundingClientRect();
+    const textBounds = headline.map(line => {
+      const range = document.createRange();
+      range.selectNodeContents(line);
+      return range.getBoundingClientRect();
+    });
+    const layoutBounds = [];
+
+    LAYOUT.forEach(({ x, y, s }, i) => {
+      const c = scattered[i];
+      const sx = x * W, z = D * base / s;
+      let sy = y * H;
+      c.scatterBlur = s < .06 ? 1.5 : 0;
+      c.scatterOpacity = s < .06 ? .5 : .8;
+
+      // Check all eight corners at the loose scale, allowing for blur and wobble.
+      const corners = FACES.slice(0, 2).flatMap(([, vertices]) =>
+        vertices.map(v => mv(c.sR, v.map(axis => axis * A * .7 / 2)))
+      );
+      const padding = 3 * (s >= .2 ? 6 : c.scatterBlur) + s * H * .14 + 8;
+      for (const text of textBounds) {
+        const center = unproj(sx, sy, z);
+        const points = corners.map(v => proj(v.map((axis, j) => axis + center[j])));
+        const xs = points.map(p => p[0] + canvas.left);
+        const ys = points.map(p => p[1] + canvas.top + sceneTop);
+        if (Math.max(...xs) + padding >= text.left && Math.min(...xs) - padding <= text.right &&
+            Math.max(...ys) + padding >= text.top && Math.min(...ys) - padding <= text.bottom) {
+          sy += (text.bottom - Math.min(...ys) + padding) * Math.max(...points.map(p => p[2])) / z;
+        }
+      }
+      c.sp = unproj(sx, sy, z);
+      const points = corners.map(v => proj(v.map((axis, j) => axis + c.sp[j])));
+      layoutBounds.push({
+        left: Math.min(...points.map(p => p[0])),
+        right: Math.max(...points.map(p => p[0])),
+        top: Math.min(...points.map(p => p[1])),
+        bottom: Math.max(...points.map(p => p[1])),
+      });
+    });
+
+    const centers = scattered.slice(0, LAYOUT.length).map(c => proj(c.sp));
+    const positionRandom = random(73);
+    const spacing = (.09 * W)**2;
+    background.forEach(({ c, z }) => {
+      const padding = A * F / z + 4;
+      let point = [W / 2, .95 * H];
+      let bestGap = -1;
+      for (let attempt = 0; attempt < 50; attempt++) {
+        const x = (.08 + positionRandom() * .84) * W;
+        const y = (.34 + positionRandom() * .61) * H;
+        const screenX = x + canvas.left;
+        const screenY = y + canvas.top + sceneTop;
+        if (textBounds.some(text => screenX + padding >= text.left && screenX - padding <= text.right &&
+                                    screenY + padding >= text.top && screenY - padding <= text.bottom)) continue;
+        if (layoutBounds.some(box => x + padding >= box.left && x - padding <= box.right &&
+                                     y + padding >= box.top && y - padding <= box.bottom)) continue;
+
+        const gap = Math.min(...centers.map(([cx, cy]) => (x - cx)**2 + (y - cy)**2));
+        if (gap > bestGap) {
+          point = [x, y];
+          bestGap = gap;
+        }
+        if (gap >= spacing) break;
+      }
+      centers.push(point);
+      c.sp = unproj(...point, z);
+      c.scatterBlur = 0;
+      c.scatterOpacity = .8;
+    });
+
+    deep.forEach(({ c, x, y, z }) => {
+      c.sp = unproj(W * x, H * y, z);
+      c.scatterBlur = 0;
+      c.scatterOpacity = 1;
+    });
+  }
+
+  // Face normals and corners are shared by projection checks and the Three.js mesh.
+  const FACES = [[[1,0,0],[[1,-1,-1],[1,1,-1],[1,1,1],[1,-1,1]]], [[-1,0,0],[[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,1,-1]]],
+                 [[0,1,0],[[-1,1,-1],[-1,1,1],[1,1,1],[1,1,-1]]], [[0,-1,0],[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]]],
+                 [[0,0,1],[[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]], [[0,0,-1],[[-1,-1,-1],[-1,1,-1],[1,1,-1],[1,-1,-1]]]];
+  // ---------- timeline (0..1 from scroll) ----------
+  const flat = I();
+  const corner = mul(axisRot(2, .35), aa([Math.SQRT1_2, -Math.SQRT1_2, 0], Math.acos(1/Math.sqrt(3))));
+  let progress = 0;
+
+  function poseAt(p) {
+    const settle = clamp((p - .82) / .10);
+    const back = settle - 1;
+    const t = 1 + 2.4*back**3 + 1.4*back**2;
+    const rotation = settle === 0 ? corner : settle === 1 ? flat : slerpR(corner, flat, t);
+    return { rotation, lift: .25 * (1 - t), settle };
+  }
+
+  function stateAt(p, time, rotation, lift, assemble) {
+    const twist = clamp((p - .56) / .24);              // 0.56 – 0.80 : two quick turns
+    let st = keys[0];
+    if (twist > 0) {
+      const n = MOVES.length, f = twist * n, i = Math.min(n-1, Math.floor(f)), local = ease(clamp((f - i) / .7));
+      st = applyMove(keys[i], MOVES[i], local);
+      if (twist >= 1) st = keys[n];
+    }
+    return cubies.map((c, k) => {
+      const t = ease(clamp((assemble - c.delay*.55) / .45));
+      const target = st[k];
+      const targetPos = mv(rotation, target.g);
+      targetPos[2] += lift;
+      const targetRotation = mul(rotation, target.R);
+      if (t >= 1) return { c, pos: targetPos, R: targetRotation, a: 1, grid: target.g };
+      const bob = Math.sin(time*.0009 + c.ph) * .08 * (1 - t);
+      const pos = c.sp.map((v,i) => v + (targetPos[i] - v)*t + (i===2 ? bob : 0));
+      const wob = (1-t) * .07;
+      const R = slerpR(mul(axisRot(0, wob*Math.sin(time*.0013 + c.ph)), mul(axisRot(1, wob*Math.cos(time*.0011 + c.ph*1.7)), c.sR)), targetRotation, t);
+      const visibility = c.startsHidden ? clamp(t / .4) : 1;
+      return {
+        c, pos, R,
+        a: (c.scatterOpacity + (1 - c.scatterOpacity)*t) * visibility,
+        sc: .7 + .3*t,
+        blur: c.scatterBlur*(1 - t),
+        t,
+        visibility,
+      };
+    });
+  }
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, context: gl, antialias: true });
+  renderer.debug.onShaderError = (context, program, vertex, fragment) => {
+    const reason = context.getShaderInfoLog(fragment) || context.getShaderInfoLog(vertex) || context.getProgramInfoLog(program);
+    throw new Error(`WebGL shader error: ${reason?.trim() || 'compilation failed.'}`);
+  };
+  renderer.toneMapping = THREE.NoToneMapping;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#191b1a');
+  const camera = new THREE.PerspectiveCamera(35, 1, .5, 450);
+  camera.position.set(...eye);
+  camera.up.set(...up);
+  camera.lookAt(0, 0, 0);
+
+  const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType, multisampling: 4 });
+  composer.addPass(new RenderPass(scene, camera));
+  const coreDepthLayer = 3;
+  const savedClearColor = new THREE.Color();
+
+  function renderLayer(renderer, target, layer, occluder = null) {
+    const background = scene.background;
+    const savedTarget = renderer.getRenderTarget();
+    const clearAlpha = renderer.getClearAlpha();
+    const cameraMask = camera.layers.mask;
+    const occluderVisible = occluder?.visible;
+    renderer.getClearColor(savedClearColor);
+    try {
+      scene.background = null;
+      renderer.setClearColor(0, 0);
+      camera.layers.set(layer);
+      camera.layers.enable(coreDepthLayer);
+      if (occluder) occluder.visible = false;
+      renderer.setRenderTarget(target);
+      renderer.clear();
+      renderer.render(scene, camera);
+    } finally {
+      if (occluder) occluder.visible = occluderVisible;
+      camera.layers.mask = cameraMask;
+      scene.background = background;
+      renderer.setClearColor(savedClearColor, clearAlpha);
+      renderer.setRenderTarget(savedTarget);
+    }
+  }
+
+  // Render the selection with its own shaders. A mesh depth override cannot
+  // reproduce the screen-space expansion of LineSegments2 or point sprites.
+  class IceBloom extends SelectiveBloomEffect {
+    constructor() {
+      super(scene, camera, { intensity: .6, luminanceThreshold: .6, radius: .35, mipmapBlur: true });
+      this.selection.layer = 11;
+      this.setAttributes(0);
+      this.emitters = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
+    }
+    setSize(width, height) {
+      super.setSize(width, height);
+      this.emitters.setSize(width, height);
+    }
+    update(renderer, inputBuffer, deltaTime) {
+      renderLayer(renderer, this.emitters, this.selection.layer);
+      BloomEffect.prototype.update.call(this, renderer, this.emitters, deltaTime);
+    }
+  }
+
+  const bloom = new IceBloom();
+  const bloomPass = new EffectPass(camera, bloom);
+  composer.addPass(bloomPass);
+
+  const screenVertex = `
+    varying vec2 screenUV;
+    void main() {
+      screenUV = uv;
+      gl_Position = vec4(position.xy, 0.0, 1.0);
+    }`;
+  const nearLayers = [1, 2].map(layer => ({
+    layer, target: new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }), softness: 0, depth: 0, occluder: null,
+  }));
+  const nearComposite = new ShaderPass(new THREE.ShaderMaterial({
+    depthTest: false, depthWrite: false,
+    uniforms: {
+      inputBuffer: { value: null },
+      farIce: { value: null },
+      nearIce: { value: null },
+      texel: { value: new THREE.Vector2() },
+      blur: { value: new THREE.Vector2() },
+    },
+    vertexShader: screenVertex,
+    fragmentShader: `
+      uniform sampler2D inputBuffer;
+      uniform sampler2D farIce;
+      uniform sampler2D nearIce;
+      uniform vec2 texel;
+      uniform vec2 blur;
+      varying vec2 screenUV;
+      vec4 softIce(sampler2D source, float radius) {
+        if (radius <= 0.0) return vec4(0.0);
+        vec2 stepUV = texel * radius * .65;
+        vec2 x = vec2(stepUV.x, 0.0), y = vec2(0.0, stepUV.y);
+        return 0.20 * texture2D(source, screenUV)
+          + 0.12 * (texture2D(source, screenUV + x) + texture2D(source, screenUV - x)
+                  + texture2D(source, screenUV + y) + texture2D(source, screenUV - y))
+          + 0.08 * (texture2D(source, screenUV + x + y) + texture2D(source, screenUV + x - y)
+                  + texture2D(source, screenUV - x + y) + texture2D(source, screenUV - x - y));
+      }
+      void main() {
+        vec4 base = texture2D(inputBuffer, screenUV);
+        vec4 far = softIce(farIce, blur.x);
+        vec4 near = softIce(nearIce, blur.y);
+        vec3 behind = far.rgb + base.rgb * (1.0 - far.a);
+        gl_FragColor = vec4(near.rgb + behind * (1.0 - near.a), base.a);
+      }`,
+  }));
+  const compositeLayers = nearComposite.render.bind(nearComposite);
+  const nearUniforms = nearComposite.fullscreenMaterial.uniforms;
+  nearComposite.render = function (renderer, ...buffers) {
+    for (const item of nearLayers) {
+      if (item.softness > 0) renderLayer(renderer, item.target, item.layer, item.occluder);
+    }
+    const [far, near] = nearLayers.slice().sort((a, b) => b.depth - a.depth);
+    nearUniforms.farIce.value = far.target.texture;
+    nearUniforms.nearIce.value = near.target.texture;
+    const dpr = renderer.getPixelRatio();
+    nearUniforms.blur.value.set(3 * dpr * far.softness, 3 * dpr * near.softness);
+    compositeLayers(renderer, ...buffers);
+  };
+  composer.addPass(nearComposite);
+
+  const smaa = new EffectPass(camera, new SMAAEffect({ preset: SMAAPreset.HIGH }));
+  composer.addPass(smaa);
+  const output = new THREE.ShaderMaterial({
+    depthTest: false, depthWrite: false,
+    uniforms: {
+      inputBuffer: { value: null },
+      viewport: { value: new THREE.Vector2() },
+      flashCenter: { value: new THREE.Vector2() },
+      flashRadius: { value: 1 },
+      flash: { value: 0 },
+    },
+    vertexShader: screenVertex,
+    fragmentShader: `
+      uniform sampler2D inputBuffer;
+      uniform vec2 viewport;
+      uniform vec2 flashCenter;
+      uniform float flashRadius;
+      uniform float flash;
+      varying vec2 screenUV;
+      vec3 toDisplay(vec3 rgb) {
+        return mix(12.92 * rgb, 1.055 * pow(max(rgb, vec3(0.0)), vec3(1.0 / 2.4)) - .055,
+                   step(vec3(.0031308), rgb));
+      }
+      void main() {
+        vec3 color = texture2D(inputBuffer, screenUV).rgb;
+        float d = distance(screenUV * viewport, flashCenter) / flashRadius;
+        color += vec3(.12, .23, .81) * flash * (1.0 - smoothstep(0.0, 1.0, d));
+        float grain = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5;
+        gl_FragColor = vec4(clamp(toDisplay(color) + grain / 255.0, 0.0, 1.0), 1.0);
+      }`,
+  });
+  composer.addPass(new ShaderPass(output));
+
+  const shadowMaterial = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: { strength: { value: 0 } },
+    vertexShader: `
+      varying vec2 screenUV;
+      void main() {
+        screenUV = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: `
+      uniform float strength;
+      varying vec2 screenUV;
+      void main() {
+        gl_FragColor = vec4(0.0, 0.0, 0.0, strength * (1.0 - smoothstep(0.0, 1.0, length(screenUV * 2.0 - 1.0))));
+      }`,
+  });
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), shadowMaterial);
+  shadow.renderOrder = -1;
+  scene.add(shadow);
+
+  const edges = new Map();
+  const cornerMap = new Map();
+  const unit = A / 2;
+  FACES.forEach(([, vertices], face) => {
+    vertices.forEach((start, i) => {
+      const end = vertices[(i + 1) % 4];
+      const cornerKey = start.join(',');
+      const key = [cornerKey, end.join(',')].sort().join('/');
+      if (!edges.has(key)) edges.set(key, { start, end, faces: [] });
+      if (!cornerMap.has(cornerKey)) cornerMap.set(cornerKey, { point: start, faces: [] });
+      edges.get(key).faces.push(face);
+      cornerMap.get(cornerKey).faces.push(face);
+    });
+  });
+  const sides = [...edges.values()];
+  const corners = [...cornerMap.values()];
+  const meshGeometry = new THREE.BoxGeometry(A, A, A);
+  const hiddenFace = new THREE.MeshBasicMaterial({ visible: false });
+  const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: true });
+  const matrix = new THREE.Matrix4();
+  const sweepDirection = new THREE.Vector3(1, 0, 0).projectOnPlane(new THREE.Vector3(...fwd)).normalize();
+  const edgeLightDirection = nrm([.55, .35, .9]);
+  const canvasLightDirection = nrm([.4, .3, 1]);
+  const viewport = { value: new THREE.Vector2() };
+  const pixelRatio = { value: 1 };
+  const viewportFade = `
+    uniform vec2 viewport;
+    uniform float loose;
+    float screenFade() {
+      float radius = length(viewport) * 0.5;
+      float d = distance(gl_FragCoord.xy, viewport * 0.5);
+      return 1.0 - loose * 0.8 * smoothstep(radius * 0.35, radius * 0.95, d);
+    }
+  `;
+  const toLinear = `
+    vec3 toLinear(vec3 rgb) {
+      return mix(rgb / 12.92, pow((rgb + .055) / 1.055, vec3(2.4)), step(vec3(.04045), rgb));
+    }
+  `;
+
+  function lineGeometry() {
+    const geometry = new LineSegmentsGeometry();
+    geometry.setPositions(sides.flatMap(({ start, end }) => [...start, ...end].map(v => v * unit * 1.002)));
+    for (const name of ['edgeOpacity', 'frontEdge']) {
+      geometry.setAttribute(name, new THREE.InstancedBufferAttribute(new Float32Array(sides.length), 1).setUsage(THREE.DynamicDrawUsage));
+    }
+    return geometry;
+  }
+
+  function makeLines(geometry, loose, { width = 1.2, glint = false, emission = false, feather = false } = {}) {
+    const material = new LineMaterial({
+      color: 0xffffff, worldUnits: false, linewidth: width, transparent: true, depthWrite: false,
+    });
+    const uniforms = {
+      viewport, loose, glint: { value: Number(glint) },
+      emission: { value: Number(emission) }, feather: { value: Number(feather) },
+    };
+    material.onBeforeCompile = shader => {
+      Object.assign(shader.uniforms, uniforms);
+      shader.vertexShader = 'attribute float edgeOpacity;\nattribute float frontEdge;\nvarying vec2 edge;\n' +
+        shader.vertexShader.replace('void main() {', 'void main() {\nedge = vec2(edgeOpacity, frontEdge);');
+      shader.fragmentShader = viewportFade + `
+        uniform float glint;
+        uniform float emission;
+        uniform float feather;
+        varying vec2 edge;
+      ` + shader.fragmentShader.replace(
+        'gl_FragColor = vec4( diffuseColor.rgb, alpha );',
+        `
+          float endLight = mix(1.0, mix(0.78, 1.0, smoothstep(0.0, 1.0, abs(vUv.y))), glint);
+          float softLine = mix(1.0, exp(-3.5 * vUv.x * vUv.x), feather);
+          float visible = mix(1.0, edge.y, emission);
+          gl_FragColor = vec4(diffuseColor.rgb * mix(1.0, 1.7, emission),
+            clamp(alpha * edge.x * screenFade() * endLight * softLine * visible, 0.0, 1.0));
+        `
+      );
+    };
+    const lines = new LineSegments2(geometry, material);
+    lines.frustumCulled = false;
+    return lines;
+  }
+
+  function makeCorners(loose) {
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(corners.flatMap(({ point }) => point.map(v => v * unit * 1.003)), 3));
+    geometry.setAttribute('strength', new THREE.BufferAttribute(new Float32Array(corners.length), 1).setUsage(THREE.DynamicDrawUsage));
+    return new THREE.Points(geometry, new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      uniforms: { viewport, loose, pixelRatio, opacity: { value: 1 } },
+      vertexShader: `
+        attribute float strength;
+        uniform float pixelRatio;
+        varying float amount;
+        void main() {
+          amount = strength;
+          gl_PointSize = 6.0 * pixelRatio;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: viewportFade + `
+        uniform float opacity;
+        varying float amount;
+        void main() {
+          float r = length(gl_PointCoord - .5) * 2.0;
+          float soft = (1.0 - smoothstep(0.0, 1.0, r)) * exp(-2.0*r*r);
+          gl_FragColor = vec4(vec3(1.16), clamp(amount * opacity * screenFade() * soft, 0.0, 1.0));
+        }`,
+    }));
+  }
+
+  function makeConstellation(index, loose) {
+    const rng = random(301 + index);
+    const points = Array.from({ length: 15 }, () => Array.from({ length: 3 }, () => (rng() - .5) * A * .76));
+    const pointGeometry = new THREE.BufferGeometry();
+    pointGeometry.setAttribute('position', new THREE.Float32BufferAttribute(points.flat(), 3));
+    pointGeometry.setAttribute('energy', new THREE.Float32BufferAttribute(points.map(() => .55 + rng()*.65), 1));
+    const dust = new THREE.Points(pointGeometry, new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      uniforms: { viewport, loose, pixelRatio, opacity: { value: 1 } },
+      vertexShader: `
+        attribute float energy;
+        uniform float pixelRatio;
+        varying float glow;
+        void main() {
+          vec4 positionInView = modelViewMatrix * vec4(position, 1.0);
+          gl_Position = projectionMatrix * positionInView;
+          gl_PointSize = clamp(95.0 * pixelRatio * energy / -positionInView.z, 1.0, 3.1 * pixelRatio);
+          glow = energy;
+        }`,
+      fragmentShader: viewportFade + `
+        uniform float opacity;
+        varying float glow;
+        void main() {
+          float r = length(gl_PointCoord - 0.5) * 2.0;
+          if (r > 1.0) discard;
+          gl_FragColor = vec4(vec3(1.15 * glow), opacity * screenFade() * (1.0 - smoothstep(0.12, 1.0, r)));
+        }`,
+    }));
+    const connections = [];
+    points.forEach((point, i) => {
+      points.slice(i + 1).map(other => ({ other, distance: Math.hypot(...sub(point, other)) }))
+        .filter(({ distance }) => distance < .25)
+        .sort((a, b) => a.distance - b.distance).slice(0, 2)
+        .forEach(({ other }) => connections.push(...point, ...other));
+    });
+    const links = new THREE.BufferGeometry();
+    links.setAttribute('position', new THREE.Float32BufferAttribute(connections, 3));
+    return { dust, threads: new THREE.LineSegments(links, new THREE.LineBasicMaterial({
+      color: 0xc4ceca, transparent: true, opacity: .12, depthWrite: false,
+    })) };
+  }
+
+  const faceVertex = `
+    varying vec2 faceUV;
+    varying vec3 viewNormal;
+    varying vec3 worldNormal;
+    varying vec3 viewPosition;
+    varying vec3 frostPosition;
+    void main() {
+      vec4 view = modelViewMatrix * vec4(position, 1.0);
+      faceUV = uv;
+      viewNormal = normalize(normalMatrix * normal);
+      worldNormal = normalize(mat3(modelMatrix) * normal);
+      viewPosition = -view.xyz;
+      frostPosition = position;
+      gl_Position = projectionMatrix * view;
+    }`;
+  const iceFragment = viewportFade + `
+    uniform vec3 light;
+    uniform float strength;
+    uniform float innerLight;
+    uniform float foregroundFade;
+    varying vec2 faceUV;
+    varying vec3 viewNormal;
+    varying vec3 worldNormal;
+    varying vec3 viewPosition;
+    varying vec3 frostPosition;
+    float hash(vec2 p) {
+      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+    }
+    float valueNoise(vec2 p) {
+      vec2 cell = floor(p), f = fract(p);
+      vec2 blend = f * f * (3.0 - 2.0*f);
+      float a = mix(hash(cell), hash(cell + vec2(1.0, 0.0)), blend.x);
+      float b = mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0, 1.0)), blend.x);
+      return mix(a, b, blend.y);
+    }
+    void main() {
+      vec2 toEdge = min(faceUV, 1.0 - faceUV);
+      float d = min(toEdge.x, toEdge.y);
+      float edgeGlow = pow(1.0 - clamp(d * 2.0, 0.0, 1.0), 14.0);
+      float fres = pow(1.0 - abs(dot(normalize(viewNormal), normalize(viewPosition))), 2.0);
+      float facing = dot(normalize(worldNormal), light);
+      float lit = mix(0.45, 0.7, smoothstep(-0.8, 0.0, facing));
+      lit = mix(lit, 1.0, smoothstep(0.0, 0.75, facing));
+      vec2 grainUV = vec2(frostPosition.x + frostPosition.z * .63,
+                          frostPosition.y + frostPosition.z * .81);
+      float noise = mix(0.92, 1.08, valueNoise(grainUV * 100.0));
+      float fade = screenFade();
+      float center = pow(max(0.0, 1.0 - length(faceUV - .5) * 1.8), 2.0);
+      float alpha = (0.025 + 0.05 * fres + innerLight * center) * mix(1.0, fade, foregroundFade)
+                  + 0.35 * edgeGlow * fade;
+      alpha *= lit * noise * strength * (gl_FrontFacing ? 1.0 : 0.4);
+      gl_FragColor = vec4(vec3(1.0), clamp(alpha, 0.0, 1.0));
+    }`;
+  const canvasFragment = toLinear + `
+    uniform vec3 light;
+    uniform float solidness;
+    uniform float sweep;
+    varying vec2 faceUV;
+    varying vec3 worldNormal;
+    void main() {
+      float lit = clamp(.35 + .65 * dot(normalize(worldNormal), light), .2, 1.0);
+      float shade = mix(.02, .16, clamp((faceUV.y + 1.0 - faceUV.x) * .5, 0.0, 1.0)) * lit;
+      vec3 base = vec3(34.0, 36.0, 35.0) / 255.0;
+      vec3 color = mix(base, vec3(240.0, 241.0, 234.0) / 255.0, shade + sweep * .035);
+      gl_FragColor = vec4(toLinear(color), solidness);
+    }`;
+
+  const luminous = new Set([scattered[5], background[0].c, scattered[7]]);
+  const pieces = cubies.map((cubie, index) => {
+    const bright = luminous.has(cubie);
+    const loose = { value: 1 };
+    const noFade = { value: 0 };
+    const iceUniforms = {
+      viewport, loose, light: { value: new THREE.Vector3(...edgeLightDirection) }, strength: { value: 1 },
+      innerLight: { value: 0 }, foregroundFade: { value: 0 },
+    };
+    const canvasUniforms = {
+      light: { value: new THREE.Vector3(...canvasLightDirection) },
+      solidness: { value: 0 }, sweep: { value: 0 },
+    };
+    const iceFace = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.NormalBlending, side: THREE.DoubleSide,
+      uniforms: iceUniforms, vertexShader: faceVertex, fragmentShader: iceFragment,
+    });
+    const canvasFace = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      uniforms: canvasUniforms, vertexShader: faceVertex, fragmentShader: canvasFragment,
+    });
+    const faceMaterials = Array(6).fill(canvasFace);
+    const iceMesh = new THREE.Mesh(meshGeometry, iceFace);
+    const canvasMesh = new THREE.Mesh(meshGeometry, faceMaterials);
+    const coreMaterial = new THREE.MeshBasicMaterial({ color: '#1E201F', transparent: true, depthWrite: true });
+    const core = new THREE.Mesh(meshGeometry, coreMaterial);
+    const occluder = new THREE.Mesh(meshGeometry, depthOnly);
+    core.scale.setScalar(.98);
+    occluder.scale.copy(core.scale);
+    occluder.layers.set(coreDepthLayer);
+
+    const iceEdges = lineGeometry();
+    const canvasEdges = lineGeometry();
+    const iceLines = makeLines(iceEdges, loose, { glint: true });
+    const emitLines = makeLines(iceEdges, loose, { glint: true, emission: true });
+    emitLines.layers.disableAll();
+    const canvasLines = makeLines(canvasEdges, noFade);
+    const canvasGlow = makeLines(canvasEdges, noFade, { width: 6, feather: true });
+    const cornerLights = makeCorners(loose);
+    const constellation = bright ? makeConstellation(index, loose) : null;
+
+    // Three.js depth-sorts the transparent objects within each order.
+    core.renderOrder = 0;
+    canvasMesh.renderOrder = 1;
+    iceMesh.renderOrder = 2;
+    canvasGlow.renderOrder = 3;
+    iceLines.renderOrder = 4;
+    emitLines.renderOrder = 4;
+    canvasLines.renderOrder = 4;
+    cornerLights.renderOrder = 5;
+
+    const group = new THREE.Group();
+    const visibleParts = [core, canvasMesh, iceMesh, canvasGlow, iceLines, canvasLines, cornerLights];
+    group.add(...visibleParts, emitLines, occluder);
+    const emitters = [emitLines, cornerLights];
+    if (constellation) {
+      constellation.threads.renderOrder = 1;
+      constellation.dust.renderOrder = 1;
+      group.add(constellation.threads, constellation.dust);
+      emitters.push(constellation.dust, constellation.threads);
+    }
+    scene.add(group);
+    const foreground = cubie === scattered[0] ? nearLayers[0] : cubie === scattered[1] ? nearLayers[1] : null;
+    if (foreground) foreground.occluder = occluder;
+    return { group, visibleParts, emitters, loose, iceFace, canvasFace, iceUniforms, canvasUniforms, faceMaterials,
+      iceMesh, canvasMesh, core, coreMaterial, occluder, iceEdges, canvasEdges, iceLines, emitLines,
+      canvasLines, canvasGlow, cornerLights, constellation, bright, foreground, selected: false };
+  });
+
+  function render(time) {
+    const p = progress;
+    const assemble = clamp((p - .08) / .42);
+    const { rotation, lift, settle } = poseAt(p);
+    const inversePose = T(rotation);
+    const sweep = clamp((p - .89) / .09);
+    const sweepOpacity = reducedMotion.matches ? 0 : Math.sin(Math.PI * sweep);
+    shadow.visible = assemble > 0;
+    shadow.position.z = lift - (1 + A/2) * rotation[2].reduce((sum, v) => sum + Math.abs(v), 0) - .12;
+    shadow.scale.setScalar(4.6 - 1.1*assemble - .4*settle);
+    shadowMaterial.uniforms.strength.value = ease(assemble) * (.22 + .10*settle);
+    const [flashX, flashY, flashDepth] = proj([0, 0, lift]);
+    output.uniforms.flashCenter.value.set(flashX, H - flashY);
+    output.uniforms.flashRadius.value = F * 4.16 / flashDepth;
+    output.uniforms.flash.value = reducedMotion.matches ? 0 : .12 * Math.sin(Math.PI * clamp((p - .88) / .09));
+
+    const items = stateAt(p, reducedMotion.matches ? 0 : time, rotation, lift, assemble);
+    const aligned = item => item.grid?.every(n => Math.abs(n - Math.round(n)) < 1e-3);
+    const occupied = new Set(items.filter(aligned).map(({ grid }) => grid.map(Math.round).join(',')));
+    items.forEach((item, index) => {
+      const { c, pos, R, grid, sc = 1, t = 1, visibility = 1 } = item;
+      const piece = pieces[index];
+      const { group, visibleParts, emitters, loose, canvasFace, iceUniforms, canvasUniforms, faceMaterials, iceMesh,
+        canvasMesh, core, coreMaterial, occluder, iceEdges, canvasEdges, iceLines, emitLines, canvasLines,
+        canvasGlow, cornerLights, constellation, bright, foreground } = piece;
+      const solidness = clamp((t - .2) / .4);
+      const ice = 1 - solidness;
+      const selected = visibility > 0 && ice >= .3 && !foreground;
+      if (selected !== piece.selected) {
+        emitters.forEach(object => selected ? bloom.selection.add(object) : bloom.selection.delete(object));
+        piece.selected = selected;
+      }
+      group.visible = visibility > 0;
+      if (!group.visible) return;
+      group.position.set(...pos);
+      group.quaternion.setFromRotationMatrix(matrix.set(...R[0], 0, ...R[1], 0, ...R[2], 0, 0, 0, 0, 1));
+      group.scale.setScalar(sc);
+      loose.value = 1 - t;
+      const near = foreground ? ice : 0;
+      const far = (c.layoutSize ?? 0) < .1 ? clamp((proj(pos)[2] - cameraDistance) / (cameraDistance * .9)) * loose.value : 0;
+      const pass = sweepOpacity * Math.exp(-3.8 * (group.position.dot(sweepDirection) - (sweep*2 - 1)*2.25)**2);
+      if (foreground) {
+        foreground.softness = near;
+        foreground.depth = proj(pos)[2];
+        const layer = near > 0 ? foreground.layer : 0;
+        visibleParts.forEach(object => object.layers.set(layer));
+      }
+
+      core.visible = solidness > 0;
+      coreMaterial.opacity = solidness * visibility;
+      occluder.visible = core.visible;
+      canvasMesh.visible = solidness > 0;
+      canvasUniforms.solidness.value = solidness * visibility;
+      canvasUniforms.sweep.value = pass;
+      iceMesh.visible = ice > 0;
+      const iceStrength = ice * visibility * (1 - .75*near);
+      iceUniforms.strength.value = iceStrength * (1 - .26*far);
+      iceUniforms.innerLight.value = bright ? .10 : 0;
+      iceUniforms.foregroundFade.value = near;
+
+      if (constellation) {
+        constellation.dust.visible = ice > 0;
+        constellation.threads.visible = ice > 0;
+        constellation.dust.material.uniforms.opacity.value = iceStrength;
+        constellation.threads.material.opacity = .12 * iceStrength;
+      }
+      const toCamera = nrm(sub(eye, pos));
+      const normals = FACES.map(([normal]) => mv(R, normal));
+      const facing = normals.map(normal => dot(normal, toCamera) > 0);
+      const illumination = normals.map(normal => dot(normal, edgeLightDirection));
+      const cornerAligned = aligned(item);
+      const inner = normals.map(normal => cornerAligned && occupied.has(
+        mv(inversePose, normal).map((axis, i) => Math.round(grid[i] + axis)).join(',')
+      ));
+      inner.forEach((hidden, i) => { faceMaterials[i] = hidden ? hiddenFace : canvasFace; });
+
+      iceLines.visible = ice > 0;
+      emitLines.visible = selected;
+      canvasLines.visible = solidness > 0;
+      canvasGlow.visible = solidness > 0;
+      const iceOpacity = iceEdges.attributes.edgeOpacity;
+      const frontEdge = iceEdges.attributes.frontEdge;
+      const canvasOpacity = canvasEdges.attributes.edgeOpacity;
+      sides.forEach(({ faces, start, end }, i) => {
+        const front = faces.some(face => facing[face]);
+        const lit = Math.max(...faces.map(face => illumination[face]));
+        iceOpacity.setX(i, front ? (lit >= .64 ? .9 : lit >= .16 ? .5 : .2) : .3);
+        frontEdge.setX(i, Number(front));
+        const canvasVisible = faces.some(face => facing[face] && !inner[face]);
+        const height = clamp(dot(R[2], start.map((v, axis) => (v + end[axis]) / 2)), -1, 1);
+        canvasOpacity.setX(i, canvasVisible ? 1 + (height >= 0 ? .2 : .4) * height : 0);
+      });
+      iceOpacity.needsUpdate = frontEdge.needsUpdate = canvasOpacity.needsUpdate = true;
+      iceLines.material.opacity = iceStrength * (1 - .65*far) * (bright ? 1.3 : 1);
+      emitLines.material.opacity = iceLines.material.opacity;
+      canvasLines.material.color.set('#f0f1ea');
+      canvasLines.material.opacity = solidness * visibility * .75;
+      canvasGlow.material.color.set('#f0f1ea');
+      canvasGlow.material.opacity = solidness * visibility * .09;
+
+      const cornerAlpha = cornerLights.geometry.attributes.strength;
+      corners.forEach(({ faces }, i) => cornerAlpha.setX(i, faces.some(face => facing[face]) ? .7 : .25));
+      cornerAlpha.needsUpdate = true;
+      cornerLights.visible = ice > 0;
+      cornerLights.material.uniforms.opacity.value = iceStrength * (1 - .65*far) * (bright ? 1.3 : 1);
+    });
+    nearComposite.enabled = nearLayers.some(layer => layer.softness > 0);
+    bloomPass.enabled = bloom.selection.size > 0;
+    composer.render();
+  }
+
+  function resize() {
+    const width = cv.clientWidth, height = cv.clientHeight;
+    if (!width || !height) return;
+    W = width;
+    sceneTop = mobile.matches ? Math.min(height - 1, copy.offsetTop + copy.offsetHeight) : 0;
+    H = height - sceneTop;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    initScatter();
+    camera.aspect = width / height;
+    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(height / (2*F)));
+    camera.updateProjectionMatrix();
+    camera.projectionMatrix.elements[8] = 1 - 2*CX / width;
+    camera.projectionMatrix.elements[9] = 2*(CY + sceneTop) / height - 1;
+    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    renderer.setPixelRatio(dpr);
+    composer.setSize(width, height, false);
+    const bitmap = renderer.getDrawingBufferSize(new THREE.Vector2());
+    viewport.value.copy(bitmap);
+    pixelRatio.value = dpr;
+    output.uniforms.viewport.value.set(width, height);
+    nearLayers.forEach(({ target }) => target.setSize(bitmap.x, bitmap.y));
+    nearUniforms.texel.value.set(1 / bitmap.x, 1 / bitmap.y);
+    pieces.forEach(({ iceLines, emitLines, canvasLines, canvasGlow }) => {
+      [iceLines, emitLines, canvasLines, canvasGlow].forEach(line => line.material.resolution.set(width, height));
+    });
+    updateScroll();
+  }
+
+  let frame = 0;
+  let visible = false;
+  let running = true;
+  function schedule() {
+    if (!frame && running && visible && !document.hidden) frame = requestAnimationFrame(tick);
+  }
+  function tick(time) {
+    frame = 0;
+    try {
+      render(time);
+      if (!hero.dataset.renderer) reportRenderer('three');
+    } catch (error) {
+      stopWithFallback(error.message || String(error));
+      return;
+    }
+    if (!reducedMotion.matches) schedule();
+  }
+  function updateScroll() {
+    progress = reducedMotion.matches ? 1 : clamp(-hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - stage.offsetHeight));
+    const swap = progress > .54;
+    l1.classList.toggle('dim', swap);
+    l2.classList.toggle('on', swap);
+    schedule();
+  }
+
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    header.classList.toggle('is-over-hero', visible);
+    if (visible) schedule();
+    else {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+  });
+  const sizes = new ResizeObserver(resize);
+  visibility.observe(hero);
+  sizes.observe(cv);
+  sizes.observe(copy);
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  reducedMotion.addEventListener('change', resize);
+  document.addEventListener('visibilitychange', schedule);
+  function stopWithFallback(reason) {
+    running = false;
+    cancelAnimationFrame(frame);
+    visibility.disconnect();
+    sizes.disconnect();
+    window.removeEventListener('scroll', updateScroll);
+    reducedMotion.removeEventListener('change', resize);
+    document.removeEventListener('visibilitychange', schedule);
+    fallback(reason);
+  }
+  cv.addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    stopWithFallback('The WebGL context was lost.');
+  }, { once: true });
+  resize();
+  document.fonts.ready.then(() => { if (running) resize(); });
+}
+
+try {
+  start();
+} catch (error) {
+  fallback(error.message || String(error));
+}
+})();
+    </script>
+</body>
+</html>
