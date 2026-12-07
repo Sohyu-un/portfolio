@@ -8,8 +8,8 @@
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     try {
       const key = 'sk01-loader-seen';
-      if (!localStorage.getItem(key)) {
-        localStorage.setItem(key, '1');
+      if (!sessionStorage.getItem(key)) {
+        sessionStorage.setItem(key, '1');
         document.documentElement.classList.add('boot');
       }
     } catch {
@@ -152,7 +152,7 @@
   .readout b { color: var(--text); font-weight: 400; }
 
   /* right column: a little game screen that builds a word as you scroll, and the project list */
-  .keys { grid-column: 2; grid-row: 3; display: flex; flex-direction: column; justify-content: flex-start; gap: 34px; padding: 44px 26px 16px 0; }   /* starts level with the display, never above it */
+  .keys { grid-column: 2; grid-row: 3; display: flex; flex-direction: column; justify-content: flex-start; gap: 34px; padding: 16px 26px 16px 0; }   /* starts level with the display, never above it */
   .keys .readout { display: none; }
   .game { background: #161817; border: 1px solid var(--line); border-radius: 6px; padding: 10px; box-shadow: inset 0 2px 6px rgba(0,0,0,.45); }   /* set into the panel, not sitting on it */
   /* a few small, wordless game-console controls under the screen */
@@ -209,6 +209,8 @@
   .tag.on .pt { width: 13px; height: 13px; margin: 0; background: var(--text); }
   /* the little console is a shortcut to the contact screen */
   .game { cursor: pointer; transition: border-color .3s ease; }
+  .game { opacity: 0; transform: translateY(8px); transition: opacity .6s ease, transform .6s var(--ease), border-color .3s ease; }
+  .game.on { opacity: 1; transform: none; }
   .game:hover { border-color: #45484A; }
   .game:hover canvas { filter: brightness(1.25); }
   .game:hover .ab i.red { background: #E0574B; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 10px rgba(224,87,75,.6); }
@@ -246,6 +248,7 @@
   .top .full .model, .top .full .specbox { will-change: transform; }
   .fly { will-change: transform, opacity; transform-origin: 0 0; }
   .hl { position: relative; display: inline-block; }
+  .head .name-destination { position: absolute; left: 0; top: 50%; transform: translateY(-50%); white-space: nowrap; opacity: 0; pointer-events: none; }
   .top { z-index: 3; }
   .strip { position: absolute; left: 0; right: 0; top: 0; height: 40px; display: flex; align-items: center; gap: 34px; padding: 0 26px; pointer-events: none; }
   .device:not(.collapsed) .top { -webkit-mask: none; mask: none; }
@@ -393,6 +396,28 @@
     aspect-ratio: 37 / 13;
     image-rendering: pixelated;
   }
+
+/* analog noise, in small doses */
+.name .fly { position: relative; }
+/* glitch on single letters: one slice slips sideways with a blue / cyan ghost */
+.name .ch { position: relative; display: inline-block; isolation: isolate; }
+.name .ch::before, .name .ch::after { content: attr(data-c); position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
+.name .ch.g::after { opacity: 1; z-index: -1; color: rgba(70,95,255,.5); transform: translateX(var(--d2)); }
+.name .ch.g::before { opacity: 1; color: var(--text); clip-path: inset(var(--t1) 0 var(--b1) 0); transform: translateX(var(--d1)); text-shadow: -.015em 0 rgba(95,227,230,.5); }
+.name .ch.g { clip-path: polygon(-20% -10%, 120% -10%, 120% var(--t1), -20% var(--t1), -20% calc(100% - var(--b1)), 120% calc(100% - var(--b1)), 120% 110%, -20% 110%); }
+.name .fly canvas.static { position: absolute; left: -28px; top: -18px; width: calc(100% + 56px); height: calc(100% + 36px); pointer-events: none; }
+
+/* a faint bright band rolls down the TV screen every 11s */
+.screen .roll { position: absolute; left: 0; right: 0; top: -30%; height: 26%; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,.035) 45%, rgba(255,255,255,.05) 50%, rgba(255,255,255,.035) 55%, transparent);
+  animation: roll 11s linear infinite; }
+@keyframes roll { 0% { top: -30%; } 55%, 100% { top: 110%; } }
+
+/* the TV screen flickers for a moment now and then */
+.screen.flick { animation: flick .14s steps(2) 1; }
+@keyframes flick { 50% { filter: brightness(1.25) contrast(1.1); transform: translateX(1px); } }
+
+@media (prefers-reduced-motion: reduce) { .screen .roll { display: none; } }
 </style>
 </head>
 <body>
@@ -424,7 +449,7 @@
   <section class="device" aria-label="Selena Kim, product designer">
 
     <div class="head mono">
-      <span class="hl sk-brand">Selena</span>
+      <span class="hl sk-brand"><span id="navName">Selena</span><span class="name-destination" id="navFullName" aria-hidden="true">Selena Kim</span></span>
       <button class="sk-menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primary-navigation"><span aria-hidden="true"></span></button>
       <nav id="primary-navigation" class="sk-navigation" aria-label="Primary navigation"><a href="#work" id="navWork">Work</a><a href="about.html">About</a><a href="#contact" id="navContact">Contact</a><a class="rsm" href="resume.html"><span>Resume</span><i aria-hidden="true"><b></b><b></b><b></b></i></a></nav>
       
@@ -434,7 +459,7 @@
       <div class="full" id="full">
         <div class="cell model">
           <p class="mono fader hi">Hi, I am</p>
-          <h1 class="name"><span class="fly" id="flyName" style="display:inline-block">Selena Kim</span><small class="fader">3+ yr Product Designer</small></h1>
+          <h1 class="name"><span class="fly" id="flyName" style="display:inline-block" aria-label="Selena Kim"><span class="ch" data-c="S">S</span><span class="ch" data-c="e">e</span><span class="ch" data-c="l">l</span><span class="ch" data-c="e">e</span><span class="ch" data-c="n">n</span><span class="ch" data-c="a">a</span> <span class="ch" data-c="K">K</span><span class="ch" data-c="i">i</span><span class="ch" data-c="m">m</span><canvas class="static" id="static" aria-hidden="true"></canvas></span><small class="fader">3+ yr Product Designer</small></h1>
         </div>
         <div class="cell bl specbox">
           
@@ -454,8 +479,8 @@
     <div class="work-stage" id="work">
       <div class="work-display" id="work-display">
     <div class="cell bt screen-wrap">
-      <div class="readout mono"><span>Display · scroll to change channel</span><span id="ch">CH 01 / 05</span></div>
-      <div class="screen off" id="screen"><img class="bg" id="bg" alt=""><div class="shade"></div><div class="chan" id="chan"><div class="shot" id="shot"><img id="shot-image" alt="" hidden>
+      <div class="readout mono" style="display:none"><span>Display · scroll to change channel</span><span id="ch">CH 01 / 05</span></div>
+      <div class="screen off" id="screen"><img class="bg" id="bg" alt=""><div class="shade"></div><i class="roll" aria-hidden="true"></i><div class="chan" id="chan"><div class="shot" id="shot"><img id="shot-image" alt="" hidden>
           <div class="artipio-thumb" id="artipio-preview" role="img" hidden aria-label="ARTiPIO purchase flow: entering 123 shares, agreeing to terms, and completing the subscription">
             <div class="at-camera" data-at="camera">
               <div class="at-device">
@@ -733,6 +758,7 @@
   }
 
   function drawBlocks(q) {
+    game.classList.toggle('on', q > .002);
     paint(tet, tctx, q, tet.clientWidth, tet.clientHeight);
     const pct = Math.round(Math.min(1, Math.max(0, q)) * 100), qq = Math.min(1, Math.max(0, q));
 
@@ -919,6 +945,7 @@
   // ---------- collapse: name + specs fly up into a single strip, the screen grows ----------
   const topEl = document.getElementById('top'), full = document.getElementById('full'), strip = document.getElementById('strip');
   const flyName = document.getElementById('flyName'), specs = [...document.querySelectorAll('#specs .spec')];
+  const navName = document.getElementById('navName'), navFullName = document.getElementById('navFullName');
   const slots = [...strip.querySelectorAll('.slot.sp')];
   const faders = [...document.querySelectorAll('.top .fader')];
   let geo = null, E = -1;
@@ -933,7 +960,7 @@
     const room = strip.clientWidth - 26;
     fill(false); let short = false;
     if (r(slots[slots.length - 1]).x + r(slots[slots.length - 1]).w > room) { fill(true); short = true; }
-    geo = { fullH, short,
+    geo = { fullH, short, name: { from: r(flyName), to: r(navFullName) },
             specs: specs.map((sp, i) => { const to = r(slots[i]); to.y -= 5;   // sit in the middle of the band, not on its floor
               return { from: r(sp), to, hide: to.x + to.w > room }; }) };
     E = -1;
@@ -945,7 +972,17 @@
     document.querySelector('.device').classList.toggle('collapsed', k > .5);
     if (geo && !raw) {
       document.querySelector('.device').style.setProperty('--topH', (geo.fullH + (40 - geo.fullH) * k) + 'px');
-      flyName.style.opacity = String(1 - k);
+      const { from, to } = geo.name;
+      const handoff = reduce ? k : Math.max(0, (k - .8) / .2);
+      if (!reduce) {
+        const targetScale = to.w / from.w;
+        const scale = 1 + (targetScale - 1) * k;
+        const dy = to.y - from.y + (to.h - from.h * targetScale) / 2;
+        flyName.style.transform = k ? `translate(${(to.x - from.x) * k}px, ${dy * k}px) scale(${scale})` : '';
+        navName.style.opacity = String(1 - Math.min(1, k * 2.5));
+        navFullName.style.opacity = String(handoff);
+      }
+      flyName.style.opacity = String(1 - handoff);
       specs.forEach((sp, i) => {
         const g = geo.specs[i], kk = Math.min(1, Math.max(0, (k - i * .06) / (1 - .24)));   // slight stagger: "shook" one after another
         const sx = 1 + (g.to.w / g.from.w - 1) * kk;
@@ -962,6 +999,7 @@
       full.querySelectorAll('.bl').forEach(c => c.style.borderLeftColor = `rgba(46,48,47,${1 - k})`);
     } else if (raw) {
       document.querySelector('.device').style.removeProperty('--topH');
+      flyName.style.transform = navName.style.opacity = navFullName.style.opacity = '';
       flyName.style.opacity = ''; specs.forEach(sp => { const v = sp.querySelector('.v'); if (v.textContent === v.dataset.s) v.textContent = v.dataset.v; sp.style.transform = ''; sp.style.opacity = ''; sp.style.height = ''; sp.style.width = ''; sp.style.gridTemplateColumns = ''; sp.style.gap = ''; sp.style.fontSize = ''; sp.style.borderTopColor = ''; });
       faders.forEach(f => f.style.opacity = '');
     }
@@ -1074,6 +1112,43 @@
     document.getElementById('loader').remove();
     typeSpecs(false, showWork);
   }
+})();
+
+// analog noise: every ~6–10s one or two letters of the name glitch; every ~12–20s the TV screen flickers
+(() => {
+  const reduceFX = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stc = document.getElementById('static'), screenEl = document.getElementById('screen');
+  if (!stc || !screenEl || reduceFX) return;
+  const sx = stc.getContext('2d'), name = stc.parentElement, chars = [...name.querySelectorAll('.ch')];
+  const gr = (a, b) => a + Math.random() * (b - a);
+  const zap = (el, c, ms) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); setTimeout(() => el.classList.remove(c), ms); };
+  function crackle() {
+    if (name.style.transform || name.style.opacity === '0') return;
+    const pick = chars.slice().sort(() => Math.random() - .5).slice(0, 1 + (Math.random() < .5 ? 1 : 0));
+    const w = stc.clientWidth, h = stc.clientHeight, dpr = devicePixelRatio || 1, cb = stc.getBoundingClientRect();
+    stc.width = w * dpr; stc.height = h * dpr; sx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    let f = 0;
+    const frame = () => {
+      sx.clearRect(0, 0, w, h);
+      pick.forEach(c => c.classList.remove('g'));
+      if (f++ >= 3) return;
+      pick.forEach(c => {
+        const t1 = gr(10, 60), dx = gr(.012, .03);
+        c.style.setProperty('--t1', t1 + '%');
+        c.style.setProperty('--b1', (100 - t1 - gr(5, 12)) + '%');
+        c.style.setProperty('--d1', dx + 'em');
+        c.style.setProperty('--d2', -gr(.012, .022) + 'em');
+        c.classList.add('g');
+        const r = c.getBoundingClientRect(), x0 = r.left - cb.left, y0 = r.top - cb.top;
+        sx.fillStyle = 'rgba(70,95,255,.55)';   // one small block breaking off at the letter's edge
+        sx.fillRect(x0 + (Math.random() < .5 ? -gr(4, 14) : r.width + gr(0, 10)), y0 + gr(.15, .85) * r.height, gr(5, 12), gr(2, 4));
+      });
+      setTimeout(frame, 70);
+    };
+    frame();
+  }
+  (function nameNoise() { setTimeout(() => { crackle(); nameNoise(); }, 6000 + Math.random() * 4000); })();
+  (function screenNoise() { setTimeout(() => { zap(screenEl, 'flick', 200); screenNoise(); }, 12000 + Math.random() * 8000); })();
 })();
 </script>
 </body>
