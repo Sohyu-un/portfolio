@@ -667,79 +667,17 @@
   align-self: center;
   align-items: start;
 }
-.case-study .cs-consent-comparison {
-  --consent-before: 20%;
-  position: relative;
+.case-study .cs-consent-preview {
   min-width: 0;
-}
-.case-study .cs-consent-comparison-labels {
-  position: absolute;
-  inset-inline: 0;
-  bottom: calc(100% + var(--space-1));
-  display: flex;
-  justify-content: space-between;
-  font-weight: var(--font-weight-semibold);
-}
-.case-study .cs-consent-comparison-stage { position: relative; }
-.case-study .cs-consent-comparison-screens {
-  position: relative;
-  aspect-ratio: 698 / 1404;
   -webkit-mask: url("img/artipio-new/consent-phone-mask.svg") center / 100% 100% no-repeat;
   mask: url("img/artipio-new/consent-phone-mask.svg") center / 100% 100% no-repeat;
 }
-.case-study .cs-consent-comparison-screens img {
-  position: absolute;
-  inset: 0;
+.case-study .cs-consent-preview img {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   user-select: none;
 }
-.case-study .cs-consent-comparison-before {
-  clip-path: inset(0 calc(100% - var(--consent-before)) 0 0);
-  filter: grayscale(1) brightness(0.6);
-}
-.case-study .cs-consent-comparison-divider {
-  position: absolute;
-  inset-block: 0;
-  left: var(--consent-before);
-  width: 2px;
-  transform: translateX(-50%);
-  background: white;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 32%);
-  pointer-events: none;
-}
-.case-study .cs-consent-comparison-handle {
-  position: absolute;
-  top: 50%;
-  left: var(--consent-before);
-  transform: translate(-50%, -50%);
-  width: 3rem;
-  height: 3rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  border: 2px solid white;
-  border-radius: 50%;
-  background: var(--background-default);
-  color: var(--cs-consent-accent);
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-}
-.case-study .cs-consent-comparison-handle:active { cursor: grabbing; }
-.case-study .cs-consent-comparison-handle:focus-visible {
-  outline: 3px solid var(--cs-consent-accent);
-  outline-offset: 3px;
-}
-.case-study .cs-consent-comparison-handle > span {
-  width: 8px;
-  height: 8px;
-  border: solid currentColor;
-  border-width: 0 0 2px 2px;
-  transform: rotate(45deg);
-}
-.case-study .cs-consent-comparison-handle > span + span { transform: rotate(225deg); }
 .case-study .cs-consent-solutions { display: flex; flex-direction: column; gap: var(--cs-content-gap); min-width: 0; }
 .case-study .cs-consent-redesign-layout + .cs-consent-path { margin-block-start: var(--space-12); }
 @media (max-width: 800px) {
@@ -826,7 +764,7 @@
   .case-study .cs-consent-header h2 { font-size: var(--heading-card-font-size); }
   .case-study .cs-consent-problem-layout,
   .case-study .cs-consent-redesign-layout { grid-template-columns: minmax(0, 1fr); }
-  .case-study .cs-consent-comparison { width: min(100%, 340px); justify-self: center; }
+  .case-study .cs-consent-preview { width: min(100%, 340px); justify-self: center; }
 }
 
 /* Shared case-study topic headings. */

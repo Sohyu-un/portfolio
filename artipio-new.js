@@ -25,7 +25,7 @@
         });
       };
       register('.cs-hero-copy.cs-scroll-reveal, .cs-section-header, .cs-deposit-header, .cs-redesign-header, .cs-consent-header, .uni-review-header');
-      register('.cs-overview-intro, .cs-deposit-preview, .cs-redesign-preview, .cs-consent-comparison, .uni-overview .cs-metadata, .uni-prototype-grid', 100);
+      register('.cs-overview-intro, .cs-deposit-preview, .cs-redesign-preview, .cs-consent-preview, .uni-overview .cs-metadata, .uni-prototype-grid', 100);
       register('.cs-milestone', 100, 100);
       register('.cs-voc-intro');
       register('.cs-voc-process > .cs-voc-process-card', 100, 100);
@@ -228,75 +228,6 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeJourney, { once: true });
   else initializeJourney();
-})();
-
-(() => {
-  const initializeConsentComparison = () => {
-    const comparison = document.querySelector('.cs-consent-comparison');
-    if (!comparison) return;
-    const stage = comparison.querySelector('.cs-consent-comparison-stage');
-    const handle = comparison.querySelector('.cs-consent-comparison-handle');
-    let position = Number(handle.getAttribute('aria-valuenow'));
-    let activePointer = null;
-    let grabOffset = 0;
-
-    const setPosition = value => {
-      position = Math.max(0, Math.min(100, value));
-      const before = Math.round(position);
-      comparison.style.setProperty('--consent-before', `${position}%`);
-      handle.setAttribute('aria-valuenow', before);
-      handle.setAttribute('aria-valuetext', `${before}% Before, ${100 - before}% After`);
-    };
-
-    handle.addEventListener('pointerdown', event => {
-      if (event.button !== 0 || activePointer !== null) return;
-      const bounds = stage.getBoundingClientRect();
-      activePointer = event.pointerId;
-      grabOffset = event.clientX - (bounds.left + bounds.width * position / 100);
-      handle.focus({ preventScroll: true });
-      handle.setPointerCapture(activePointer);
-    });
-
-    handle.addEventListener('pointermove', event => {
-      if (event.pointerId !== activePointer) return;
-      const bounds = stage.getBoundingClientRect();
-      if (bounds.width) setPosition((event.clientX - bounds.left - grabOffset) / bounds.width * 100);
-    });
-
-    handle.addEventListener('lostpointercapture', event => {
-      if (event.pointerId === activePointer) activePointer = null;
-    });
-
-    handle.addEventListener('keydown', event => {
-      let next;
-      switch (event.key) {
-        case 'ArrowLeft':
-        case 'ArrowDown':
-          next = position - 5;
-          break;
-        case 'ArrowRight':
-        case 'ArrowUp':
-          next = position + 5;
-          break;
-        case 'Home':
-          next = 0;
-          break;
-        case 'End':
-          next = 100;
-          break;
-        default:
-          return;
-      }
-      event.preventDefault();
-      setPosition(next);
-    });
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeConsentComparison, { once: true });
-  } else {
-    initializeConsentComparison();
-  }
 })();
 
 (() => {
