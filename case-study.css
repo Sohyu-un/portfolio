@@ -30,14 +30,20 @@
 .case-study .cs-hero-placeholder > noscript { display: block; height: 100%; }
 .case-study .cs-hero-placeholder > img[data-src]:not([src]) { display: none; }
 @media (max-width: 768px) {
-  .case-study .cs-artipio-hero-visual { height: 300px; aspect-ratio: auto; overflow: hidden; }
+  /* Wide crop of the 4096×972 cover; the height follows its ratio so it is never stretched. */
+  .case-study .cs-artipio-hero-visual {
+    --cs-artipio-hero-width: min(270vw, 1264px);
+    height: calc(var(--cs-artipio-hero-width) * 972 / 4096);
+    aspect-ratio: auto;
+    overflow: hidden;
+  }
   .case-study .cs-artipio-hero-visual > img,
   .case-study .cs-artipio-hero-visual > noscript > img {
     position: relative;
     left: 50%;
-    width: min(270vw, 1264px);
+    width: var(--cs-artipio-hero-width);
+    height: auto;
     max-width: none;
-    object-fit: fill;
     transform: translateX(-50%);
   }
 }
@@ -1007,6 +1013,10 @@
   height: auto;
   max-width: 100%;
   transform: none;
+}
+/* The summary intro spans its column, like the heading above it. */
+.case-study .cs-summary .cs-overview-copy > p.secondary {
+  max-width: none;
 }
 .case-study .cs-summary .cs-overview-copy strong {
   color: var(--text-primary);

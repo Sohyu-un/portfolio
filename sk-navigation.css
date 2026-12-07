@@ -5,7 +5,13 @@
   font-display: swap;
 }
 
-:root { --sk-header-bg: #0b0c18; }
+:root {
+  --sk-header-bg: #0b0c18;
+  /* the home page's header: the device panel, its dot grid and hairline */
+  --sk-header-bg-panel: #1E201F;
+  --sk-header-line-panel: #2E302F;
+  --sk-header-dots: radial-gradient(rgba(240, 241, 234, .045) 1px, transparent 1px);
+}
 
 .sk-site-header {
   background: var(--sk-header-bg);
@@ -57,6 +63,14 @@
 
 @media (width > 640px) {
   .site-header.sk-site-header { height: auto; padding: 14px 26px; }
+  /* Case-study headers match the home header on desktop too. */
+  .case-study:not(.about-page) .sk-site-header {
+    --sk-header-bg: var(--sk-header-bg-panel);
+    background: var(--sk-header-dots) 18px 18px / 16px 16px, var(--sk-header-bg);
+    border-bottom-color: var(--sk-header-line-panel);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
   .site-header.sk-site-header + main { padding-top: max(var(--navigation-height), 66px); }
   .sk-navigation { gap: 34px; font-size: 14px; }
 }
@@ -64,11 +78,11 @@
 @media (max-width: 640px) {
   .sk-site-header, .header.sk-site-header { padding: 0 12px; }
   :is(.device > .head, .case-study:not(.about-page) .sk-site-header, .project-page-header.sk-site-header) {
-    --sk-header-bg: #1E201F;
+    --sk-header-bg: var(--sk-header-bg-panel);
     height: 48px;
     padding: 0 26px;
     background: var(--sk-header-bg);
-    border-bottom: 1px solid #2E302F;
+    border-bottom: 1px solid var(--sk-header-line-panel);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
