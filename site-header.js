@@ -33,7 +33,7 @@
   if (toggle) {
     const header = toggle.parentElement;
     const nav = document.getElementById(toggle.getAttribute("aria-controls"));
-    const mobile = matchMedia("(max-width: 640px)");
+    const mobile = matchMedia("(max-width: 440px)");
     const setOpen = open => {
       toggle.setAttribute("aria-expanded", String(open));
       header.classList.toggle("is-menu-open", open);

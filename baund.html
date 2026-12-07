@@ -39,24 +39,21 @@
     <link rel="stylesheet" href="spotlight-cursor.css" />
     <script src="spotlight-cursor.js" defer></script>
   <script src="analytics.js" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500&display=swap" />
+    <link rel="stylesheet" href="sk-navigation.css" />
 </head>
 
 <body>
     <main class="page">
-        <header class="header project-page-header">
-            <a class="site-name" href="index.html">Selena</a>
-
-            <nav class="nav" id="primary-nav" aria-label="Primary navigation">
-                <!-- <a href="index.html">Home</a>-->
-                <a href="about.html">About</a>
-                <!-- <a href="contact.html">Contact</a> -->
-                <a href="resume.html">Resume</a>
-            </nav>
-
-            <button class="menu-button" type="button" aria-label="Open navigation" aria-controls="primary-nav"
-                aria-expanded="false">
-                <i class="icon-hamburger" aria-hidden="true"></i> <i class="icon-close" aria-hidden="true"></i>
-            </button>
+        <header class="header project-page-header sk-site-header">
+          <a class="brand sk-brand" href="index.html#top" aria-label="Selena Kim — homepage">Selena Kim</a>
+          <button class="sk-menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primary-navigation"><span aria-hidden="true"></span></button>
+          <nav id="primary-navigation" class="sk-navigation" aria-label="Primary navigation">
+            <a href="index.html#work" aria-current="location">Work</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+            <a class="rsm" href="resume.html"><span>Resume</span><i aria-hidden="true"><b></b><b></b><b></b></i></a>
+          </nav>
         </header>
         <section class="work-in-progress" aria-labelledby="progress-title">
             <p>Baund</p>
