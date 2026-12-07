@@ -53,7 +53,7 @@
 
     :root {
       --bg: #191B1A;
-      --panel: #1E201F;
+      --sk-header-bg-panel: var(--bg);
       --text: #F0F1EA;
       --sec: #AEAEAE;
       --mute: #6F716F;
@@ -155,7 +155,7 @@
       background-image: radial-gradient(rgba(240, 241, 234, .045) 1px, transparent 1px), linear-gradient(180deg, rgba(255, 255, 255, .02), rgba(255, 255, 255, 0));
       background-size: 16px 16px, 100% 100%;
       background-position: 18px 18px, 0 0;
-      background-color: var(--panel);
+      background-color: var(--bg);
     }
 
     /* dot centres land on the 26px content edge */
@@ -1159,7 +1159,6 @@
       font-size: var(--t4);
       font-weight: 400;
       letter-spacing: -.01em;
-      text-decoration: none;
       color: #7B7E7C;
       transition: font-size .45s var(--ease), color .35s ease, font-weight .2s;
     }
@@ -4443,7 +4442,7 @@
   <script>
     (() => {
       const WORK = [
-        { t: 'ARTiPIO', href: 'artipio_new.html', linkFromMenu: true, ds: 'artipio_design_system.html', s: 'Fintech · 0→1', preview: 'artipio-preview', background: 'img/artipio_thumb.png', cap: 'Art investment app', tag: '2023—26', note: 'Deposit inquiries down 80%' },
+        { t: 'ARTiPIO', href: 'artipio_new.html', ds: 'artipio_design_system.html', s: 'Fintech · 0→1', preview: 'artipio-preview', background: 'img/artipio_thumb.png', cap: 'Art investment app', tag: '2023—26', note: 'Deposit inquiries down 80%' },
         { t: 'Uni Survey', href: 'Uni%20Survey.html', s: 'Survey platform', preview: 'uni-preview', background: 'img/uni_thumb.png', cap: 'One-stop survey platform', tag: '2022', note: 'Usability tested with 30+ people' },
         { t: 'Cisco Webex', s: 'AI translation', img: 'img/webex-logo.png', cap: 'Speech-to-speech translation', tag: 'Sponsored · 2026', logo: true, soon: true, note: '83 cross-language moments analyzed' },
         { t: 'Trellis', href: 'https://sohyu-un.github.io/Trellis/', ext: true, s: 'AI prototyping', img: 'img/Trellis_logo.svg', background: 'img/trellis_thumb.png', cap: 'Mentor-matching service', tag: 'School project', note: 'Two-week team project' },
@@ -4454,15 +4453,11 @@
       const cap = document.getElementById('cap'), tag = document.getElementById('tag'), ch = document.getElementById('ch');
 
       WORK.forEach((w, i) => {
-        const item = document.createElement(w.linkFromMenu ? 'a' : 'button');
+        const item = document.createElement('button');
         item.className = 'tag';
+        item.type = 'button';
         item.innerHTML = `<i class="pt"></i><span class="nm">${w.t}</span>`;
-        if (w.linkFromMenu) {
-          item.href = w.href;
-        } else {
-          item.type = 'button';
-          item.addEventListener('click', () => goTo(i));
-        }
+        item.addEventListener('click', () => goTo(i));
         keys.appendChild(item);
       });
 
