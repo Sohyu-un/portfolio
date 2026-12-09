@@ -2262,7 +2262,7 @@
       position: absolute;
       z-index: 7;
       left: 28px;
-      top: 124px;
+      top: calc(var(--nav-h, 0px) + 118px);
       max-width: 760px;
       opacity: 0;
     }
@@ -2806,7 +2806,7 @@
       position: absolute;
       z-index: 9;
       right: 28px;
-      top: 26px;
+      top: calc(var(--nav-h, 0px) + 20px);
       display: flex;
       gap: 8px;
     }
@@ -3009,17 +3009,65 @@
       background-color: color-mix(in srgb, #060614 74%, #18163a);
     }
 
-    /* the menu comes back on the contact screen */
+    /* the home header stays on top for the whole About sequence: SELENA, the run, the cards, Contact and Toolkit */
     .w-nav {
-      position: absolute;
+      position: fixed;
       left: 0;
       right: 0;
       top: 0;
-      z-index: 13;
-      opacity: 0;
+      z-index: 310;
+      visibility: hidden;
       pointer-events: none;
-      padding: 14px 26px;
-      border-bottom: 1px solid rgba(240, 241, 234, .08);
+      isolation: isolate;
+      border-bottom-color: transparent;
+      background: transparent;
+    }
+
+    /* the home header's background and hairline: solid while the home header is still under it, gone over About and Contact */
+    .w-nav::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: var(--nav-bg, 1);
+      border-bottom: 1px solid var(--line);
+      background-image: radial-gradient(rgba(240, 241, 234, .045) 1px, transparent 1px), linear-gradient(180deg, rgba(255, 255, 255, .02), rgba(255, 255, 255, 0));
+      background-size: 16px 16px, 100% 100%;
+      background-position: 18px 18px, 0 0;
+      background-color: var(--bg);
+      transition: opacity .3s ease;
+    }
+
+    /* Contact and Toolkit scroll content under the menu: a scrim in the section's own colour keeps it readable */
+    .w-nav::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 -28px;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(180deg, #18163a 0%, rgba(24, 22, 58, .88) 55%, rgba(24, 22, 58, 0) 100%);
+      transition: opacity .35s ease;
+    }
+
+    .contact.outro+.w-nav::after {
+      opacity: 1;
+    }
+
+    .w-nav .sk-brand,
+    .w-nav .sk-navigation a:not(.rsm) {
+      text-shadow: 0 1px 8px rgba(5, 6, 20, .45);
+    }
+
+    .contact.show+.w-nav {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    @media (width <=640px) {
+      .w-nav {
+        display: none;
+      }
     }
 
     .w-fc {
@@ -3965,13 +4013,6 @@
               </div>
               <div class="w-tray" id="wTray"><i></i><i></i><i></i><i></i></div>
               <div class="w-row" id="wRow"></div>
-              <div class="w-nav head mono" id="wNav" inert><a class="sk-brand" href="#top"
-                  aria-label="Selena Kim — homepage">Selena Kim</a>
-                <nav class="sk-navigation" aria-label="Primary navigation"><a href="#work" data-go="work">Work</a><a
-                    href="#about" data-go="about">About</a><a href="#contact" data-go="contact">Contact</a><a
-                    class="rsm" href="resume.html"><span>Resume</span><i
-                      aria-hidden="true"><b></b><b></b><b></b></i></a></nav>
-              </div>
               <div class="w-end" id="wEnd" inert>
                 <h2>Contact me</h2>
                 <div class="links"><span class="email-control"><a class="email-address"
@@ -3998,6 +4039,13 @@
           class="ab2"><i></i><i class="red"></i></span></div>
       <div class="cgl" style="display:none"></div>
     </div>
+  </div>
+  <div class="w-nav head mono" id="wNav"><a class="sk-brand" href="#top"
+      aria-label="Selena Kim — homepage">Selena Kim</a>
+    <nav class="sk-navigation" aria-label="Primary navigation"><a href="#work" data-go="work">Work</a><a
+        href="#about" data-go="about">About</a><a href="#contact" data-go="contact">Contact</a><a
+        class="rsm" href="resume.html"><span>Resume</span><i
+          aria-hidden="true"><b></b><b></b><b></b></i></a></nav>
   </div>
   <div class="scroller" id="scroller">
     <div class="page">
@@ -4627,6 +4675,7 @@
       const contact = document.getElementById('contact'), cbox = document.getElementById('cbox'), cscr = document.getElementById('cscr'), cgl = contact.querySelector('.cgl');
       const tet2 = document.getElementById('tet2'), t2 = tet2.getContext('2d'), ctext = document.getElementById('ctext'), deviceEl = document.querySelector('.device');
       const disp = document.getElementById('screen');
+      const wNavEl = document.getElementById('wNav'), homeHead = deviceEl.querySelector(':scope > .head');
       // the scroll sets a target; the shape follows it with a little lag so it flows instead of jumping
       let zT = 0, zS = 0, raf = 0;
       function grow(z) { zT = z; if (!raf) raf = requestAnimationFrame(flow); }
@@ -4640,6 +4689,8 @@
       function render(z) {
         const W = innerWidth, H = innerHeight;
         deviceEl.style.transform = z ? `translateY(${-ss(0, 1, z) * H}px)` : '';   // the device scrolls away
+        const pastHead = ss(0, 1, z) * H - (homeHead?.offsetHeight || 0);   // keep the home background until the home header has left, then let it go
+        wNavEl.style.setProperty('--nav-bg', String(1 - Math.min(1, Math.max(0, pastHead / 140))));
         contact.classList.toggle('show', z > .001); game.classList.toggle('gone', z > .001);
         contact.classList.toggle('live', z > .985);
         contact.inert = z <= .985;
@@ -4781,7 +4832,7 @@
       };
       document.getElementById('cback').addEventListener('click', () => jumpTo(EX + (CH_END - EX) * (WORK.length - .5) / WORK.length));
       // ---------- about level: scroll-driven, like the prototype. each level = run in → jump → hit → card → long hold to read → run on ----------
-      const AS = .40198, AL = .4514, AE = .93465, CE = AE + .035, PCT = 1;   // … levels end · cards gathered · contact   // about starts · levels start · levels end · contact page centre
+      const AS = .40198, AL = .4514, AE = .93465, CE = AE + .035, PCT = CE + .012;   // … levels end · cards gathered · contact   // about starts · levels start · levels end · contact page centre
       const W = (() => {
         const LV = [
           {
@@ -4831,6 +4882,9 @@
           if (event.target === mobileDialog) mobileDialog.close();
         });
         const navEl = document.getElementById('wNav');
+        const navGap = () => navEl.offsetHeight + 20;   // the docked logo and card slots sit this far down, under the header
+        const setNavH = () => contact.style.setProperty('--nav-h', navEl.offsetHeight + 'px');
+        setNavH(); if ('ResizeObserver' in window) new ResizeObserver(setNavH).observe(navEl);
         navEl.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById({ work: 'navWork', about: 'navAbout', contact: 'navContact' }[a.dataset.go]).click(); }));
         const tray = document.getElementById('wTray'), slots = [...tray.children], endEl = document.getElementById('wEnd');
         const fcs = LV.map((l, i) => { const d = document.createElement('div'); d.className = 'w-fc'; d.setAttribute('data-spotlight-hover', ''); d.style.setProperty('--r', ROT[i]); d.innerHTML = `<div class="w-bob">${front(l, i)}</div>`; document.getElementById('wRow').append(d); slots[i].innerHTML = `<b style="background-image:url('${l.img}')"></b>`; return d; });
@@ -4956,7 +5010,7 @@
         function dock(k) {   // the SELENA blocks slide up into the top-left corner and stay there
           if (k <= 0) { tet2.style.setProperty('--tk', 'none'); return; }
           const tw = Math.min(200, tet2.offsetWidth * .34), s = lp(1, tw / (tet2.offsetWidth || 1), k);
-          tet2.style.setProperty('--tk', `translate(${lp(0, 28 - tet2.offsetLeft, k)}px, ${lp(0, 26 - tet2.offsetTop, k)}px) scale(${s})`);
+          tet2.style.setProperty('--tk', `translate(${lp(0, 28 - tet2.offsetLeft, k)}px, ${lp(0, navGap() - tet2.offsetTop, k)}px) scale(${s})`);
         }
         function draw(p, dt) {
           const w = wld.clientWidth, h = wld.clientHeight; if (!w) return;
@@ -4996,10 +5050,10 @@
           paint(p < AL ? (move > 0 && move < 1 ? (move < .5 ? JUMP : FALL) : pop < 1 ? JUMP : IDLE) : air ? (jt < .57 ? JUMP : FALL) : hop > 3 ? JUMP : running ? RUN[Math.floor(runPh) % RUN.length] : IDLE);
           // card: pops out of the block, spins like a coin on its way over, lands with a small bounce, a flash, a shine and pixel stars
           const emerge = sm((q - .37) / .05), fly = cl((q - .42) / .11), fe = sm(fly), land = cl((q - .53) / .06), out = sm((q - HOLD) / .07);
-          const sW = stage.offsetWidth, sH = stage.offsetHeight, fit = Math.min(1, (h - 70) / sH), wr = wld.getBoundingClientRect();
+          const sW = stage.offsetWidth, sH = stage.offsetHeight, topLim = navEl.offsetHeight + 24, fit = Math.min(1, (h - 70) / sH, (h - 44 - topLim) / sH), wr = wld.getBoundingClientRect();   // the open card stays clear of the header
           const slR = slots[level].getBoundingClientRect(), slX = slR.left - wr.left + slR.width / 2, slY = slR.top - wr.top + slR.height / 2;
-          const srcX = bx + bw * .5, srcY = qTop + bounce - 6, dX = stage.offsetLeft + sW * .5, dY = stage.offsetTop + sH * .5;
-          const cx = lp(srcX, dX, fe), cy = lp(srcY - 90 * emerge, dY, fe) - 80 * Math.sin(Math.PI * fly);
+          const srcX = bx + bw * .5, srcY = qTop + bounce - 6, dX = stage.offsetLeft + sW * .5, dY = stage.offsetTop + sH * .5, dYt = dY + Math.max(0, topLim - (dY - sH * fit * .5));   // drops lower instead of shrinking when the header is in the way
+          const cx = lp(srcX, dX, fe), cy = lp(srcY - 90 * emerge, dYt, fe) - 80 * Math.sin(Math.PI * fly);
           const squash = 1 + .06 * Math.sin(Math.PI * land) * (1 - land);
           const scale = (lp(.1, .22, emerge) + .78 * fe) * lp(1, fit, fe) * squash;
           const on = p >= AL && p < AE && q >= .37 && out < .98;
@@ -5028,16 +5082,21 @@
           $('wHead').style.opacity = String(Number($('wHead').style.opacity) * fade); tet2.style.opacity = String(fade);
           if (p >= AE) qb.style.opacity = '0';
           tray.style.opacity = t > 0 ? '0' : '1';
-          const navH = navEl.offsetHeight, endH = endEl.offsetHeight, gap = 30, sc = Math.min(.76, (w - 200 - 3 * gap) / 4 / 404, (h - navH - endH - 150) / 644);
+          const navH = navEl.offsetHeight, endH = endEl.offsetHeight;
+          // as large as the height under Contact me allows (tilt and offsets included, so the bottom is never cut); in a narrow window they overlap a little, like a fanned hand
+          const sc = Math.min(1, (h - navH - endH - 90) / 699, (w - 48) / (404 * 3.7)), gap = Math.min(30, (w - 48 - 4 * 404 * sc) / 3);
           const cw = 404 * sc, chh = 644 * sc, top0 = navH + Math.max(28, (h - navH - (endH + 56 + chh + 30)) / 2) - 12, x0 = (w - (4 * cw + 3 * gap)) / 2;
-          navEl.style.opacity = String(sm((t - .45) / .4)); navEl.inert = t <= .9; navEl.style.pointerEvents = t > .9 ? 'auto' : 'none';
-          endEl.style.top = (top0 + 42) + 'px'; endEl.style.opacity = String(sm((t - .55) / .35)); endEl.inert = t <= .75; endEl.style.pointerEvents = t > .75 ? 'auto' : 'none';
+          // past the Contact me stop: Contact me rises away and the four cards grow to fill the screen
+          const u = sm((p - PCT) / (1 - PCT - .004)), gap2 = 20, sc2 = Math.max(sc, Math.min(1, (w - 64 - 3 * gap2) / 4 / 404, (h - navH - 56) / 644));
+          const cw2 = 404 * sc2, ch2 = 644 * sc2, x2 = (w - (4 * cw2 + 3 * gap2)) / 2, y2 = navH + Math.max(20, (h - navH - ch2) / 2);
+          endEl.style.top = (top0 + 42 - (endH + 140) * u) + 'px'; endEl.style.opacity = String(sm((t - .55) / .35) * (1 - sm(u / .6))); endEl.inert = t <= .75 || u > .3; endEl.style.pointerEvents = t > .75 && u <= .3 ? 'auto' : 'none';
           fcs.forEach((el, i) => {
             const k = sm((t - i * .08) / .55), r0 = slots[i].getBoundingClientRect(), s2 = lp(r0.width / 404, sc, k);
-            const X = lp(r0.left - wr.left, x0 + i * (cw + gap), k), Y = lp(r0.top - wr.top, top0 + endH + 98 + DY[i] * sc, k) - 40 * Math.sin(Math.PI * k);
+            const X = lp(r0.left - wr.left, x0 + i * (cw + gap), k), Y = lp(r0.top - wr.top, top0 + endH + 60 + DY[i] * sc, k) - 40 * Math.sin(Math.PI * k);
             el.style.opacity = t > 0 ? '1' : '0'; el.style.pointerEvents = t > .9 ? 'auto' : 'none';
             if (i === zoom) return;
-            el.style.transform = `translate(${X - 202 * (1 - s2)}px, ${Y - 322 * (1 - s2)}px) rotate(${ROT[i] * k}deg) scale(${s2})`;   // scaled about its centre
+            const Xu = lp(X, x2 + i * (cw2 + gap2), u), Yu = lp(Y, y2, u), su = lp(s2, sc2, u);
+            el.style.transform = `translate(${Xu - 202 * (1 - su)}px, ${Yu - 322 * (1 - su)}px) rotate(${ROT[i] * k * (1 - u)}deg) scale(${su})`;   // scaled about its centre
           });
         }
         function loop(t) {
