@@ -11,7 +11,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="artipio-new.js"></script>
   <script src="edge-warning.js" defer></script>
-  <link rel="icon" href="img/artipio_logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="newstyle.css" />
   <script src="site-header.js" defer></script>
   <link rel="stylesheet" href="case-study.css" />
@@ -59,6 +58,24 @@
         <p class="cs-eyebrow label label-mixed-case accent">Case Study</p>
         <h1 class="cs-title" id="cs-title" data-heading-blur>Making complex investment experiences easier to navigate.</h1>
       </div>
+    </section>
+    <section class="cs-section cs-purchase-intro container" aria-label="ARTiPIO final purchase flow">
+        <div class="cs-purchase-demo">
+          <figure class="cs-purchase-preview" aria-label="ARTiPIO purchase flow">
+            <iframe data-src="artipio-purchase.html" title="ARTiPIO purchase journey demonstration"></iframe>
+          </figure>
+          <ol class="cs-demo-steps" aria-label="Jump to a step of the purchase flow">
+            <li><button type="button" data-step="0"><span>01</span>Home</button></li>
+            <li><button type="button" data-step="1"><span>02</span>Artwork Detail</button></li>
+            <li><button type="button" data-step="2"><span>03</span>Quantity</button></li>
+            <li><button type="button" data-step="3"><span>04</span>Terms</button></li>
+            <li><button type="button" data-step="4"><span>05</span>Payment</button></li>
+            <li><button type="button" data-step="5"><span>06</span>Complete</button></li>
+          </ol>
+          <button class="cs-demo-toggle" type="button" aria-pressed="false" hidden>
+            <span class="cs-demo-toggle-icon" aria-hidden="true"></span><span class="cs-demo-toggle-label">Pause</span>
+          </button>
+        </div>
     </section>
     <section class="cs-section cs-summary container" aria-labelledby="cs-summary-title">
       <div class="cs-section-header cs-scroll-reveal">
@@ -289,10 +306,15 @@
         <h2 id="cs-redesign-title">Making Deposits Easier to Follow</h2>
       </div>
       <div class="cs-redesign-layout">
-        <figure class="cs-redesign-preview cs-scroll-reveal">
-          <iframe src="artipio-deposit.html"
-            title="Animated redesigned Deposit Account screen showing bank identification and step-by-step transfer instructions"></iframe>
-        </figure>
+        <div class="cs-redesign-demo cs-purchase-demo">
+          <figure class="cs-redesign-preview cs-scroll-reveal" aria-label="ARTiPIO deposit account">
+            <iframe data-src="artipio-deposit.html"
+              title="Animated redesigned Deposit Account screen showing bank identification and step-by-step transfer instructions"></iframe>
+          </figure>
+          <button class="cs-demo-toggle" type="button" aria-pressed="false" hidden>
+            <span class="cs-demo-toggle-icon" aria-hidden="true"></span><span class="cs-demo-toggle-label">Pause</span>
+          </button>
+        </div>
         <article class="cs-redesign-card cs-redesign-card-one cs-scroll-reveal">
           <p class="label accent">SOLUTION 01</p>
           <h3>Clear Bank Identification</h3>
@@ -376,9 +398,13 @@
         <h2 id="cs-consent-redesign-title">Making Consent Easier to Find and Update</h2>
       </div>
       <div class="cs-consent-redesign-layout" role="group" aria-labelledby="cs-consent-redesign-title">
-        <div class="cs-consent-preview cs-scroll-reveal">
-          <img src="img/artipio-event.gif" width="698" height="1404" draggable="false"
-            alt="Redesigned event page with an option to update marketing consent before participating." />
+        <div class="cs-consent-preview cs-purchase-demo cs-scroll-reveal">
+          <figure class="cs-purchase-preview" aria-label="ARTiPIO event consent flow">
+            <iframe data-src="artipio-consent.html" title="Redesigned event page: agreeing to the required terms before participating"></iframe>
+          </figure>
+          <button class="cs-demo-toggle" type="button" aria-pressed="false" hidden>
+            <span class="cs-demo-toggle-icon" aria-hidden="true"></span><span class="cs-demo-toggle-label">Pause</span>
+          </button>
         </div>
         <div class="cs-consent-solutions">
           <article class="cs-consent-card cs-scroll-reveal">
@@ -433,39 +459,86 @@
         <div class="cs-section cs-challenge">
           <svg class="account-journey" viewBox="0 0 400 145" xmlns="http://www.w3.org/2000/svg" role="img"
             aria-label="Identity Verification, Home Address, Bank Account Registration, Virtual Account Issuance, and Investment Suitability Test. The third and fourth stages merge into Account Setup.">
-            <path d="M35 88 H365" fill="none" stroke="#494949" stroke-width="2.5" stroke-linecap="round" />
+            <!-- The journey as links that run dot to dot: they follow their dots (outer stages lag a beat, so links
+                 stretch a little), the link between the two merging stages is absorbed, and the line ends up shorter. -->
+            <g stroke="#494949" stroke-width="2.5" stroke-linecap="round">
+            <line x1="35" x2="118" y1="88" y2="88">
+              <animate attributeName="x1" values="35;35;76;76;76;35" keyTimes="0;0.26;0.53;0.78;0.83;1" calcMode="spline" keySplines="0 0 1 1;.65 0 .35 1;0 0 1 1;0 0 1 1;.65 0 .35 1" dur="6s" repeatCount="indefinite" />
+              <animate attributeName="x2" values="118;118;159;159;159;118" keyTimes="0;0.26;0.53;0.78;0.83;1" calcMode="spline" keySplines="0 0 1 1;.65 0 .35 1;0 0 1 1;0 0 1 1;.65 0 .35 1" dur="6s" repeatCount="indefinite" />
+            </line>
+            <line x1="118" x2="200" y1="88" y2="88">
+              <animate attributeName="x1" values="118;118;159;159;159;118" keyTimes="0;0.26;0.53;0.78;0.83;1" calcMode="spline" keySplines="0 0 1 1;.65 0 .35 1;0 0 1 1;0 0 1 1;.65 0 .35 1" dur="6s" repeatCount="indefinite" />
+              <animate attributeName="x2" values="200;200;241;241;241;200" keyTimes="0;0.2;0.45;0.78;0.8;1" calcMode="spline" keySplines="0 0 1 1;.65 0 .35 1;0 0 1 1;0 0 1 1;.65 0 .35 1" dur="6s" repeatCount="indefinite" />
+            </line>
+            <line x1="200" x2="283" y1="88" y2="88">
+              <animate attributeName="x1" values="200;200;241;241;241;200" keyTimes="0;0.2;0.45;0.78;0.8;1" calcMode="spline" keySplines="0 0 1 1;.65 0 .35 1;0 0 1 1;0 0 1 1;.65 0 .35 1" dur="6s" repeatCount="indefinite" />
+              <animate attributeName="x2" values="283;283;241;241;241;283" keyTimes="0;0.2;0.45;0.78;0.8;1" calcMode="spline" keySplines="0 0 1 1;.65 0 .35 1;0 0 1 1;0 0 1 1;.65 0 .35 1" dur="6s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.3;0.42;0.8;0.86;1" dur="6s" repeatCount="indefinite" />
+            </line>
+            <line x1="283" x2="365" y1="88" y2="88">
+              <animate attributeName="x1" values="283;283;241;241;241;283" keyTimes="0;0.2;0.45;0.78;0.8;1" calcMode="spline" keySplines="0 0 1 1;.65 0 .35 1;0 0 1 1;0 0 1 1;.65 0 .35 1" dur="6s" repeatCount="indefinite" />
+              <animate attributeName="x2" values="365;365;324;324;324;365" keyTimes="0;0.26;0.53;0.78;0.83;1" calcMode="spline" keySplines="0 0 1 1;.65 0 .35 1;0 0 1 1;0 0 1 1;.65 0 .35 1" dur="6s" repeatCount="indefinite" />
+            </line>
+            </g>
 
-            <!-- Three unchanged steps -->
-            <circle cx="35" cy="88" r="5.5" fill="#858B89" />
-            <circle cx="118" cy="88" r="5.5" fill="#858B89" />
-            <circle cx="365" cy="88" r="5.5" fill="#858B89" />
+            <!-- Three unchanged steps: the first two slide right, the last slides left, keeping the step spacing -->
+            <g>
+              <circle cx="35" cy="88" r="5.5" fill="#858B89" />
+              <circle cx="118" cy="88" r="5.5" fill="#858B89" />
+              <animateTransform attributeName="transform" type="translate" values="0;0;41;41;41;0" keyTimes="0;0.26;0.53;0.78;0.83;1" calcMode="spline" keySplines="0 0 1 1;.65 0 .35 1;0 0 1 1;0 0 1 1;.65 0 .35 1" dur="6s"
+                repeatCount="indefinite" />
+            </g>
+            <g>
+              <circle cx="365" cy="88" r="5.5" fill="#858B89" />
+              <animateTransform attributeName="transform" type="translate" values="0;0;-41;-41;-41;0" keyTimes="0;0.26;0.53;0.78;0.83;1" calcMode="spline" keySplines="0 0 1 1;.65 0 .35 1;0 0 1 1;0 0 1 1;.65 0 .35 1" dur="6s"
+                repeatCount="indefinite" />
+            </g>
 
-            <!-- Third step: moves and becomes blue after merging -->
-            <circle cy="88" r="6" fill="#858B89">
-              <animate attributeName="cx" values="200;200;241;241;241;200" keyTimes="0;0.2;0.45;0.78;0.8;1" dur="6s"
-                repeatCount="indefinite" />
-              <animate attributeName="fill" values="#858B89;#858B89;#858B89;#6385F5;#6385F5;#858B89;#858B89"
-                keyTimes="0;0.2;0.45;0.5;0.78;0.8;1" dur="6s" repeatCount="indefinite" />
-            </circle>
+            <!-- Third and fourth steps fuse like two drops (goo filter), pop, and turn blue -->
+            <defs>
+              <filter id="aj-goo" x="-50%" y="-100%" width="200%" height="300%" color-interpolation-filters="sRGB">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="3.2" />
+                <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" />
+              </filter>
+            </defs>
+            <g filter="url(#aj-goo)">
+              <circle cy="88" r="6.5" fill="#858B89">
+                <animate attributeName="cx" values="200;200;241;241;241;200" keyTimes="0;0.2;0.45;0.78;0.8;1" calcMode="spline"
+                  keySplines="0 0 1 1;.65 0 .35 1;0 0 1 1;0 0 1 1;.65 0 .35 1" dur="6s" repeatCount="indefinite" />
+                <animate attributeName="fill" values="#858B89;#858B89;#858B89;#6385F5;#6385F5;#858B89;#858B89"
+                  keyTimes="0;0.2;0.42;0.47;0.78;0.8;1" dur="6s" repeatCount="indefinite" />
+                <animate attributeName="r" values="6.5;6.5;6.5;9.5;7.5;7.5;6.5;6.5" keyTimes="0;0.2;0.42;0.47;0.53;0.78;0.8;1"
+                  calcMode="spline" keySplines="0 0 1 1;0 0 1 1;.3 0 .4 1;.4 0 .3 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="6s" repeatCount="indefinite" />
+              </circle>
+              <circle cy="88" r="6.5" fill="#858B89">
+                <animate attributeName="cx" values="283;283;241;241;241;283" keyTimes="0;0.2;0.45;0.78;0.8;1" calcMode="spline"
+                  keySplines="0 0 1 1;.65 0 .35 1;0 0 1 1;0 0 1 1;.65 0 .35 1" dur="6s" repeatCount="indefinite" />
+                <animate attributeName="fill" values="#858B89;#858B89;#858B89;#6385F5;#6385F5;#858B89;#858B89"
+                  keyTimes="0;0.2;0.42;0.47;0.78;0.8;1" dur="6s" repeatCount="indefinite" />
+              </circle>
+            </g>
 
-            <!-- Fourth step: merges into third -->
-            <circle cy="88" r="6" fill="#858B89">
-              <animate attributeName="cx" values="283;283;241;241;241;283" keyTimes="0;0.2;0.45;0.78;0.8;1" dur="6s"
-                repeatCount="indefinite" />
-              <animate attributeName="opacity" values="1;1;1;0;0;0;1" keyTimes="0;0.2;0.45;0.5;0.78;0.8;1" dur="6s"
-                repeatCount="indefinite" />
+            <!-- one ripple as the two become one -->
+            <circle cx="241" cy="88" r="7" fill="none" stroke="#6385F5" stroke-width="1.5" opacity="0">
+              <animate attributeName="r" values="7;7;20;20" keyTimes="0;0.44;0.62;1" calcMode="spline"
+                keySplines="0 0 1 1;.2 .6 .4 1;0 0 1 1" dur="6s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0;0;.8;0;0" keyTimes="0;0.44;0.46;0.62;1" dur="6s" repeatCount="indefinite" />
             </circle>
 
             <!-- Stage labels beneath the dots; account labels fade during the merge. -->
-            <g fill="#AEAEAE" font-size="8" font-family="Geist, sans-serif" text-anchor="middle">
-              <text x="35" y="109">
-                <tspan x="35">Identity</tspan>
-                <tspan x="35" dy="11">Verification</tspan>
-              </text>
-              <text x="118" y="109">
-                <tspan x="118">Home</tspan>
-                <tspan x="118" dy="11">Address</tspan>
-              </text>
+            <g fill="#AEAEAE" font-size="7" font-family="Geist, sans-serif" text-anchor="middle">
+              <g>
+                <text x="35" y="109">
+                  <tspan x="35">Identity</tspan>
+                  <tspan x="35" dy="11">Verification</tspan>
+                </text>
+                <text x="118" y="109">
+                  <tspan x="118">Home</tspan>
+                  <tspan x="118" dy="11">Address</tspan>
+                </text>
+                <animateTransform attributeName="transform" type="translate" values="0;0;41;41;41;0" keyTimes="0;0.26;0.53;0.78;0.83;1" calcMode="spline" keySplines="0 0 1 1;.65 0 .35 1;0 0 1 1;0 0 1 1;.65 0 .35 1" dur="6s"
+                repeatCount="indefinite" />
+              </g>
               <g>
                 <text x="200" y="109">
                   <tspan x="200">Bank Account</tspan>
@@ -478,10 +551,14 @@
                 <animate attributeName="opacity" values="1;1;0;0;0;1" keyTimes="0;0.2;0.333333;0.78;0.8;1" dur="6s"
                   repeatCount="indefinite" />
               </g>
-              <text x="365" y="109">
-                <tspan x="365">Investment</tspan>
-                <tspan x="365" dy="11">Suitability Test</tspan>
-              </text>
+              <g>
+                <text x="365" y="109">
+                  <tspan x="365">Investment</tspan>
+                  <tspan x="365" dy="11">Suitability Test</tspan>
+                </text>
+                <animateTransform attributeName="transform" type="translate" values="0;0;-41;-41;-41;0" keyTimes="0;0.26;0.53;0.78;0.83;1" calcMode="spline" keySplines="0 0 1 1;.65 0 .35 1;0 0 1 1;0 0 1 1;.65 0 .35 1" dur="6s"
+                repeatCount="indefinite" />
+              </g>
             </g>
 
             <!-- Account Setup label -->
@@ -566,12 +643,6 @@
         <button class="replay" id="replay" type="button" hidden>Replay</button>
       </section>
       <section class="cs-section cs-purchase container" aria-labelledby="cs-purchase-decision-title">
-        <div class="cs-purchase-demo">
-          <p class="label accent">FINAL PURCHASE FLOW</p>
-          <figure class="cs-purchase-preview" aria-label="ARTiPIO purchase flow">
-            <iframe data-src="artipio-purchase.html" title="ARTiPIO purchase journey demonstration"></iframe>
-          </figure>
-        </div>
         <div class="cs-voc-insight cs-purchase-decision cs-scroll-reveal">
           <h3 class="label accent" id="cs-purchase-decision-title">DESIGN DECISION</h3>
           <p>Simplifying the purchase journey meant reducing friction,<br>

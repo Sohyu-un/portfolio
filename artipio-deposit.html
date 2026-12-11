@@ -14,6 +14,7 @@
     --ease: cubic-bezier(.22, 1, .36, 1); --spring: cubic-bezier(.3, 1.25, .4, 1);
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .demo-paused *, .demo-paused *::before, .demo-paused *::after { animation-play-state: paused !important; transition-duration: 0s !important; }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--bg); }
   body { display: grid; place-items: center; padding: 0; overflow: hidden; }   /* fills the iframe it is embedded in */
@@ -138,9 +139,14 @@
   const scale = () => { device.style.transform = `scale(${fit.clientWidth / 399})`; };
   new ResizeObserver(scale).observe(fit); scale();
 
-  let token = 0, visible = true;
+  let token = 0, visible = true, paused = false;
+  // the case study page can hold the demo still (its Pause button); CSS motion freezes with it
+  addEventListener('message', ({ data }) => {
+    if (!data || data.type !== 'artipio-demo') return;
+    paused = !!data.paused; document.documentElement.classList.toggle('demo-paused', paused);
+  });
   const sleep = ms => new Promise((res, rej) => { const my = token; let left = ms, last = performance.now();
-    const tick = now => { if (my !== token) return rej('x'); if (visible) left -= now - last; last = now; left <= 0 ? res() : requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+    const tick = now => { if (my !== token) return rej('x'); if (visible && !paused) left -= now - last; last = now; left <= 0 ? res() : requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
   async function tap(x, y, el) {
     touch.classList.add('show'); touch.style.left = x + 'px'; touch.style.top = y + 'px';
     await sleep(700); touch.classList.add('press'); el && el.classList.add('press');

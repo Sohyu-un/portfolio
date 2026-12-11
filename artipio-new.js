@@ -171,23 +171,59 @@
   }
 })();
 
-// Load the purchase demo when its phone mockup first enters view.
+// Load each phone demo (purchase, consent) when its mockup first enters view.
 document.addEventListener('DOMContentLoaded', () => {
-  const iframe = document.querySelector('.cs-purchase-preview > iframe[data-src]');
-  if (!iframe) return;
+  document.querySelectorAll('.cs-purchase-demo iframe[data-src]').forEach(iframe => {
+    // Pause / play: the demo loops on its own, so give people a way to hold it still.
+    let loaded = false;
+    iframe.addEventListener('load', () => { loaded = true; });
+    const toggle = iframe.closest('.cs-purchase-demo')?.querySelector('.cs-demo-toggle');
+    if (toggle) {
+      const label = toggle.querySelector('.cs-demo-toggle-label');
+      const name = iframe.closest('figure')?.getAttribute('aria-label')?.replace(/^ARTiPIO /, '') || 'demo';
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const setPaused = paused => {
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} the ${name} demo`);
+        label.textContent = paused ? 'Play' : 'Pause';
+        iframe.contentWindow?.postMessage({ type: 'artipio-demo', paused }, '*');
+      };
+      toggle.addEventListener('click', () => setPaused(toggle.getAttribute('aria-pressed') !== 'true'));
+      iframe.addEventListener('load', () => { toggle.hidden = false; setPaused(reduce || toggle.getAttribute('aria-pressed') === 'true'); });
 
-  const load = () => { iframe.src = iframe.dataset.src; };
-  if (!('IntersectionObserver' in window)) {
-    load();
-    return;
-  }
+      // Step list (purchase demo): jump to a step and hold it there; Play continues from it.
+      const steps = [...(iframe.closest('.cs-purchase-demo').querySelectorAll('.cs-demo-steps button'))];
+      if (steps.length) {
+        const mark = n => steps.forEach(b => +b.dataset.step === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+        steps.forEach(b => b.addEventListener('click', () => {
+          if (!iframe.getAttribute('src')) iframe.src = iframe.dataset.src;
+          const go = () => { iframe.contentWindow?.postMessage({ type: 'artipio-demo', goto: +b.dataset.step }, '*'); setPausedUI(true); };
+          loaded ? go() : iframe.addEventListener('load', go, { once: true });
+        }));
+        const setPausedUI = paused => {
+          toggle.setAttribute('aria-pressed', String(paused));
+          toggle.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} the ${name} demo`);
+          label.textContent = paused ? 'Play' : 'Pause';
+        };
+        addEventListener('message', ({ source, data }) => {
+          if (source === iframe.contentWindow && data?.type === 'artipio-demo-step') mark(data.step);
+        });
+      }
+    }
 
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < .2) return;
-    observer.disconnect();
-    load();
-  }, { threshold: .2 });
-  observer.observe(iframe);
+    const load = () => { iframe.src = iframe.dataset.src; };
+    if (!('IntersectionObserver' in window)) {
+      load();
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < .2) return;
+      observer.disconnect();
+      load();
+    }, { threshold: .2 });
+    observer.observe(iframe);
+  });
 }, { once: true });
 
 // Pause the original account journey until the SVG enters the viewport.
