@@ -1,0 +1,6 @@
+#!/bin/sh
+# Stamp ?v=<hash> on local CSS/JS/iframe references so visitors get updates without a hard refresh.
+cd "$(git rev-parse --show-toplevel)" || exit 0
+command -v node >/dev/null 2>&1 || exit 0
+node tools/cache-bust.mjs | while IFS= read -r f; do [ -n "$f" ] && git add -- "$f"; done
+exit 0

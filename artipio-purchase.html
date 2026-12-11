@@ -138,7 +138,7 @@
   .chk .box svg { width: 14px; height: 14px; }
   .chk.on .box { background: var(--a-blue); } .chk .box.press { transform: scale(.85); }
   .chk.on { color: var(--a-text); }
-  .c1 { top: 646px; } .c2 { top: 682px; }
+  .c1 { top: 634px; } .c2 { top: 670px; }
   .s-btn { top: 722px; }
   .kb { left: 0; right: 0; bottom: 0; height: 276px; background: #d1d4da; padding: 7px 6px 0; transform: translateY(100%); transition: transform .5s var(--ease); z-index: 8;
     display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 47px; gap: 7px 6px; align-content: start; }
@@ -413,7 +413,7 @@
     const scr = $('screen'); scr.classList.add('nt');
     if (step >= 1) { V.home.classList.add('sink'); V.offer.classList.remove('next'); }
     if (step >= 2) { V.offer.classList.add('prev'); V.settle.classList.remove('next'); }
-    if (step >= 3) { $('qty').classList.add('on', 'filled'); setQty(123); $('uline').classList.add('on');
+    if (step >= 3) { $('qty').classList.add('on', 'filled'); setQty(123); $('qtyTxt').classList.remove('pop'); $('uline').classList.add('on');
       $('sBtn').innerHTML = '<span>Agree to the required terms</span>'; }
     if (step >= 4) { $('c1').classList.add('on'); $('c2').classList.add('on'); $('sBtn').className = 'btn s-btn'; $('sBtn').innerHTML = '<span>Subscribe</span>';
       V.prog.classList.remove('hidden'); V.prog.classList.add('run'); }
@@ -453,10 +453,10 @@
     },
     async () => {            // 3 Terms → Subscribe
       await sleep(1400);
-      await tap(34, 656, $('c1').querySelector('.box'));
+      await tap(34, 644, $('c1').querySelector('.box'));
       $('c1').classList.add('on');
       await sleep(250);
-      await tap(34, 692, $('c2').querySelector('.box'), 420);
+      await tap(34, 680, $('c2').querySelector('.box'), 420);
       $('c2').classList.add('on');
       swapBtn($('sBtn'), 'Subscribe', false);
       await sleep(500);
